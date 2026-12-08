@@ -32,8 +32,25 @@
  p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);
  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')&&!p.get('with_request'))p.set('with_request','true');
  try{history.replaceState(null,'',location.pathname+'?'+p.toString())}catch(e){}
- window.TPWL_BACKEND_CONFIGURATION={currency:c.toUpperCase(),locale:l,language:l};
+ var CU=c.toUpperCase();
+ window.TPWL_BACKEND_CONFIGURATION={currency:CU,defaultCurrency:CU,locale:l,language:l,defaultLocale:l};
  window.__alh={l:l,c:c};
+ /* مزامنة أي عملة مخزنة من سكريبت العلامة البيضاء مع العملة المختارة قبل تحميله */
+ function fit(o,v){return v===v.toLowerCase()?CU.toLowerCase():CU}
+ function sync(st){try{
+  for(var i=0;i<st.length;i++){
+   var k=st.key(i);if(!k||!/tpwl|travelpayouts|aviasales|^wl[_-]/i.test(k))continue;
+   var v=st.getItem(k);if(!v)continue;
+   if(/currency/i.test(k)&&/^"?[A-Za-z]{3}"?$/.test(v)){st.setItem(k,v.charAt(0)==='"'?'"'+fit(0,v.replace(/"/g,''))+'"':fit(0,v));continue}
+   if(v.charAt(0)==='{'&&/currency/i.test(v)){
+    var o=JSON.parse(v),ch=false;
+    ['currency','defaultCurrency','currency_code','currencyCode'].forEach(function(f){if(typeof o[f]==='string'&&/^[A-Za-z]{3}$/.test(o[f])){o[f]=fit(0,o[f]);ch=true}});
+    if(ch)st.setItem(k,JSON.stringify(o));
+   }
+  }
+ }catch(e){}}
+ window.__alhSync=function(){sync(localStorage);sync(sessionStorage)};
+ window.__alhSync();
  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
 })();
 </script>
@@ -207,6 +224,14 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  $('rsMeta').textContent=dep+(ret?' → '+ret:'')+' • '+px+' • '+cn+' • '+C.toUpperCase();
  $('rsMeta').dir='auto';
 
+ /* حفظ البحث في السجل الموحد (آخر 5 عمليات دون تكرار) */
+ (function(){try{
+  var K='alhayat_recent_searches',a=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(a))a=[];
+  var e={o:O,oName:on,d:D,dName:dn,dep:dep,ret:ret,a:a1,c:c1,i:i1,cls:['economy','business','first'][tc]||'economy',cur:C,type:ret?'round':'oneway',ts:Date.now()};
+  a=[e].concat(a.filter(function(x){return !(x&&x.o===e.o&&x.d===e.d&&x.dep===e.dep&&(x.ret||'')===e.ret&&x.a===e.a&&x.c===e.c&&x.i===e.i&&x.cls===e.cls)})).slice(0,5);
+  localStorage.setItem(K,JSON.stringify(a));
+ }catch(err){}})();
+
  /* زر تعديل البحث: يعيد الزائر للرئيسية بحقول معبأة */
  var e=new URLSearchParams(location.search);e.set('edit','1');e.delete('with_request');
  $('rsEdit').href='index.html?'+e.toString();
@@ -221,6 +246,28 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   mo.observe(box,{childList:true,subtree:true});
  }
  if(box.childElementCount)done();
+
+ /* التحقق من عملة الأسعار المعروضة: إن ظهرت بعملة غير المختارة يُعاد ضبط عملة العلامة البيضاء ثم تُحمَّل الصفحة مرة واحدة فقط */
+ var TOK={USD:['$','USD','US$'],EUR:['€','EUR'],GBP:['£','GBP'],SAR:['SAR','ر.س','﷼'],AED:['AED','د.إ'],EGP:['EGP','E£','ج.م'],KWD:['KWD','د.ك'],QAR:['QAR','ر.ق'],BHD:['BHD','د.ب'],OMR:['OMR','ر.ع'],JOD:['JOD','د.أ'],CAD:['CAD','CA$'],AUD:['AUD','A$'],JPY:['JPY','JP¥','円'],CHF:['CHF'],TRY:['TRY','₺'],INR:['INR','₹'],CNY:['CNY','CN¥','元']};
+ function has(code,t){return (TOK[code]||[code]).some(function(s){return t.indexOf(s)>-1})}
+ function curMismatch(){
+  var t=box.textContent||'',me=C.toUpperCase();
+  if(!t||has(me,t))return false;
+  return Object.keys(TOK).some(function(k){return k!==me&&has(k,t)});
+ }
+ function checkCur(){
+  if(!box.childElementCount||!curMismatch())return;
+  var key='alh_cur_fix',cur=location.search;
+  var tried='';try{tried=sessionStorage.getItem(key)||''}catch(e){}
+  if(tried!==cur){
+   try{sessionStorage.setItem(key,cur)}catch(e){}
+   if(window.__alhSync)window.__alhSync();
+   location.reload();return;
+  }
+  var h=$('rsHint');h.style.display='block';
+  h.textContent=T('قد تظهر بعض الأسعار بعملة الشريك الافتراضية. السعر النهائي يُحدَّد عند الحجز.','Some prices may appear in the partner default currency. The final price is set at booking.');
+ }
+ [4000,9000].forEach(function(ms){setTimeout(checkCur,ms)});
 
  /* رابط احتياطي إلى Aviasales إن تأخر ظهور النتائج */
  function live(){
