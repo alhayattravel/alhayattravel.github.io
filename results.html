@@ -29,11 +29,20 @@
  var c=String(p.get('currency')||localStorage.getItem('alh_cur')||st.currency||'usd').toLowerCase();
  if(!/^[a-z]{3}$/.test(c))c='usd';
  try{localStorage.setItem('alh_lang',l);localStorage.setItem('alh_cur',c)}catch(e){}
- p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);
+ var CU=c.toUpperCase(),MK=c==='usd'?'us':(p.get('market')||'');
+ p.set('currency',CU);p.set('locale',l);p.set('language',l);
+ if(MK)p.set('market',MK);else p.delete('market');
  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')&&!p.get('with_request'))p.set('with_request','true');
  try{history.replaceState(null,'',location.pathname+'?'+p.toString())}catch(e){}
- var CU=c.toUpperCase();
+ try{
+  [localStorage,sessionStorage].forEach(function(st2){
+   var rm=[];
+   for(var i=0;i<st2.length;i++){var k=st2.key(i);if(k&&/^tpwl/i.test(k))rm.push(k)}
+   rm.forEach(function(k){st2.removeItem(k)});
+  });
+ }catch(e){}
  window.TPWL_BACKEND_CONFIGURATION={currency:CU,defaultCurrency:CU,locale:l,language:l,defaultLocale:l};
+ if(MK){window.TPWL_BACKEND_CONFIGURATION.market=MK;window.TPWL_BACKEND_CONFIGURATION.defaultMarket=MK}
  window.__alh={l:l,c:c};
  /* مزامنة أي عملة مخزنة من سكريبت العلامة البيضاء مع العملة المختارة قبل تحميله */
  function fit(o,v){return v===v.toLowerCase()?CU.toLowerCase():CU}
@@ -179,7 +188,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 
  function go(patch){
   var q=new URLSearchParams(location.search);
-  Object.keys(patch).forEach(function(k){q.set(k,patch[k])});
+  Object.keys(patch).forEach(function(k){if(patch[k])q.set(k,patch[k]);else q.delete(k)});
   location.href=location.pathname+'?'+q.toString();
  }
 
@@ -200,7 +209,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  $('rsCur').addEventListener('change',function(){
   var v=this.value;
   try{localStorage.setItem('alh_cur',v.toLowerCase())}catch(e){}
-  go({currency:v});
+  go({currency:v,market:v==='USD'?'us':''});
  });
 
  /* ملخص البحث (textContent فقط) */
