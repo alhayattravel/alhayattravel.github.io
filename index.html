@@ -42,7 +42,7 @@
  }catch(e){}
 })();
 </script>
-<script async type="module" src="https://tpwgts.com/wl_web/main.js?wl_id=21096"></script>
+<!-- سكريبت العلامة البيضاء (wl_id=21096) يعمل الآن داخل results.html -->
 <script>
 (function(){
  var ok=false;try{ok=[].some.call(document.styleSheets,function(x){return x.href&&/(tailwind|output)\.css/.test(x.href)&&x.cssRules&&x.cssRules.length>20})}catch(e){}
@@ -1083,15 +1083,9 @@ function wlRefresh(){
  wlWatch(false);
 }
 function startWL(q,oName,dName){
- wlConfig();
  const p=new URLSearchParams({origin_iata:q.o,origin_name:oName,destination_iata:q.d,destination_name:dName,depart_date:q.dep,adults:q.a,children:q.c,infants:q.i,trip_class:TC[q.cls]??0,currency:curCode().toUpperCase(),locale:currentLang,language:currentLang,with_request:'true'});
  if(q.ret)p.set('return_date',q.ret);
- const qs='?'+p.toString();
- $('fMsg').textContent='';$('fResults').innerHTML='';$('wlResults').classList.remove('hidden');
- history.pushState({wl:1},'',location.pathname+qs);
- _wlOn=true;
- window.dispatchEvent(new PopStateEvent('popstate',{state:{wl:1}}));
- wlWatch(true);scrollToResults();
+ window.location.href='results.html?'+p.toString();
 }
 async function searchFlights(){
  const msg=$('fMsg'),cls=$('fCls').value,base={cls,a:_pax.a,c:_pax.c,i:_pax.i,type:_type};
@@ -1117,6 +1111,7 @@ async function searchFlights(){
 function bootFromUrl(){
  const p=new URLSearchParams(location.search),o=(p.get('origin_iata')||'').toUpperCase(),d=(p.get('destination_iata')||'').toUpperCase();
  if(!/^[A-Z]{3}$/.test(o)||!/^[A-Z]{3}$/.test(d))return;
+ if(p.get('edit')!=='1'){location.replace('results.html'+location.search);return}
  const on=p.get('origin_name')||o,dn=p.get('destination_name')||d,ret=p.get('return_date')||'';
  $('fOrigin').value=`${on} (${o})`;_sel.o={code:o,name:on,text:$('fOrigin').value};
  $('fDest').value=`${dn} (${d})`;_sel.d={code:d,name:dn,text:$('fDest').value};
@@ -1124,8 +1119,7 @@ function bootFromUrl(){
  _pax={a:Math.min(9,Math.max(1,+p.get('adults')||1)),c:Math.min(6,Math.max(0,+p.get('children')||0)),i:Math.min(6,Math.max(0,+p.get('infants')||0))};paxUI();
  const tc=+p.get('trip_class')||0;$('fCls').value=tc===1?'business':tc===2?'first':'economy';
   setTrip(ret?'round':'oneway');
- navigateTo('flights');$('wlResults').classList.remove('hidden');
- _wlOn=true;wlConfig();wlWatch(true);
+ navigateTo('flights');try{history.replaceState(null,'',location.pathname)}catch{}
 }
 function renderPro(){
  const box=$('proSearchResultsContainer');if(!lastFlights||!box)return;
@@ -1295,6 +1289,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(localStorage.getItem('alh_lang')==='ar')switchLanguage('ar');else authUI();
  updateBottomIndicator(0);
  bootFromUrl();
+ try{const g=new URLSearchParams(location.search).get('go');if(['flights','hotels','cars'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
 });
 </script>
 
