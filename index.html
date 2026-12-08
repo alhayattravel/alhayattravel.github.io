@@ -23,10 +23,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ALHAYAT TRAVEL","alternateName":"Alhayat Travel","url":"https://alhayattravels.com","publisher":{"@type":"Organization","name":"ALHAYAT TRAVEL","logo":{"@type":"ImageObject","url":"https://alhayattravels.com/logo.png"}}}
 </script>
-<link rel="stylesheet" href="tailwind.css">
+<link rel="preconnect" href="https://tpwgts.com" crossorigin>
+<link rel="stylesheet" href="./dist/output.css">
+<!-- Travelpayouts White Label (wl_id=21096): يعرض الرحلات والتفاصيل والفلاتر داخل صفحتي -->
+<script async type="module" src="https://tpwgts.com/wl_web/main.js?wl_id=21096"></script>
 <script>
 (function(){
- var ok=false;try{ok=[].some.call(document.styleSheets,function(x){return x.href&&/tailwind\.css/.test(x.href)&&x.cssRules&&x.cssRules.length>20})}catch(e){}
+ var ok=false;try{ok=[].some.call(document.styleSheets,function(x){return x.href&&/(tailwind|output)\.css/.test(x.href)&&x.cssRules&&x.cssRules.length>20})}catch(e){}
  if(!ok)document.write('<script src="https://cdn.tailwindcss.com"><\/script><script>tailwind.config={darkMode:"class",theme:{extend:{colors:{brand:{dark:"#070D1E",card:"#0D1527",border:"#1E293B",accent:"#00B4D8",sky:"#38BDF8",gold:"#D4AF37"}}}}}<\/script>');
 })();
 </script>
@@ -62,6 +65,24 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 #bottomNavIndicator{position:absolute;left:0;top:0;height:3px;background:#00B4D8;border-radius:9999px;transition:.3s}
 [dir=rtl] .flip{transform:scaleX(-1)}
 .strip{scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+
+/* ===== White Label: إخفاء مربع بحثهم الجاهز تماماً (نستخدم مربع بحثنا فقط) ===== */
+#tpwl-search{display:none!important}
+#resultsSection{scroll-margin-top:84px}
+#wlResults{margin-top:1rem}
+/* ===== Autocomplete: المطارات والمدن ===== */
+.ac-wrap{position:relative}
+.ac-list{display:none;position:absolute;inset-inline:0;top:100%;margin-top:.25rem;z-index:45;max-height:19rem;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:.75rem;box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.ac-list.open{display:block}
+.ac-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}
+.ac-item:last-child{border-bottom:0}
+.ac-item:hover,.ac-item.act{background:#1e293b}
+.ac-ic{width:1.9rem;height:1.9rem;flex:none;border-radius:.6rem;background:rgba(14,165,233,.14);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.ac-main{min-width:0;flex:1}
+.ac-t{display:block;font-size:.8rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-s{display:block;font-size:.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-code{flex:none;font-weight:800;font-size:.72rem;color:#020617;background:#fbbf24;border-radius:.4rem;padding:.15rem .45rem;letter-spacing:.05em}
+.ac-empty{padding:.8rem;font-size:.75rem;color:#94a3b8;text-align:center}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white pb-24">
@@ -124,13 +145,13 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 
 <!-- FLIGHTS -->
 <div id="page-flights" class="page-view">
- <div class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="navigateTo('pro-search')" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
+ <div class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="scrollToResults()" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
  <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="flightApp" class="hidden mb-2">
  <div id="tripTypes" class="flex gap-2 mb-4 flex-wrap"><button type="button" data-type="round" onclick="setTrip('round')" class="article-tab-btn active-article-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button><button type="button" data-type="oneway" onclick="setTrip('oneway')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" data-type="multi" onclick="setTrip('multi')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
  <form onsubmit="event.preventDefault();searchFlights()" class="grid grid-cols-2 gap-3">
   <div id="simpleFields" class="col-span-2 grid grid-cols-2 gap-3">
-   <div class="col-span-2 md:col-span-1"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" list="dlO" oninput="placesSuggest(this,'dlO')" class="in" placeholder="Dubai / DXB" autocomplete="off"><datalist id="dlO"></datalist></div>
-   <div class="col-span-2 md:col-span-1"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" list="dlD" oninput="placesSuggest(this,'dlD')" class="in" placeholder="London / LHR" autocomplete="off"><datalist id="dlD"></datalist></div>
+   <div class="col-span-2 md:col-span-1 ac-wrap"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" class="in" placeholder="Dubai / DXB" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acO"><div id="acO" class="ac-list" role="listbox"></div></div>
+   <div class="col-span-2 md:col-span-1 ac-wrap"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" class="in" placeholder="London / LHR" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acD"><div id="acD" class="ac-list" role="listbox"></div></div>
    <div><label class="lb" for="fDep" data-ar="تاريخ الذهاب" data-en="Departure">Departure</label><input type="date" id="fDep" class="in"></div>
    <div id="fRetWrap"><label class="lb" for="fRet" data-ar="تاريخ العودة" data-en="Return">Return</label><input type="date" id="fRet" class="in"></div>
   </div>
@@ -138,7 +159,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   <div><label class="lb" for="fCls" data-ar="الفئة" data-en="Cabin class">Cabin class</label><select id="fCls" class="in"><option value="economy" data-ar="سياحية" data-en="Economy">Economy</option><option value="premium" data-ar="سياحية مميزة" data-en="Premium economy">Premium economy</option><option value="business" data-ar="رجال الأعمال" data-en="Business">Business</option><option value="first" data-ar="الدرجة الأولى" data-en="First">First</option></select></div>
   <div><label class="lb" for="fCur" data-ar="العملة" data-en="Currency">Currency</label><select id="fCur" class="in"><option value="usd">USD</option><option value="aed">AED</option><option value="sar">SAR</option><option value="egp">EGP</option><option value="eur">EUR</option><option value="gbp">GBP</option><option value="try">TRY</option><option value="qar">QAR</option><option value="kwd">KWD</option></select></div>
   <div class="col-span-2 grid grid-cols-1 md:grid-cols-3 gap-3"><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="بالغ" data-en="Adults">Adults</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('a',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pA" class="w-4 text-center font-bold">1</span><button type="button" onclick="pax('a',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="أطفال" data-en="Children">Children</div><div class="text-[10px] text-slate-400" data-ar="من 2 إلى 12 سنة" data-en="Ages 2–12">Ages 2–12</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('c',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pC" class="w-4 text-center font-bold">0</span><button type="button" onclick="pax('c',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="رضّع" data-en="Infants">Infants</div><div class="text-[10px] text-slate-400" data-ar="أقل من سنتين" data-en="Under 2">Under 2</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('i',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pI" class="w-4 text-center font-bold">0</span><button type="button" onclick="pax('i',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div></div>
-  <div id="cachedOpts" class="col-span-2 grid grid-cols-2 gap-3">
+  <div id="cachedOpts" class="col-span-2 grid grid-cols-2 gap-3" style="display:none">
    <div class="col-span-2"><label class="lb" for="fSort" data-ar="ترتيب النتائج" data-en="Sort results">Sort results</label><select id="fSort" class="in"><option value="cheapest" data-ar="الأرخص أولاً" data-en="Cheapest first">Cheapest first</option><option value="fastest" data-ar="الأسرع أولاً" data-en="Fastest first">Fastest first</option><option value="best" data-ar="الأفضل قيمة" data-en="Best value">Best value</option></select></div>
    <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" id="fFlex" class="accent-sky-500"><span data-ar="مرونة: الشهر كاملاً" data-en="Flexible: whole month">Flexible: whole month</span></label>
    <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" id="fDirect" class="accent-sky-500"><span data-ar="رحلات مباشرة فقط" data-en="Direct flights only">Direct flights only</span></label>
@@ -148,7 +169,14 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
  <p id="fMsg" class="text-xs text-slate-400 my-3" aria-live="polite"></p>
  <div id="fResults" class="space-y-3"></div>
 </div>
-<div id="tpwl-search" class="w-full"></div><div id="tpwl-tickets" class="w-full mt-4"></div></div>
+<section id="resultsSection" aria-label="Flight results">
+ <p id="wlStatus" class="hidden text-xs text-sky-400 text-center py-3" aria-live="polite"></p>
+ <div id="wlResults">
+  <div id="tpwl-search"></div>
+  <div id="tpwl-tickets" class="w-full"></div>
+  <div id="tpwl-modals"></div>
+ </div>
+</section></div>
 </div>
 
 <!-- EXPLORE -->
@@ -390,7 +418,7 @@ const CTRY={AE:'United Arab Emirates',SA:'Saudi Arabia',EG:'Egypt',KW:'Kuwait',Q
 /* ========== تحميل كسول للطرف الثالث ========== */
 const _ld={};
 function addScript(src,holder,mod,attrs){if(_ld[src])return;_ld[src]=1;const s=document.createElement('script');s.src=src;s.async=true;if(mod)s.type='module';for(const k in attrs||{})s.setAttribute(k,attrs[k]);(holder||document.head).appendChild(s)}
-function loadTP(){if(API)return;addScript('https://tpwgts.com/wl_web/main.js?wl_id=21096',null,true)}
+function loadTP(){/* سكريبت العلامة البيضاء محمّل في <head> */}
 function lazyWidgets(id){document.querySelectorAll('#page-'+id+' [data-lazy-script]').forEach(d=>addScript(d.dataset.lazyScript,d))}
 function loadZen(){if(_ld.zen)return;_ld.zen=1;const s=document.createElement('script');s.src='https://cpa.zenhotels.com/static/widget/scripts/a8aeb00be396bca1bc84675bf6f7d73f.js';s.async=true;const hide=()=>{$('zenHotelsLoader').style.display='none'};s.onload=hide;setTimeout(hide,8000);$('zenHotelsContainer').appendChild(s)}
 function loadCars(){const f=$('carsIframe');if(f.src==='about:blank'||f.getAttribute('src')==='about:blank')f.src=f.dataset.src}
@@ -843,6 +871,75 @@ function placesSuggest(inp,dl){
  if(!API||t.length<2||/\([A-Za-z]{3}\)\s*$/.test(t))return;
  _acT=setTimeout(async()=>{try{const r=await fetch(`${API}/places?term=${encodeURIComponent(t)}&locale=${currentLang}`);const a=await r.json();$(dl).innerHTML=a.map(x=>`<option value="${esc(x.name)} (${esc(x.code)})">${esc(x.country_name||'')}</option>`).join('')}catch{}},250);
 }
+/* ========== اقتراحات فورية للمطارات والمدن (Autocomplete عبر /places في الـ Worker) ========== */
+const _sel={o:null,d:null},_acCache=new Map();
+const acNorm=x=>{
+ const t=x.type==='airport'?'airport':'city',code=String(x.code||'').toUpperCase();
+ const city=x.city_name||(t==='city'?x.name:'')||x.name||'';
+ const airport=t==='airport'?(x.name||''):(x.main_airport_name||'');
+ return{code,t,city,airport,country:x.country_name||''};
+};
+async function acFetch(term,sig){
+ const k=currentLang+'|'+term.toLowerCase();
+ if(_acCache.has(k))return _acCache.get(k);
+ const r=await fetch(`${API}/places?term=${encodeURIComponent(term)}&locale=${currentLang}`,{signal:sig});
+ if(!r.ok)throw new Error('places');
+ const a=await r.json();
+ const l=(Array.isArray(a)?a:[]).map(acNorm).filter(x=>/^[A-Z]{3}$/.test(x.code)).slice(0,10);
+ _acCache.set(k,l);return l;
+}
+function acPaint(list,items,act,note){
+ if(note){list.innerHTML=`<div class="ac-empty">${esc(note)}</div>`;return}
+ list.innerHTML=items.map((x,i)=>{
+  const title=x.t==='airport'?(x.airport||x.city):x.city;
+  const sub=[x.t==='airport'?x.city:(x.airport||T('جميع المطارات','All airports')),x.country].filter(Boolean).join(' • ');
+  return `<div class="ac-item${i===act?' act':''}" role="option" data-i="${i}" aria-selected="${i===act}"><span class="ac-ic"><i class="fa-solid ${x.t==='airport'?'fa-plane-departure':'fa-city'}"></i></span><span class="ac-main"><span class="ac-t">${esc(title)}</span><span class="ac-s">${esc(sub)}</span></span><span class="ac-code">${esc(x.code)}</span></div>`;
+ }).join('');
+}
+function acAttach(inp,list,key){
+ let items=[],act=-1,tm,ctl;
+ const show=()=>{list.classList.add('open');inp.setAttribute('aria-expanded','true')};
+ const hide=()=>{list.classList.remove('open');inp.setAttribute('aria-expanded','false');act=-1};
+ const pick=i=>{
+  const x=items[i];if(!x)return;
+  const name=x.t==='airport'?(x.airport||x.city):x.city;
+  inp.value=`${name} (${x.code})`;_sel[key]={code:x.code,name,text:inp.value};hide();
+  if(key==='o')$('fDest').focus();
+ };
+ inp.addEventListener('input',()=>{
+  _sel[key]=null;clearTimeout(tm);if(ctl)ctl.abort();items=[];
+  const t=inp.value.trim();
+  if(!t||/\([A-Za-z]{3}\)\s*$/.test(t)){hide();return}
+  tm=setTimeout(async()=>{
+   ctl=new AbortController();acPaint(list,[],-1,T('جاري البحث...','Searching...'));show();
+   let res;
+   try{res=await acFetch(t,ctl.signal)}catch(e){if(e&&e.name==='AbortError')return;res=null}
+   if(inp.value.trim()!==t)return;
+   act=-1;
+   if(res===null){items=[];acPaint(list,[],-1,T('تعذّر جلب الاقتراحات','Could not load suggestions'))}
+   else if(!res.length){items=[];acPaint(list,[],-1,T('لا توجد نتائج مطابقة','No matching results'))}
+   else{items=res;acPaint(list,items,act)}
+   show();
+  },180);
+ });
+ inp.addEventListener('keydown',e=>{
+  if(!list.classList.contains('open')||!items.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;acPaint(list,items,act);
+   const el=list.children[act];if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+  }else if(e.key==='Enter'){e.preventDefault();pick(act>=0?act:0)}
+  else if(e.key==='Escape')hide();
+ });
+ inp.addEventListener('focus',()=>{if(items.length&&!_sel[key]&&inp.value.trim())show()});
+ inp.addEventListener('blur',()=>setTimeout(hide,150));
+ list.addEventListener('mousedown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{const el=e.target.closest('.ac-item');if(el)pick(+el.dataset.i)});
+}
+const pickCode=(inp,key)=>{
+ const s=_sel[key];if(s&&s.text===inp.value)return s;
+ const c=iata(inp.value);
+ return c?{code:c,name:inp.value.replace(/\s*\([A-Za-z]{3}\)\s*$/,'').trim()||c,text:inp.value}:null;
+};
 const dur=m=>m?`${Math.floor(m/60)}h ${m%60}m`:'';
 const stopsTxt=n=>n===0?T('مباشرة','Direct'):`${n??'?'} ${T('توقف','stop(s)')}`;
 const fdt=x=>x?`${x.slice(0,10)} ${x.slice(11,16)}`:'';
@@ -906,6 +1003,38 @@ function renderFlights(){
  $('fMsg').innerHTML=l.length?esc(T(`${l.length} نتيجة. الأسعار استرشادية من عمليات بحث حديثة وقد تتغير عند الحجز.`,`${l.length} results. Prices are indicative from recent searches and may change at booking.`)):`${esc(T('لا توجد أسعار محفوظة لهذا المسار حالياً.','No cached prices for this route right now.'))} <a class="text-sky-400 underline" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('ابحث مباشرة على Aviasales','Search live on Aviasales'))}</a>`;
  $('fResults').innerHTML=l.map(f=>flightCard(f,lastCur)).join('')+(l.length?`<p class="text-center pt-2"><a class="text-sky-400 underline text-xs" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('تحقق من السعر النهائي لعدد المسافرين على Aviasales','Check the final price for your travellers on Aviasales'))}</a></p>`:'');
 }
+/* درجة السفر بصيغة العلامة البيضاء: 0 سياحية، 1 رجال أعمال، 2 أولى */
+const TC={economy:0,premium:0,business:1,first:2};
+let _wlT;
+function scrollToResults(){const e=$('resultsSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function wlWatch(qs,canReload){
+ const st=$('wlStatus'),box=$('tpwl-tickets');
+ st.textContent=T('جاري البحث عن أفضل الرحلات...','Searching for the best flights...');st.classList.remove('hidden');
+ clearInterval(_wlT);let n=0;const max=canReload?12:30;
+ _wlT=setInterval(()=>{
+  n++;
+  if(box.childElementCount>0){clearInterval(_wlT);st.classList.add('hidden');try{sessionStorage.removeItem('alh_wl')}catch{}return}
+  if(n>=max){
+   clearInterval(_wlT);
+   let done=false;try{done=sessionStorage.getItem('alh_wl')===qs}catch{}
+   if(canReload&&!done){try{sessionStorage.setItem('alh_wl',qs)}catch{}location.reload();return}
+   st.textContent=T('ما زالت النتائج قيد التحميل. إن لم تظهر، أعد المحاولة بعد قليل.','Results are still loading. If they do not appear, please try again shortly.');
+  }
+ },500);
+}
+function startWL(q,oName,dName){
+ const p=new URLSearchParams({origin_iata:q.o,origin_name:oName,destination_iata:q.d,destination_name:dName,depart_date:q.dep,adults:q.a,children:q.c,infants:q.i,trip_class:TC[q.cls]??0,currency:$('fCur').value.toUpperCase(),with_request:'true'});
+ if(q.ret)p.set('return_date',q.ret);
+ const qs='?'+p.toString(),hadResults=$('tpwl-tickets').childElementCount>0;
+ $('fMsg').textContent='';$('fResults').innerHTML='';$('wlResults').classList.remove('hidden');
+ history.pushState({wl:1},'',location.pathname+qs);
+ if(hadResults){ /* نتائج سابقة: إعادة تحميل نظيفة لنفس الصفحة بالبحث الجديد */
+  try{sessionStorage.setItem('alh_wl',qs)}catch{}
+  location.reload();return;
+ }
+ window.dispatchEvent(new PopStateEvent('popstate',{state:{wl:1}}));
+ wlWatch(qs,true);scrollToResults();
+}
 async function searchFlights(){
  const msg=$('fMsg'),cls=$('fCls').value,base={cls,a:_pax.a,c:_pax.c,i:_pax.i,type:_type};
  if(_type==='multi'){
@@ -913,23 +1042,32 @@ async function searchFlights(){
   if(legs.some(l=>!l.o||!l.d||!l.dep))return msg.textContent=T('أكمل مدن وتواريخ كل الرحلات (اختر المدينة من القائمة أو اكتب رمز المطار).','Complete the cities and dates of every flight (pick from the list or type the airport code).');
   if(legs.some((l,k)=>k&&l.dep<legs[k-1].dep))return msg.textContent=T('يجب أن تكون التواريخ مرتبة.','Dates must be in order.');
   _q={...base,legs};
+  $('wlResults').classList.add('hidden');$('wlStatus').classList.add('hidden');
   return showLive(T('البحث متعدد المدن يتم مباشرة على Aviasales بأحدث الأسعار.','Multi-city search runs live on Aviasales with current prices.'));
  }
- const o=iata($('fOrigin').value),d=iata($('fDest').value),dep=$('fDep').value,ret=_type==='round'?$('fRet').value:'',flex=$('fFlex').checked;
- if(!o||!d)return msg.textContent=T('اختر مدينة المغادرة والوصول من القائمة أو اكتب رمز المطار (3 أحرف).','Pick departure and arrival cities from the list, or type a 3-letter airport code.');
+ const so=pickCode($('fOrigin'),'o'),sd=pickCode($('fDest'),'d'),dep=$('fDep').value,ret=_type==='round'?$('fRet').value:'';
+ if(!so||!sd)return msg.textContent=T('اختر مدينة المغادرة والوصول من القائمة أو اكتب رمز المطار (3 أحرف).','Pick departure and arrival cities from the list, or type a 3-letter airport code.');
+ if(so.code===sd.code)return msg.textContent=T('مدينة المغادرة والوصول متطابقتان.','Departure and arrival are the same.');
  if(!dep)return msg.textContent=T('اختر تاريخ الذهاب','Choose a departure date');
  if(_type==='round'&&!ret)return msg.textContent=T('اختر تاريخ العودة أو غيّر النوع إلى ذهاب فقط','Choose a return date or switch to one way');
  if(ret&&ret<dep)return msg.textContent=T('تاريخ العودة يجب أن يكون بعد الذهاب','Return date must be after departure');
- _q={...base,o,d,dep,ret};
- if(cls!=='economy')return showLive(T('أسعار هذه الدرجة تُعرض مباشرة على Aviasales ولا تتوفر في الأسعار المحفوظة.','Prices for this cabin are shown live on Aviasales and are not available in cached prices.'));
- const q=new URLSearchParams({origin:o,destination:d,departure_at:flex?dep.slice(0,7):dep,one_way:ret?'false':'true',direct:$('fDirect').checked?'true':'false',currency:$('fCur').value});
- if(ret)q.set('return_at',flex?ret.slice(0,7):ret);
- msg.textContent=T('جاري البحث...','Searching...');$('fResults').innerHTML='';
- try{
-  const r=await fetch(`${API}/flights?${q}`),j=await r.json();
-  if(!j.success)throw 0;
-  lastFlights=j.data||[];lastCur=j.currency||$('fCur').value;renderFlights();renderPro();
- }catch{msg.textContent=T('تعذّر جلب النتائج، حاول مرة أخرى.','Could not load results, please try again.')}
+ _q={...base,o:so.code,d:sd.code,dep,ret};
+ startWL(_q,so.name,sd.name);
+}
+/* فتح الصفحة مباشرة على النتائج عندما يحمل الرابط معلمات البحث (إعادة تحميل / مشاركة الرابط) */
+function bootFromUrl(){
+ const p=new URLSearchParams(location.search),o=(p.get('origin_iata')||'').toUpperCase(),d=(p.get('destination_iata')||'').toUpperCase();
+ if(!/^[A-Z]{3}$/.test(o)||!/^[A-Z]{3}$/.test(d))return;
+ const on=p.get('origin_name')||o,dn=p.get('destination_name')||d,ret=p.get('return_date')||'';
+ $('fOrigin').value=`${on} (${o})`;_sel.o={code:o,name:on,text:$('fOrigin').value};
+ $('fDest').value=`${dn} (${d})`;_sel.d={code:d,name:dn,text:$('fDest').value};
+ $('fDep').value=p.get('depart_date')||'';$('fRet').value=ret;
+ _pax={a:Math.min(9,Math.max(1,+p.get('adults')||1)),c:Math.min(6,Math.max(0,+p.get('children')||0)),i:Math.min(6,Math.max(0,+p.get('infants')||0))};paxUI();
+ const tc=+p.get('trip_class')||0;$('fCls').value=tc===1?'business':tc===2?'first':'economy';
+ const cur=(p.get('currency')||'').toLowerCase();if(cur&&[...$('fCur').options].some(x=>x.value===cur))$('fCur').value=cur;
+ setTrip(ret?'round':'oneway');
+ navigateTo('flights');$('wlResults').classList.remove('hidden');
+ wlWatch(location.search,false);setTimeout(scrollToResults,450);
 }
 function renderPro(){
  const box=$('proSearchResultsContainer');if(!lastFlights||!box)return;
@@ -946,8 +1084,8 @@ function initFlightUI(){
  ['filterPrice','filterDuration','filterAirline','sortResultsBy'].forEach(i=>$(i).addEventListener('change',renderPro));
  ['fSort','fDirect'].forEach(i=>$(i).addEventListener('change',()=>lastFlights&&renderFlights()));
  renderLegs();paxUI();
- if(!API)return;
- $('flightApp').classList.remove('hidden');$('tpwl-search').style.display='none';$('tpwl-tickets').style.display='none';
+ acAttach($('fOrigin'),$('acO'),'o');acAttach($('fDest'),$('acD'),'d');
+ $('flightApp').classList.remove('hidden');
 }
 
 /* ========== التهيئة ========== */
@@ -959,6 +1097,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  checkStoredUser();renderStrip();hydrate(document.querySelector('.hero'));initFlightUI();
  if(localStorage.getItem('alh_lang')==='ar')switchLanguage('ar');else authUI();
  updateBottomIndicator(0);
+ bootFromUrl();
 });
 </script>
 
