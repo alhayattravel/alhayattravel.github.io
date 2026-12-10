@@ -35,10 +35,13 @@
   c=String(localStorage.getItem('alh_cur')||st.currency||'usd').toLowerCase();
   l=localStorage.getItem('alh_lang')==='ar'?'ar':'en';
  }catch(e){}
+ /* market=us صراحةً عند اختيار الدولار؛ هذا مطلب المستخدم، ولم يوثّق Travelpayouts أن wl_web يقرأه فعلياً، لكنه غير ضار إن تجاهله */
+ var mk=c==='usd'?'us':'';
  window.TPWL_BACKEND_CONFIGURATION={currency:c.toUpperCase(),locale:l,language:l};
+ if(mk)window.TPWL_BACKEND_CONFIGURATION.market=mk;
  try{
   var p=new URLSearchParams(location.search);
-  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')){p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);history.replaceState(history.state,'',location.pathname+'?'+p.toString())}
+  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')){p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);if(mk)p.set('market',mk);else p.delete('market');history.replaceState(history.state,'',location.pathname+'?'+p.toString())}
  }catch(e){}
 })();
 </script>
@@ -118,6 +121,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .cal-d.mi{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.5);color:#fcd34d}
 .cal-d.hi{background:rgba(244,63,94,.2);border-color:rgba(244,63,94,.5);color:#fda4af}
 .cal-d.sel{outline:2px solid #38bdf8;outline-offset:1px}
+.cal-d.nd{color:#64748b}
 .cal-d.empty{visibility:hidden}
 .cal-lg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;justify-content:center;margin-top:.8rem;font-size:.68rem;color:#cbd5e1}
 .cal-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:.2rem;margin-inline-end:.3rem;vertical-align:-1px}
@@ -1057,6 +1061,7 @@ function scrollToResults(){const e=$('resultsSection');if(e)e.scrollIntoView({be
 function wlConfig(){
  const c=window.TPWL_BACKEND_CONFIGURATION=window.TPWL_BACKEND_CONFIGURATION||{};
  c.currency=curCode().toUpperCase();c.locale=currentLang;c.language=currentLang;
+ if(curCode()==='usd')c.market='us';else delete c.market;
 }
 /* مراقبة ظهور النتائج بدون مؤقتات وبدون إعادة تحميل الصفحة */
 function wlWatch(scroll){
@@ -1078,6 +1083,7 @@ function wlRefresh(){
  const p=new URLSearchParams(location.search);
  if(!p.get('origin_iata'))return;
  p.set('currency',curCode().toUpperCase());p.set('locale',currentLang);p.set('language',currentLang);
+ if(curCode()==='usd')p.set('market','us');else p.delete('market');
  history.replaceState({wl:1},'',location.pathname+'?'+p.toString());
  window.dispatchEvent(new PopStateEvent('popstate',{state:{wl:1}}));
  wlWatch(false);
@@ -1193,6 +1199,7 @@ function renderRecent(){
 function resultsUrl(x){
  const p=new URLSearchParams({origin_iata:x.o,origin_name:x.oName||x.o,destination_iata:x.d,destination_name:x.dName||x.d,depart_date:x.dep,adults:x.a||1,children:x.c||0,infants:x.i||0,trip_class:TC[x.cls]??0,currency:String(x.cur||curCode()).toUpperCase(),locale:currentLang,language:currentLang,with_request:'true'});
  if(x.ret)p.set('return_date',x.ret);
+ if(String(x.cur||curCode()).toLowerCase()==='usd')p.set('market','us');
  return 'results.html?'+p.toString();
 }
 /* تعبئة كل حقول مربع البحث (النص + الرمز المخفي + التواريخ + الركاب) */
@@ -1276,7 +1283,8 @@ function calPaint(prices,state){
  for(let d=1;d<=days;d++){
   const iso=isoD(y,m,d),pr=prices&&prices[iso],tier=pr?(pr<=t1?'lo':pr<=t2?'mi':'hi'):'';
   const isSel=iso===sel||(tgt==='fRet'&&iso===dep);
-  cells+=`<button type="button" class="cal-d ${tier} ${isSel?'sel':''}" data-d="${iso}" ${iso<min?'disabled':''}>${d}${pr?`<small>${fmt(pr)}</small>`:''}</button>`;
+  const nd=!pr&&iso>=min; /* يوم قابل للاختيار بلا سعر حقيقي: شرطة رمادية هادئة، بلا أي لون أو رقم مولَّد */
+  cells+=`<button type="button" class="cal-d ${tier}${nd?' nd':''} ${isSel?'sel':''}" data-d="${iso}" ${iso<min?'disabled':''}>${d}${pr?`<small>${fmt(pr)}</small>`:(nd?'<small>—</small>':'')}</button>`;
  }
  const now=new Date(),minIdx=now.getFullYear()*12+now.getMonth(),idx=y*12+m;
  const note={noroute:T('اختر مطار الانطلاق والوجهة أولاً لعرض أسعار الشهر','Select origin and destination first to see monthly prices'),load:T('جاري تحميل الأسعار...','Loading prices...'),none:T('لا تتوفر أسعار لهذا الشهر','No prices available for this month'),err:T('تعذّر تحميل الأسعار الآن','Could not load prices right now'),ok:`${T('الأسعار بعملة','Prices in')} ${curCode().toUpperCase()} • ${T('للبالغ الواحد','per adult')}`}[state];
