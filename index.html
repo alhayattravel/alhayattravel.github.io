@@ -105,31 +105,13 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .ac-s{display:block;font-size:.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-code{flex:none;font-weight:800;font-size:.72rem;color:#020617;background:#fbbf24;border-radius:.4rem;padding:.15rem .45rem;letter-spacing:.05em}
 .ac-empty{padding:.8rem;font-size:.75rem;color:#94a3b8;text-align:center}
-/* ===== قسم العروض ===== */
+/* ===== قسم العروض (ودجت العروض) ===== */
 .dl-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
 .dl-title{display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:900;color:#fff;margin:0}
 .dl-title i{color:#fbbf24}
 .dl-sub{font-size:.7rem;color:#94a3b8;margin:.2rem 0 0}
-.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-@media(min-width:768px){.dl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.dl-card{display:flex;flex-direction:column;overflow:hidden;border-radius:1rem;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
-.dl-card:hover{transform:translateY(-3px);border-color:rgba(251,191,36,.55)}
-.dl-img{position:relative;height:6.5rem;overflow:hidden;background:linear-gradient(135deg,#0c4a6e,#1e293b)}
-.dl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dl-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(7,13,30,.92));pointer-events:none}
-.dl-city{position:absolute;inset-inline-start:.7rem;bottom:.5rem;z-index:1;font-weight:900;color:#fff;font-size:.95rem;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.dl-tag{position:absolute;inset-inline-end:.5rem;top:.5rem;z-index:1;background:linear-gradient(90deg,#fde68a,#f59e0b);color:#1e1b0b;font-size:.6rem;font-weight:900;padding:.15rem .55rem;border-radius:999px}
-.dl-body{padding:.7rem .8rem .8rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
-.dl-route{font-size:.68rem;color:#94a3b8;line-height:1.5}
-.dl-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:.4rem;margin-top:auto}
-.dl-from{font-size:.6rem;color:#94a3b8;display:block}
-.dl-price{font-size:1.1rem;font-weight:900;color:#fbbf24;line-height:1.1}
-.dl-go{width:2rem;height:2rem;border-radius:.6rem;background:#0ea5e9;color:#020617;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;transition:background .2s}
-.dl-card:hover .dl-go{background:#38bdf8}
-[dir=rtl] .dl-go i{transform:scaleX(-1)}
-.dl-sk{height:12rem;border-radius:1rem}
-.dl-empty{grid-column:1/-1;text-align:center;font-size:.75rem;color:#94a3b8;padding:1.5rem 0}
-.dl-note{font-size:.62rem;color:#64748b;text-align:center;margin:.75rem 0 0}
+.dl-widget{min-height:14rem;width:100%;border-radius:1rem;overflow:hidden;background:#0D1527;border:1px solid rgba(255,255,255,.08)}
+.dl-widget iframe{max-width:100%;border:0}
 /* ===== تقويم الأسعار ===== */
 #fDep,#fRet{cursor:pointer}
 .cal-ov{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:1rem}
@@ -213,10 +195,9 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <section id="dealsSec" class="c rounded-2xl p-4 mb-6" aria-labelledby="dealsTitle">
  <div class="dl-head"><div>
   <h3 id="dealsTitle" class="dl-title"><i class="fa-solid fa-fire"></i><span data-ar="عروض الطيران المميزة" data-en="Featured Flight Deals">Featured Flight Deals</span></h3>
-  <p class="dl-sub" data-ar="أرخص الأسعار المتاحة حالياً من دبي" data-en="Lowest fares available right now from Dubai">Lowest fares available right now from Dubai</p>
+  <p class="dl-sub" data-ar="أحدث عروض الرحلات المتاحة الآن" data-en="The latest flight offers available now">The latest flight offers available now</p>
  </div></div>
- <div id="dealsGrid" class="dl-grid" aria-live="polite"><div class="dl-sk sk"></div><div class="dl-sk sk"></div><div class="dl-sk sk"></div><div class="dl-sk sk"></div></div>
- <p class="dl-note" data-ar="الأسعار استرشادية من عمليات بحث حديثة وقد تتغير عند الحجز." data-en="Prices are indicative from recent searches and may change at booking.">Prices are indicative from recent searches and may change at booking.</p>
+ <div id="dealsHome" class="dl-widget" data-deals-widget="lazy" data-limit="4"></div>
 </section>
 <div class="c rounded-2xl p-4 mt-8"><div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-amber-400 flex items-center justify-center text-[10px] font-black text-slate-900">4.8</div><div><div class="flex text-amber-400 text-[11px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div><p class="text-[11px] text-slate-300 font-bold mt-0.5" data-ar="موثوق من 12,450+ مسافر حول العالم" data-en="Trusted by 12,450+ travelers worldwide">Trusted by 12,450+ travelers worldwide</p></div></div><div class="flex items-center gap-3 text-[10px] text-slate-400"><span><i class="fa-solid fa-shield-halved text-emerald-400"></i> <span data-ar="دفع آمن" data-en="Secure Payment">Secure Payment</span></span><span><i class="fa-solid fa-bolt text-amber-400"></i> <span data-ar="تأكيد فوري" data-en="Instant Confirmation">Instant Confirmation</span></span><span><i class="fa-solid fa-headset text-sky-400"></i> <span data-ar="دعم 24/7" data-en="24/7 Support">24/7 Support</span></span></div></div></div>
 </div>
@@ -312,7 +293,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
    <p class="text-xs text-slate-400" data-ar="أقوى عروض الرحلات اليومية والوجهات الرخيصة المحدثة فوراً" data-en="The strongest daily trip offers and cheap destinations updated instantly">The strongest daily trip offers and cheap destinations updated instantly</p></div>
   <div id="dynamicOffersFromPanel" class="space-y-4 mb-6"></div>
   <div id="dynamicOffersLoader" class="text-center py-2 text-[11px] text-slate-500"><i class="fa-solid fa-spinner fa-spin"></i> <span data-ar="جاري تحميل العروض..." data-en="Loading offers...">Loading offers...</span></div>
-  <div class="space-y-4"><div class="bx"><h4 class="text-sm font-bold text-sky-400 mb-3 flex items-center gap-2"><i class="fa-solid fa-plane-departure"></i> <span data-ar="رحلات رخيصة (Budget Flights)" data-en="Budget Flights">Budget Flights</span></h4><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 flex justify-between items-center"><div><span class="text-xs font-bold text-white block" data-ar="من الرياض (RUH) إلى دبي (DXB)" data-en="From Riyadh (RUH) to Dubai (DXB)">From Riyadh (RUH) to Dubai (DXB)</span><span class="text-[10px] text-slate-400" data-ar="طيران اقتصادي مباشر" data-en="Direct budget flight">Direct budget flight</span></div><div class="text-start"><span class="text-amber-400 font-bold text-sm block" data-ar="تبدأ من $99" data-en="Starts at $99">Starts at $99</span><button onclick="navigateTo('flights')" class="text-[10px] text-sky-400 underline" data-ar="احجز الآن" data-en="Book Now">Book Now</button></div></div><div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 flex justify-between items-center"><div><span class="text-xs font-bold text-white block" data-ar="من جدة (JED) إلى إسطنبول (IST)" data-en="From Jeddah (JED) to Istanbul (IST)">From Jeddah (JED) to Istanbul (IST)</span><span class="text-[10px] text-slate-400" data-ar="عرض خاص محدود الأيام" data-en="Limited days special offer">Limited days special offer</span></div><div class="text-start"><span class="text-amber-400 font-bold text-sm block" data-ar="تبدأ من $145" data-en="Starts at $145">Starts at $145</span><button onclick="navigateTo('flights')" class="text-[10px] text-sky-400 underline" data-ar="احجز الآن" data-en="Book Now">Book Now</button></div></div></div></div><div class="bx"><h4 class="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-2"><i class="fa-solid fa-fire text-amber-500"></i> <span data-ar="عروض اليوم (Today's Hot Deals)" data-en="Today's Hot Deals">Today's Hot Deals</span></h4><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 flex justify-between items-center"><div><span class="text-xs font-bold text-white block" data-ar="باقة فندق + طيران (شرم الشيخ)" data-en="Hotel + Flight Package (Sharm El Sheikh)">Hotel + Flight Package (Sharm El Sheikh)</span><span class="text-[10px] text-slate-400" data-ar="إقامة 4 ليالٍ مع الفطور" data-en="4 nights stay with breakfast">4 nights stay with breakfast</span></div><div class="text-start"><span class="text-amber-400 font-bold text-sm block" data-ar="خصم 35%" data-en="35% OFF">35% OFF</span><button onclick="navigateTo('hotels')" class="text-[10px] text-sky-400 underline" data-ar="اكتشف العرض" data-en="Explore Offer">Explore Offer</button></div></div><div class="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 flex justify-between items-center"><div><span class="text-xs font-bold text-white block" data-ar="تأجير سيارات في أوروبا" data-en="Car rental in Europe">Car rental in Europe</span><span class="text-[10px] text-slate-400" data-ar="بدون رسوم إلغاء" data-en="No cancellation fees">No cancellation fees</span></div><div class="text-start"><span class="text-amber-400 font-bold text-sm block" data-ar="وفر حتى $50" data-en="Save up to $50">Save up to $50</span><button onclick="navigateTo('cars')" class="text-[10px] text-sky-400 underline" data-ar="استأجر الآن" data-en="Rent Now">Rent Now</button></div></div></div></div></div>
+  <div id="dealsPage" class="dl-widget" data-deals-widget="1" data-limit="8"></div>
  </div>
 </div>
 
@@ -530,7 +511,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(id==='destinations')lazyWidgets(id);
  if(id==='drops'&&window.startOffers)startOffers();
  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active-page'));
- t.classList.add('active-page');
+ t.classList.add('active-page');dealsMount();
  if(add&&historyStack[historyStack.length-1]!==id)historyStack.push(id);
  $('brandLogoContainer').style.display=id==='home'?'flex':'none';
  $('backButtonContainer').classList.toggle('hidden',id==='home');
@@ -1048,7 +1029,7 @@ function summary(){
 }
 function showLive(note){
  $('fMsg').textContent=note;
- $('fResults').innerHTML=`<div class="bx text-center space-y-3"><p class="text-sm text-slate-300 leading-7">${esc(summary())}</p><a href="${liveLink()}" target="_blank" rel="noopener sponsored" class="bt !inline-block !w-auto px-6 !py-3">${T('ابحث مباشرة على الموقع الرسمي','Search live on the official site')} →</a></div>`;
+ $('fResults').innerHTML=`<div class="bx text-center space-y-3"><p class="text-sm text-slate-300 leading-7">${esc(summary())}</p><a href="${liveLink()}" target="_blank" rel="noopener sponsored" class="bt !inline-block !w-auto px-6 !py-3">${T('ابحث الآن','Search now')} →</a></div>`;
 }
 function setTrip(t){
  _type=t;
@@ -1088,8 +1069,8 @@ function sortFlights(l,m){
 }
 function renderFlights(){
  const l=sortFlights(lastFlights.filter(f=>!$('fDirect').checked||(!f.transfers&&!f.return_transfers)),$('fSort').value);
- $('fMsg').innerHTML=l.length?esc(T(`${l.length} نتيجة. الأسعار استرشادية من عمليات بحث حديثة وقد تتغير عند الحجز.`,`${l.length} results. Prices are indicative from recent searches and may change at booking.`)):`${esc(T('لا توجد أسعار محفوظة لهذا المسار حالياً.','No cached prices for this route right now.'))} <a class="text-sky-400 underline" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('ابحث مباشرة على الموقع الرسمي','Search live on the official site'))}</a>`;
- $('fResults').innerHTML=l.map(f=>flightCard(f,lastCur)).join('')+(l.length?`<p class="text-center pt-2"><a class="text-sky-400 underline text-xs" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('تحقق من السعر النهائي لعدد المسافرين على الموقع الرسمي','Check the final price for your travellers on the official site'))}</a></p>`:'');
+ $('fMsg').innerHTML=l.length?esc(T(`${l.length} نتيجة. الأسعار استرشادية من عمليات بحث حديثة وقد تتغير عند الحجز.`,`${l.length} results. Prices are indicative from recent searches and may change at booking.`)):`${esc(T('لا توجد أسعار محفوظة لهذا المسار حالياً.','No cached prices for this route right now.'))} <a class="text-sky-400 underline" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('ابحث الآن','Search now'))}</a>`;
+ $('fResults').innerHTML=l.map(f=>flightCard(f,lastCur)).join('')+(l.length?`<p class="text-center pt-2"><a class="text-sky-400 underline text-xs" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('تحقق من السعر النهائي لعدد المسافرين','Check the final price for your travellers'))}</a></p>`:'');
 }
 /* درجة السفر بصيغة العلامة البيضاء: 0 سياحية، 1 رجال أعمال، 2 أولى */
 /* حروف الفئة Y/W/C/F هي الصيغة الموثّقة من Travelpayouts في Flight Search API الحديثة (وليست الصيغة الرقمية
@@ -1146,7 +1127,7 @@ async function searchFlights(){
   if(legs.some((l,k)=>k&&l.dep<legs[k-1].dep))return msg.textContent=T('يجب أن تكون التواريخ مرتبة.','Dates must be in order.');
   _q={...base,legs};
   $('wlResults').classList.add('hidden');$('wlStatus').classList.add('hidden');_wlOn=false;
-  return showLive(T('البحث متعدد المدن يتم مباشرة على الموقع الرسمي بأحدث الأسعار.','Multi-city search runs live on the official site with current prices.'));
+  return showLive(T('البحث متعدد المدن يتم مباشرة بأحدث الأسعار.','Multi-city search runs live with current prices.'));
  }
  const so=pickCode($('fOrigin'),'o'),sd=pickCode($('fDest'),'d'),dep=$('fDep').value,ret=_type==='round'?$('fRet').value:'';
  if(!so||!sd)return msg.textContent=T('اختر مدينة المغادرة والوصول من القائمة أو اكتب رمز المطار (3 أحرف).','Pick departure and arrival cities from the list, or type a 3-letter airport code.');
@@ -1371,66 +1352,37 @@ function calInit(){
  addEventListener('keydown',e=>{if(e.key==='Escape')calClose()});
 }
 
-/* ========== قسم العروض (أسعار حقيقية فقط عبر الـ Worker، بلا أي أرقام تقديرية) ========== */
-const DEAL_ORG={code:'DXB',n:['دبي','Dubai']};
-const DEAL_DEST=[
- {c:'IST',n:['إسطنبول','Istanbul'],w:'Istanbul',k:'istanbul'},
- {c:'CAI',n:['القاهرة','Cairo'],w:'Cairo',k:'cairo'},
- {c:'LON',n:['لندن','London'],w:'London',k:'london'},
- {c:'BKK',n:['بانكوك','Bangkok'],w:'Bangkok',k:'bangkok'},
- {c:'PAR',n:['باريس','Paris'],w:'Paris',k:'paris'},
- {c:'TBS',n:['تبليسي','Tbilisi'],w:'Tbilisi',k:'tbilisi'},
- {c:'KUL',n:['كوالالمبور','Kuala Lumpur'],w:'Kuala_Lumpur',k:'kualalumpur'},
- {c:'AMM',n:['عمّان','Amman'],w:'Amman',k:'amman'}
-];
-var _deals=null,_dealsTok=0,_dealsSeen=false;
-function dealMonths(){
- const d=new Date();d.setDate(d.getDate()+10);
- const a=`${d.getFullYear()}-${pad2(d.getMonth()+1)}`;
- d.setMonth(d.getMonth()+1,1);
- return[a,`${d.getFullYear()}-${pad2(d.getMonth()+1)}`];
+/* ========== ودجت العروض (promo_id=4563): يُحمَّل بلغة وعملة الموقع الحاليتين ========== */
+var _dealsSeen=false;
+function dealsSrc(limit){
+ const u=new URL('https://tpwgts.com/content');
+ const q={currency:curCode().toUpperCase(),trs:'564484',shmarker:'758619',locale:currentLang==='ar'?'ar':'en',limit:String(limit||4),powered_by:'false',form_background_color:'0D1527',promo_id:'4563',campaign_id:'111'};
+ for(const k in q)u.searchParams.set(k,q[k]);
+ return u.toString();
 }
-async function dealFetch(dest,cur,month){
- const r=await fetch(`${API}/flights?origin=${DEAL_ORG.code}&destination=${dest.c}&departure_at=${month}&currency=${cur}&one_way=true`);
- if(!r.ok)throw new Error('deals');
- const j=await r.json();
- const rows=(j&&Array.isArray(j.data)?j.data:[]).filter(f=>f&&+f.price>0&&/^\d{4}-\d{2}-\d{2}/.test(f.departure_at||''));
- if(!rows.length)return null;
- const b=rows.reduce((m,f)=>+f.price<+m.price?f:m);
- return{c:dest.c,price:+b.price,dep:String(b.departure_at).slice(0,10),cur:String((j&&j.currency)||cur).toLowerCase()};
+function dealsMountOne(box){
+ const src=dealsSrc(box.dataset.limit);
+ if(box.dataset.src===src)return; /* نفس اللغة والعملة محمَّلة مسبقاً */
+ box.dataset.src=src;box.innerHTML='';
+ const s=document.createElement('script');
+ s.async=true;s.charset='utf-8';s.src=src;
+ s.setAttribute('data-affilid','travelpayoutswidget');
+ s.setAttribute('data-sub1','c13feffc86684af3b85c4e3e2-758619');
+ box.appendChild(s);
 }
-async function dealsLoad(){
- const box=$('dealsGrid');if(!box)return;
- const cur=curCode(),tok=++_dealsTok;
- box.innerHTML='<div class="dl-sk sk"></div><div class="dl-sk sk"></div><div class="dl-sk sk"></div><div class="dl-sk sk"></div>';
- const [m1,m2]=dealMonths();
- const res=await Promise.all(DEAL_DEST.map(async d=>{try{return(await dealFetch(d,cur,m1))||(await dealFetch(d,cur,m2))}catch{return null}}));
- if(tok!==_dealsTok)return;
- _deals={cur,list:res.filter(Boolean).sort((a,b)=>a.price-b.price).slice(0,4)};
- dealsPaint();
+/* يُحمَّل الودجت في الصفحة الظاهرة فقط، ويُفرَّغ في الصفحات المخفية لتجنّب تكرار نفس الودجت في الصفحة */
+function dealsMount(){
+ document.querySelectorAll('[data-deals-widget]').forEach(box=>{
+  const pg=box.closest('.page-view');
+  const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen);
+  if(!on){if(box.dataset.src){box.dataset.src='';box.innerHTML=''}return}
+  dealsMountOne(box);
+ });
 }
-function dealsPaint(){
- const box=$('dealsGrid');if(!box||!_deals)return;
- const l=_deals.list;
- if(!l.length){box.innerHTML=`<div class="dl-empty">${esc(T('لا توجد عروض متاحة حالياً. ابحث عن رحلتك مباشرة من الأعلى.','No deals available right now. Search for your trip from the top.'))}</div>`;return}
- const ar=currentLang==='ar',up=_deals.cur.toUpperCase();
- const money=v=>{try{return new Intl.NumberFormat(ar?'ar-AE-u-nu-latn':'en-US',{style:'currency',currency:up,maximumFractionDigits:0}).format(v)}catch{return Math.round(v)+' '+up}};
- const dfmt=iso=>{try{return new Intl.DateTimeFormat(ar?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'short'}).format(new Date(iso+'T12:00:00'))}catch{return iso}};
- const oN=DEAL_ORG.n[ar?0:1];
- box.innerHTML=l.map((x,i)=>{
-  const d=DEAL_DEST.find(z=>z.c===x.c),dn=d.n[ar?0:1];
-  const href=resultsUrl({o:DEAL_ORG.code,oName:oN,d:x.c,dName:dn,dep:x.dep,ret:'',a:1,c:0,i:0,cls:'economy',cur:_deals.cur});
-  return `<a class="dl-card c" href="${esc(href)}"><div class="dl-img sk"><img data-wiki="${esc(d.w)}" data-sz="big" data-kw="${esc(d.k)}" data-i="${i+1}" data-w="480" data-h="260" alt="" style="opacity:0;transition:opacity .6s" onload="this.style.opacity=1;this.parentNode.classList.remove('sk')">${i===0?`<span class="dl-tag">${esc(T('الأرخص','Best price'))}</span>`:''}<span class="dl-city">${esc(dn)}</span></div><div class="dl-body"><div class="dl-route">${esc(oN)} → ${esc(dn)}<br>${esc(dfmt(x.dep))} • ${esc(T('ذهاب فقط','One way'))}</div><div class="dl-foot"><div><span class="dl-from">${esc(T('ابتداءً من','From'))}</span><span class="dl-price" dir="ltr">${esc(money(x.price))}</span></div><span class="dl-go"><i class="fa-solid fa-arrow-right"></i></span></div></div></a>`;
- }).join('');
- hydrate(box);
-}
-function dealsRefresh(){
- if(!_dealsSeen)return;
- if(_deals&&_deals.cur===curCode())dealsPaint();else dealsLoad();
-}
+function dealsRefresh(){dealsMount()}
 function dealsInit(){
  const s=$('dealsSec');if(!s)return;
- const go=()=>{if(_dealsSeen)return;_dealsSeen=true;dealsLoad()};
+ const go=()=>{_dealsSeen=true;dealsMount()};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'200px'});io.observe(s)}else go();
 }
 
