@@ -251,24 +251,6 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  $('rsMeta').textContent=dep+(ret?' → '+ret:'')+' • '+px+' • '+cn+' • '+C.toUpperCase();
  $('rsMeta').dir='auto';
 
- /* فئة غير سياحية: الرابط الآن يحمل أيضاً flightSearch=<الصيغة الموثّقة من Travelpayouts> وهي المعامل الذي
-    يُفترض أن يُشغّل محرك wl_web فعلياً بالفئة الصحيحة. لكن wl_web يبقى سكربتاً مغلق المصدر، فلا نملك طريقة
-    لنتحقق برمجياً من أن النتائج المعروضة فعلاً بهذه الفئة، لذا نُبقي رابط تأكيد مباشر وصحيح 100% على Aviasales
-    بنفس الفئة بالضبط، كشبكة أمان فقط، لا كدليل على وجود خلل. */
- if(cabinKey!=='economy'){
-  var cabNotice=document.createElement('div');
-  cabNotice.className='c';
-  cabNotice.style.cssText='margin-top:.75rem;padding:.85rem 1rem;border-radius:1rem;border-color:rgba(251,191,36,.4);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap';
-  var cnIcon=document.createElement('i');cnIcon.className='fa-solid fa-circle-exclamation';cnIcon.style.color='#fbbf24';
-  var cnTxt=document.createElement('span');cnTxt.style.cssText='font-size:.75rem;color:#e2e8f0;flex:1 1 16rem';
-  cnTxt.textContent=T('اخترت فئة '+cn+'. النتائج أدناه قد لا تعكس هذه الفئة بدقة دائماً، فتأكد من توفرها وسعرها الصحيح:','You selected '+cn+' class. Results below may not always reflect this cabin precisely, so confirm its exact availability and price:');
-  var cnLink=document.createElement('a');cnLink.target='_blank';cnLink.rel='noopener sponsored';cnLink.className='bt';cnLink.style.whiteSpace='nowrap';
-  cnLink.textContent=T('تأكيد فئة '+cn+' على الموقع الرسمي','Confirm '+cn+' on the official site');
-  cnLink.href=live();
-  cabNotice.appendChild(cnIcon);cabNotice.appendChild(cnTxt);cabNotice.appendChild(cnLink);
-  $('rsSum').insertAdjacentElement('afterend',cabNotice);
- }
-
  /* حفظ البحث في السجل الموحد (آخر 5 عمليات دون تكرار) */
  (function(){try{
   var K='alhayat_recent_searches',a=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(a))a=[];
@@ -320,17 +302,10 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   var n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
   return O+dm(dep)+D+(ret?dm(ret):'')+letter+n;
  }
- function live(){
-  var cls={economy:'',premium:'w',business:'c',first:'f'}[cabinKey]||''; /* كانت premium تُفقد سابقاً هنا دوماً */
-  return 'https://www.aviasales.com/search/'+wlCode(cls)+'?marker=758619';
- }
  ht=setTimeout(function(){
   if(box.childElementCount)return;
   var h=$('rsHint');h.style.display='block';h.innerHTML='';
-  h.appendChild(document.createTextNode(T('ما زالت النتائج قيد التحميل. ','Results are still loading. ')));
-  var a=document.createElement('a');a.href=live();a.target='_blank';a.rel='noopener sponsored';
-  a.textContent=T('ابحث مباشرة على الموقع الرسمي','Search live on the official site');
-  h.appendChild(a);
+  h.appendChild(document.createTextNode(T('ما زالت النتائج قيد التحميل...','Results are still loading...')));
   if(cabinKey==='first'||cabinKey==='premium'){
    var alt=document.createElement('div');alt.style.cssText='margin-top:.75rem';
    alt.appendChild(document.createTextNode(T('قد لا تتوفر هذه الدرجة على هذا المسار حالياً. جرّب درجة رجال الأعمال: ','This cabin may not be available on this route right now. Try Business class: ')));
