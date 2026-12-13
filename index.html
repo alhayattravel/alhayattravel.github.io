@@ -39,6 +39,9 @@
  var mk=c==='usd'?'us':'';
  window.TPWL_BACKEND_CONFIGURATION={currency:c.toUpperCase(),locale:l,language:l};
  if(mk)window.TPWL_BACKEND_CONFIGURATION.market=mk;
+ /* TPWL_CONFIGURATION هو الاسم الموثّق رسمياً من Travelpayouts لهذا النوع من الودجت؛ نضبطه أيضاً احتياطاً دون حذف القديم */
+ window.TPWL_CONFIGURATION={...(window.TPWL_CONFIGURATION||{}),currency:c.toUpperCase(),locale:l,language:l};
+ if(mk)window.TPWL_CONFIGURATION.market=mk;
  try{
   var p=new URLSearchParams(location.search);
   if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')){p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);if(mk)p.set('market',mk);else p.delete('market');history.replaceState(history.state,'',location.pathname+'?'+p.toString())}
@@ -187,7 +190,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 
 <!-- FLIGHTS -->
 <div id="page-flights" class="page-view">
- <div class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="scrollToResults()" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
+ <div id="search-engine" class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="scrollToResults()" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
  <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="flightApp" class="hidden mb-2">
  <div id="tripTypes" class="flex gap-2 mb-4 flex-wrap"><button type="button" data-type="round" onclick="setTrip('round')" class="article-tab-btn active-article-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button><button type="button" data-type="oneway" onclick="setTrip('oneway')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" data-type="multi" onclick="setTrip('multi')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
  <form onsubmit="event.preventDefault();searchFlights()" class="grid grid-cols-2 gap-3">
@@ -255,16 +258,6 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
    <h3 class="text-xl font-black text-white" data-ar="استكشف جميع الوجهات الأكثر شعبية" data-en="Explore All Popular Destinations">Explore All Popular Destinations</h3>
    <p class="text-xs text-slate-400 mt-1" data-ar="الوجهات الأكثر طلباً وبحثاً من المسافرين حول العالم" data-en="The most requested and searched destinations by travelers worldwide">The most requested and searched destinations by travelers worldwide</p></div>
   <div class="min-h-[350px] w-full" data-lazy-script="https://tpwgts.com/content?currency=aed&amp;trs=564484&amp;shmarker=758619&amp;target_host=www.aviasales.com%2Fsearch&amp;locale=en&amp;limit=10&amp;powered_by=false&amp;primary=%230085FF&amp;promo_id=4044&amp;campaign_id=100"></div>
- </div>
-</div>
-
-<!-- DEALS -->
-<div id="page-deals" class="page-view">
- <div class="c rounded-3xl p-6">
-  <div class="text-center mb-6"><div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-percent"></i></div>
-   <h3 class="text-xl font-black text-white" data-ar="أقوى العروض والخصومات الحصرية" data-en="Exclusive Deals & Discounts">Exclusive Deals & Discounts</h3>
-   <p class="text-xs text-slate-400 mt-1" data-ar="أفضل أسعار وتخفيضات رحلات الطيران المحدثة تلقائياً" data-en="Best flight deals and discounts updated automatically">Best flight deals and discounts updated automatically</p></div>
-  <div class="min-h-[350px] w-full rounded-2xl overflow-hidden bg-slate-900/40 p-2 border border-slate-800" data-lazy-script="https://tpwgts.com/content?currency=aed&amp;trs=564484&amp;shmarker=758619&amp;locale=en&amp;powered_by=false&amp;limit=4&amp;primary_color=00AE98&amp;results_background_color=FFFFFF&amp;form_background_color=FFFFFF&amp;promo_id=4563&amp;campaign_id=111"></div>
  </div>
 </div>
 
@@ -415,7 +408,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   <div id="bottomNavIndicator"></div>
   <button onclick="navigateTo('home')" id="navBtn-home" class="flex flex-col items-center gap-1 hover:text-sky-400 text-sky-400 py-1 flex-1"><i class="fa-solid fa-house text-[18px]"></i><span data-ar="الرئيسية" data-en="Home">Home</span></button>
   <button onclick="navigateTo('favorites')" id="navBtn-favorites" class="flex flex-col items-center gap-1 hover:text-sky-400 py-1 flex-1"><i class="fa-solid fa-heart text-[18px]"></i><span data-ar="المحفوظات" data-en="Favorites">Favorites</span></button>
-  <button onclick="navigateTo('deals')" id="navBtn-drops" class="flex flex-col items-center gap-1 hover:text-sky-400 py-1 flex-1"><i class="fa-solid fa-tags text-[18px]"></i><span data-ar="العروض" data-en="Deals">Deals</span></button>
+  <button onclick="navigateTo('drops')" id="navBtn-drops" class="flex flex-col items-center gap-1 hover:text-sky-400 py-1 flex-1"><i class="fa-solid fa-tags text-[18px]"></i><span data-ar="العروض" data-en="Deals">Deals</span></button>
   <button onclick="navigateTo('articles')" id="navBtn-articles" class="flex flex-col items-center gap-1 hover:text-sky-400 py-1 flex-1"><i class="fa-solid fa-newspaper text-[18px]"></i><span data-ar="مقالات" data-en="Articles">Articles</span></button>
   <button onclick="handleAccountNavClick()" id="navBtn-account" class="flex flex-col items-center gap-1 hover:text-sky-400 py-1 flex-1"><div id="navUserInitialsBadge" class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 font-extrabold flex items-center justify-center text-[10px] border border-sky-500/40">AH</div><span data-ar="حسابي" data-en="Account">Account</span></button>
  </div>
@@ -464,7 +457,18 @@ const CTRY={AE:'United Arab Emirates',SA:'Saudi Arabia',EG:'Egypt',KW:'Kuwait',Q
 const _ld={};
 function addScript(src,holder,mod,attrs){if(_ld[src])return;_ld[src]=1;const s=document.createElement('script');s.src=src;s.async=true;if(mod)s.type='module';for(const k in attrs||{})s.setAttribute(k,attrs[k]);(holder||document.head).appendChild(s)}
 function loadTP(){/* سكريبت العلامة البيضاء محمّل في <head> */}
-function lazyWidgets(id){document.querySelectorAll('#page-'+id+' [data-lazy-script]').forEach(d=>addScript(d.dataset.lazyScript,d))}
+/* ودجت Travelpayouts (صفحة استكشف الوجهات) كانت مثبّتة دائماً على locale=en بغض النظر عن لغة الموقع؛
+   الآن تُعاد كتابة الرابط بلغة وعملة الموقع الحاليتين في كل مرة تُفتح فيها الصفحة أو تتغيّر اللغة/العملة */
+function lazyWidgets(id){
+ document.querySelectorAll('#page-'+id+' [data-lazy-script]').forEach(d=>{
+  const u=new URL(d.dataset.lazyScript);
+  u.searchParams.set('locale',currentLang==='ar'?'ar':'en');
+  u.searchParams.set('currency',curCode().toUpperCase());
+  const src=u.toString();
+  if(_ld[src])return; /* نفس اللغة والعملة محمَّلة مسبقاً */
+  d.innerHTML='';addScript(src,d);
+ });
+}
 function loadZen(){if(_ld.zen)return;_ld.zen=1;const s=document.createElement('script');s.src='https://cpa.zenhotels.com/static/widget/scripts/a8aeb00be396bca1bc84675bf6f7d73f.js';s.async=true;const hide=()=>{$('zenHotelsLoader').style.display='none'};s.onload=hide;setTimeout(hide,8000);$('zenHotelsContainer').appendChild(s)}
 function loadCars(){const f=$('carsIframe');if(f.src==='about:blank'||f.getAttribute('src')==='about:blank')f.src=f.dataset.src}
 addEventListener('load',()=>{const go=()=>{loadTP();addScript('https://tpembars.com/NTY0NDg0.js?t=564484',null,false,{'data-cmp-ab':'2'})};window.requestIdleCallback?requestIdleCallback(go,{timeout:5000}):setTimeout(go,3000)});
@@ -478,18 +482,19 @@ function switchLanguage(lang){
  document.querySelectorAll('[data-ar]').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');
  authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();
+ if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
 /* ========== التنقل ========== */
 const NAV={home:0,favorites:1,deals:2,drops:2,articles:3,explore:3,article:3};
-function navigateTo(id,add=true){
+function navigateTo(id,add=true,scrollTop=true){
  const t=$('page-'+id);if(!t)return;
  if(id==='flights')loadTP();
  if(id==='hotels')loadZen();
  if(id==='explore')renderExplore();
  if(id==='pro-search'&&lastFlights)renderPro();
  if(id==='cars')loadCars();
- if(id==='destinations'||id==='deals')lazyWidgets(id);
+ if(id==='destinations')lazyWidgets(id);
  if(id==='drops'&&window.startOffers)startOffers();
  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active-page'));
  t.classList.add('active-page');
@@ -499,7 +504,7 @@ function navigateTo(id,add=true){
  updateBottomIndicator(id in NAV?NAV[id]:id.startsWith('account')?4:currentActiveNavIndex);
  if(id==='favorites')renderFavorites();
  $('userDropdown').classList.add('hidden');
- window.scrollTo({top:0});
+ if(scrollTop)window.scrollTo({top:0}); /* يُعطَّل من fillSearch() حتى لا يتعارض مع التمرير السلس إلى مربع البحث */
 }
 function goBack(){if(historyStack.length>1){historyStack.pop();navigateTo(historyStack[historyStack.length-1],false)}else navigateTo('home',false)}
 function navigateToTab(page,i){for(let k=0;k<3;k++)$('mainTabBtn'+k).classList.toggle('active',k===i);navigateTo(page)}
@@ -1054,7 +1059,16 @@ function renderFlights(){
  $('fResults').innerHTML=l.map(f=>flightCard(f,lastCur)).join('')+(l.length?`<p class="text-center pt-2"><a class="text-sky-400 underline text-xs" target="_blank" rel="noopener sponsored" href="${liveLink()}">${esc(T('تحقق من السعر النهائي لعدد المسافرين على Aviasales','Check the final price for your travellers on Aviasales'))}</a></p>`:'');
 }
 /* درجة السفر بصيغة العلامة البيضاء: 0 سياحية، 1 رجال أعمال، 2 أولى */
-const TC={economy:0,premium:0,business:1,first:2};
+/* حروف الفئة Y/W/C/F هي الصيغة الموثّقة من Travelpayouts في Flight Search API الحديثة (وليست الصيغة الرقمية
+   0/1/2 القديمة الخاصة بمنتج "searchlink" الأقدم)؛ نرسل الحرف كمحاولة إضافية أدق تحديداً للفئة، إلى جانب
+   flightSearch، بما أن wl_web منتج أحدث يُرجَّح اعتماده على نفس تسمية الحروف هذه */
+const TC={economy:'Y',premium:'W',business:'C',first:'F'};
+const TC_LEGACY=['economy','business','first']; /* للروابط القديمة المحفوظة برقم trip_class 0/1/2 فقط */
+function parseTripClass(v){
+ if(['Y','W','C','F'].includes(v))return{Y:'economy',W:'premium',C:'business',F:'first'}[v];
+ if(/^[0-2]$/.test(v))return TC_LEGACY[+v]||'economy';
+ return null;
+}
 let _wlObs,_wlOn=false;
 function scrollToResults(){const e=$('resultsSection');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 /* إجبار العلامة البيضاء على عملة ولغة الموقع الحاليتين */
@@ -1116,8 +1130,10 @@ function qToSearch(p){
  const g=(...k)=>{for(const n of k){const v=p.get(n);if(v)return v}return''};
  const o=g('origin_iata','origin').toUpperCase(),d=g('destination_iata','destination').toUpperCase();
  if(!/^[A-Z]{3}$/.test(o)||!/^[A-Z]{3}$/.test(d))return null;
- const tc=+g('trip_class')||0,ret=g('return_date','return');
- return{o,oName:g('origin_name')||o,d,dName:g('destination_name')||d,dep:g('depart_date','departure'),ret,a:+g('adults')||1,c:+g('children')||0,i:+g('infants')||0,cls:tc===1?'business':tc===2?'first':'economy',cur:g('currency').toLowerCase()};
+ const ret=g('return_date','return');
+ const uiCls=g('cabin_ui'); /* المصدر الأول للفئة الحقيقية التي اختارها الزائر */
+ const cls=['economy','premium','business','first'].includes(uiCls)?uiCls:(parseTripClass(g('trip_class'))||'economy');
+ return{o,oName:g('origin_name')||o,d,dName:g('destination_name')||d,dep:g('depart_date','departure'),ret,a:+g('adults')||1,c:+g('children')||0,i:+g('infants')||0,cls,cur:g('currency').toLowerCase()};
 }
 /* وضع التعديل: تعبئة الحقول من الرابط (أو من آخر بحث محفوظ) والتمرير لمربع البحث */
 function bootFromUrl(){
@@ -1127,7 +1143,7 @@ function bootFromUrl(){
  if(!x&&edit)x=recentGet()[0]||null;
  if(!x)return;
  fillSearch(x,true);
- try{history.replaceState(null,'',location.pathname)}catch{}
+ try{history.replaceState(null,'',location.pathname+'#search-engine')}catch{}
 }
 function renderPro(){
  const box=$('proSearchResultsContainer');if(!lastFlights||!box)return;
@@ -1196,10 +1212,21 @@ function renderRecent(){
  }).join('')}</div><div class="pt-3"><button type="button" onclick="clearRecent()" class="text-[11px] text-sky-400 underline">${esc(T('مسح السجل','Clear history'))}</button></div>`;
 }
 /* رابط صفحة النتائج لبحث محفوظ أو جديد */
+/* الصيغة الرسمية التي توثّقها Travelpayouts لرابط "نموذج بحث مكتمل" للعلامة البيضاء:
+   ORIGIN + ddMM + DEST + [ddMM للعودة] + [حرف الفئة c/w/f] + عدد البالغين[الأطفال][الرضّع]
+   هذا هو المعامل الذي يقرأه محرك wl_web فعلياً لتحديد الفئة؛ "trip_class" وحدها لا تكفي لأنها
+   خاصة بمحرك Aviasales القديم (hydra/searchlink) وليست موجهة لسكربت wl_web المستخدم هنا. */
+function wlSearchCode(x){
+ const dm=s=>s.slice(8,10)+s.slice(5,7);
+ let code=x.o+dm(x.dep)+x.d+(x.ret?dm(x.ret):'')+(CLS[x.cls]||'');
+ let n=String(x.a||1);if(x.c||x.i)n+=(x.c||0);if(x.i)n+=x.i;
+ return code+n;
+}
 function resultsUrl(x){
- const p=new URLSearchParams({origin_iata:x.o,origin_name:x.oName||x.o,destination_iata:x.d,destination_name:x.dName||x.d,depart_date:x.dep,adults:x.a||1,children:x.c||0,infants:x.i||0,trip_class:TC[x.cls]??0,currency:String(x.cur||curCode()).toUpperCase(),locale:currentLang,language:currentLang,with_request:'true'});
+ const p=new URLSearchParams({origin_iata:x.o,origin_name:x.oName||x.o,destination_iata:x.d,destination_name:x.dName||x.d,depart_date:x.dep,adults:x.a||1,children:x.c||0,infants:x.i||0,trip_class:TC[x.cls]||'Y',cabin_ui:x.cls||'economy',currency:String(x.cur||curCode()).toUpperCase(),locale:currentLang,language:currentLang,with_request:'true'});
  if(x.ret)p.set('return_date',x.ret);
  if(String(x.cur||curCode()).toLowerCase()==='usd')p.set('market','us');
+ p.set('flightSearch',wlSearchCode(x)); /* المعامل الذي يُشغّل فعلياً بحث العلامة البيضاء بالفئة الصحيحة */
  return 'results.html?'+p.toString();
 }
 /* تعبئة كل حقول مربع البحث (النص + الرمز المخفي + التواريخ + الركاب) */
@@ -1212,8 +1239,8 @@ function fillSearch(x,scroll){
  $('fCls').value=x.cls||'economy';
  setTrip(x.ret?'round':'oneway');
  $('fDep').value=x.dep||'';$('fRet').value=x.ret||'';
- navigateTo('flights');
- if(scroll)requestAnimationFrame(()=>{const f=$('flightApp');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})});
+ navigateTo('flights',true,false); /* بلا قفزة فورية لأعلى الصفحة: التمرير السلس أدناه هو الوحيد */
+ if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('search-engine');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}));
 }
 /* النقر على بطاقة: حفظ ثم الانتقال مباشرة إلى النتائج */
 function runRecent(i){
@@ -1399,15 +1426,28 @@ window.startOffers=async()=>{
  box.onclick=e=>{const b=e.target.closest('[data-share]');if(!b)return;const o=list[+b.dataset.share];shareDynamicOffer(o.from,o.to,o.fc,o.tc,o.price,o.date,o.book,b)};
  try{
   const{F,db}=await init();
+  /* دعم حقول ثنائية اللغة اختيارياً (مثال: from_ar/from_en) مع توافق كامل مع الحقول القديمة أحادية اللغة؛
+     بدون حقول _ar/_en في المستند، يُعرض نفس النص الحالي بالعربية والإنجليزية كما كان سابقاً (لا شيء ينكسر) */
+  const bi=(o,base,fbAr,fbEn)=>({ar:o[base+'_ar']||o[base]||fbAr,en:o[base+'_en']||o[base]||fbEn});
   F.onSnapshot(F.query(F.collection(db,'alh_real_offers'),F.where('active','==',true)),snap=>{
    loader.style.display='none';
-   list=snap.docs.map(d=>{const o=d.data(),fc=o.fromCode||'AUH',tc=o.toCode||'CAI';return{from:o.from||'أبوظبي',to:o.to||'القاهرة',fc,tc,price:o.price||'550',cur:o.currency||'درهم',date:o.dateText||'',badge:o.badge||o.to||'مصر',stops:o.stopsText||'توقف واحد',cls:o.classText||'الاقتصادية',img:cssUrl(safeUrl(o.image,DEF_IMG)),book:safeUrl(o.bookingLink,`https://alhayattravel.github.io/?origin=${encodeURIComponent(fc)}&destination=${encodeURIComponent(tc)}&marker=758619`)}});
-   box.innerHTML=list.map((o,i)=>`<div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-xl" style="background:url('${esc(o.img)}') center/cover;min-height:320px"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div><div class="absolute top-3 end-3 bg-amber-500 text-slate-900 text-[10px] font-black px-2.5 py-1 rounded-full">${esc(o.badge)}</div><div class="absolute bottom-0 left-0 right-0 p-3"><div class="bg-white rounded-xl p-3 flex justify-between items-center border-t-4 border-amber-400"><div><div class="text-[10px] text-amber-600 font-bold">${esc(o.date)}</div><div class="font-black text-slate-900 text-sm">${esc(o.fc)} ✈ ${esc(o.tc)}</div><div class="text-[10px] text-slate-600">${esc(o.from)} → ${esc(o.to)}</div><div class="text-[9px] text-slate-500 mt-1">${esc(o.stops)} • ${esc(o.cls)}</div></div><div><div class="text-[10px] text-slate-500">${T('تبدأ من','From')}</div><div class="font-black text-amber-600 text-lg">${esc(o.price)} <span class="text-[10px]">${esc(o.cur)}</span></div><div class="flex items-center gap-1.5 mt-1"><button data-share="${i}" aria-label="Share" class="w-8 h-8 rounded-full bg-slate-900 text-amber-400 border border-amber-400/30 flex items-center justify-center text-[12px]"><i class="fa-solid fa-share-nodes"></i></button><a href="${esc(o.book)}" target="_blank" rel="noopener" class="inline-block bg-amber-400 text-slate-900 font-black text-[11px] px-4 py-1.5 rounded-full">${T('احجز الآن','Book Now')}</a></div></div></div></div></div>`).join('');
+   list=snap.docs.map(d=>{
+    const o=d.data(),fc=o.fromCode||'AUH',tc=o.toCode||'CAI';
+    return{from:bi(o,'from','أبوظبي','Abu Dhabi'),to:bi(o,'to','القاهرة','Cairo'),fc,tc,price:o.price||'550',
+     cur:bi(o,'currency','درهم','AED'),date:bi(o,'dateText','',''),badge:bi(o,'badge',o.to||'مصر',o.to_en||o.to||'Egypt'),
+     stops:bi(o,'stopsText','توقف واحد','One stop'),cls:bi(o,'classText','الاقتصادية','Economy'),
+     img:cssUrl(safeUrl(o.image,DEF_IMG)),book:safeUrl(o.bookingLink,`https://alhayattravel.github.io/?origin=${encodeURIComponent(fc)}&destination=${encodeURIComponent(tc)}&marker=758619`)};
+   });
+   box.innerHTML=list.map((o,i)=>`<div class="relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-xl" style="background:url('${esc(o.img)}') center/cover;min-height:320px"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div><div class="absolute top-3 end-3 bg-amber-500 text-slate-900 text-[10px] font-black px-2.5 py-1 rounded-full">${esc(T(o.badge.ar,o.badge.en))}</div><div class="absolute bottom-0 left-0 right-0 p-3"><div class="bg-white rounded-xl p-3 flex justify-between items-center border-t-4 border-amber-400"><div><div class="text-[10px] text-amber-600 font-bold">${esc(T(o.date.ar,o.date.en))}</div><div class="font-black text-slate-900 text-sm">${esc(o.fc)} ✈ ${esc(o.tc)}</div><div class="text-[10px] text-slate-600">${esc(T(o.from.ar,o.from.en))} → ${esc(T(o.to.ar,o.to.en))}</div><div class="text-[9px] text-slate-500 mt-1">${esc(T(o.stops.ar,o.stops.en))} • ${esc(T(o.cls.ar,o.cls.en))}</div></div><div><div class="text-[10px] text-slate-500">${T('تبدأ من','From')}</div><div class="font-black text-amber-600 text-lg">${esc(o.price)} <span class="text-[10px]">${esc(T(o.cur.ar,o.cur.en))}</span></div><div class="flex items-center gap-1.5 mt-1"><button data-share="${i}" aria-label="Share" class="w-8 h-8 rounded-full bg-slate-900 text-amber-400 border border-amber-400/30 flex items-center justify-center text-[12px]"><i class="fa-solid fa-share-nodes"></i></button><a href="${esc(o.book)}" target="_blank" rel="noopener sponsored" class="inline-block bg-amber-400 text-slate-900 font-black text-[11px] px-4 py-1.5 rounded-full">${T('احجز الآن','Book Now')}</a></div></div></div></div></div>`).join('');
   });
  }catch{loader.style.display='none'}
 };
 
 window.shareDynamicOffer=async(from,to,fc,tc,price,date,link,btn)=>{
+ /* from/to/date قد تصل الآن ككائن {ar,en} من الحقول الثنائية اللغة؛ نحوّلها لنص اللغة الحالية فقط هنا */
+ if(from&&typeof from==='object')from=T(from.ar,from.en);
+ if(to&&typeof to==='object')to=T(to.ar,to.en);
+ if(date&&typeof date==='object')date=T(date.ar,date.en);
  const text=`عرض خاص 🔥 ${from} (${fc}) → ${to} (${tc}) فقط ${price} درهم - ${date}\nاحجز الآن: ${link}`;
  try{
   const bg=btn.closest('.relative').style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
