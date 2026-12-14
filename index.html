@@ -140,19 +140,25 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 :is(#qeeq_widget_wrapper,.search-box-container,#tiqets_widget_wrapper,.tp-light) :is(select,option,optgroup){background-color:#fff!important}
 :is(#qeeq_widget_wrapper,.search-box-container,#tiqets_widget_wrapper,.tp-light) :is(input,select,textarea):-webkit-autofill{-webkit-text-fill-color:#0f172a!important;box-shadow:0 0 0 1000px #fff inset!important}
 /* ===== نموذج توصيل المطار الأصيل ===== */
-.tr-form{display:grid;grid-template-columns:1fr;gap:.9rem}
-@media(min-width:768px){.tr-form{grid-template-columns:1fr 1fr 11rem}}
-.tr-form .in{height:2.6rem}
+.tr-card{max-width:40rem;margin-inline:auto}
+.tr-form{display:grid;gap:.95rem}
+.tr-pair{position:relative;display:grid;gap:.95rem}
+.tr-form .in{height:2.9rem;font-size:.85rem}
+.tr-pair .in{padding-inline-end:3.4rem}
+.tr-swap{position:absolute;inset-inline-end:.6rem;top:50%;transform:translateY(-50%);z-index:3;width:2.4rem;height:2.4rem;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#fbbf24;display:flex;align-items:center;justify-content:center;transition:.2s}
+.tr-swap:hover{border-color:#fbbf24;background:#1e293b}
+.tr-swap:active{transform:translateY(-50%) scale(.92)}
+.tr-row{display:grid;grid-template-columns:1fr auto;gap:.9rem;align-items:end}
 .tr-form input[type=date]{color-scheme:dark;min-width:0}
-.tr-go{grid-column:1/-1}
-.tr-tabs{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap}
-.tr-tab{padding:.5rem 1rem;border-radius:.75rem;font-size:.75rem;font-weight:700;border:1px solid #1e293b;background:#0f172a;color:#cbd5e1;transition:.2s}
-.tr-tab.active{background:linear-gradient(135deg,#00B4D8,#0284C7);color:#fff;border-color:transparent}
-#trRetWrap{display:none}
-.tr-form.tr-round #trRetWrap{display:block}
-@media(min-width:768px){.tr-form.tr-round{grid-template-columns:1fr 1fr 11rem 11rem}}
-.tr-msg{grid-column:1/-1;min-height:1rem;font-size:.72rem;color:#fbbf24;margin:0}
-.tr-note{font-size:.65rem;color:#64748b;text-align:center;margin:.75rem 0 0}
+.tr-pax{display:flex;align-items:center;gap:.7rem;height:2.9rem;padding:0 .6rem;border-radius:.75rem;background:#1e293b;border:1px solid #334155}
+.tr-pax span{min-width:1.4rem;text-align:center;font-weight:800;color:#fff}
+.tr-msg{min-height:1rem;font-size:.72rem;color:#fbbf24;margin:0}
+.tr-go{width:100%;font-size:.9rem;padding:.8rem 1rem}
+.tr-res{margin-top:1.25rem}
+.tr-sum{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;justify-content:space-between;font-size:.78rem;color:#cbd5e1;margin-bottom:.75rem}
+.tr-sum b{color:#fff;font-size:.9rem}
+.tr-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-top:.9rem;font-size:.72rem;color:#94a3b8;text-align:center}
+.tr-hd{padding:.5rem .75rem .25rem;font-size:.65rem;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
 /* ===== قسم العروض (ودجت العروض) ===== */
 .dl-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
 .dl-title{display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:900;color:#fff;margin:0}
@@ -336,16 +342,25 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-transfers" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-van-shuttle" style="color:#fb923c"></i><span data-ar="توصيل من وإلى المطار" data-en="Airport Transfers">Airport Transfers</span></h3>
  <p class="tp-sub" data-ar="احجز سيارة توصيل خاصة من المطار إلى وجهتك مسبقاً" data-en="Pre-book a private transfer from the airport to your destination">Pre-book a private transfer from the airport to your destination</p>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl">
-  <form id="trForm" class="tr-form" onsubmit="event.preventDefault();trSearch()" novalidate>
-   <div class="tr-tabs" role="tablist"><button type="button" class="tr-tab active" id="trTabOne" onclick="trSetType('oneway')" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" class="tr-tab" id="trTabRound" onclick="trSetType('round')" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button></div>
-   <div><label class="lb" for="trFrom" data-ar="من" data-en="From">From</label><input id="trFrom" class="in" type="text" autocomplete="off" maxlength="120" placeholder="Airport, station or city"></div>
-   <div><label class="lb" for="trTo" data-ar="إلى" data-en="To">To</label><input id="trTo" class="in" type="text" autocomplete="off" maxlength="120" placeholder="Hotel, address or city"></div>
-   <div><label class="lb" for="trDate" data-ar="تاريخ الذهاب" data-en="Date">Date</label><input id="trDate" class="in" type="date"></div>
-   <div id="trRetWrap"><label class="lb" for="trRet" data-ar="تاريخ العودة" data-en="Return date">Return date</label><input id="trRet" class="in" type="date"></div>
+ <div class="c rounded-3xl p-4 md:p-6 shadow-2xl tr-card">
+  <form id="trForm" class="tr-form" onsubmit="event.preventDefault();trContinue()" novalidate autocomplete="off">
+   <div class="tr-pair">
+    <div class="ac-wrap"><label class="lb" for="trFrom" data-ar="من" data-en="From">From</label><input id="trFrom" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrF"><div id="acTrF" class="ac-list" role="listbox"></div></div>
+    <button type="button" id="trSwapBtn" class="tr-swap" onclick="window.trSwap()" aria-label="Swap"><i class="fa-solid fa-arrows-up-down"></i></button>
+    <div class="ac-wrap"><label class="lb" for="trTo" data-ar="إلى" data-en="To">To</label><input id="trTo" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrT"><div id="acTrT" class="ac-list" role="listbox"></div></div>
+   </div>
+   <div class="tr-row">
+    <div><label class="lb" for="trDate" data-ar="التاريخ" data-en="Date">Date</label><input id="trDate" class="in" type="date"></div>
+    <div><label class="lb" data-ar="المسافرون" data-en="Passengers">Passengers</label><div class="tr-pax"><button type="button" class="pax-b" id="trPm" onclick="trPax(-1)" aria-label="-">−</button><span id="trPn" aria-live="polite">2</span><button type="button" class="pax-b pax-p" id="trPp" onclick="trPax(1)" aria-label="+">+</button></div></div>
+   </div>
    <p id="trMsg" class="tr-msg" aria-live="polite"></p>
-   <button type="submit" class="bt tr-go !py-3"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="ابحث عن توصيل" data-en="Search Transfer">Search Transfer</span></button>
+   <button type="submit" class="bt tr-go"><span data-ar="متابعة" data-en="Continue">Continue</span> <i class="fa-solid fa-arrow-right flip"></i></button>
   </form>
+ </div>
+ <div id="trRes" class="tr-res" style="display:none">
+  <div class="tr-sum"><div id="trSum"></div></div>
+  <div class="c rounded-3xl p-3 md:p-4 shadow-2xl"><div id="tp-transfers" class="tp-box tp-light" data-tp-widget="transfers"></div></div>
+  <div class="tr-alt"><span data-ar="لا تظهر خيارات السيارات؟" data-en="Car options not showing?">Car options not showing?</span><a id="trAlt" class="bt" target="_blank" rel="noopener sponsored" href="#"><span data-ar="افتح النتائج في نافذة جديدة" data-en="Open results in a new window">Open results in a new window</span></a></div>
  </div>
 </div>
 
@@ -1466,33 +1481,142 @@ function calInit(){
  addEventListener('keydown',e=>{if(e.key==='Escape')calClose()});
 }
 
-/* ========== نموذج توصيل المطار الأصيل: يفتح صفحة الإحالة في نافذة جديدة ========== */
+/* ========== توصيل المطار: نموذج أصيل + اقتراحات فورية + عرض الخيارات داخل الصفحة ========== */
+/* [الرمز, اسم عربي, اسم إنجليزي, مدينة عربي, مدينة إنجليزي, دولة عربي, دولة إنجليزي] — أول 10 هي القائمة السريعة */
+const TR_AP=[
+ ['DXB','مطار دبي الدولي','Dubai International Airport','دبي','Dubai','الإمارات','United Arab Emirates'],
+ ['CAI','مطار القاهرة الدولي','Cairo International Airport','القاهرة','Cairo','مصر','Egypt'],
+ ['RUH','مطار الملك خالد الدولي','King Khalid International Airport','الرياض','Riyadh','السعودية','Saudi Arabia'],
+ ['JED','مطار الملك عبدالعزيز الدولي','King Abdulaziz International Airport','جدة','Jeddah','السعودية','Saudi Arabia'],
+ ['DOH','مطار حمد الدولي','Hamad International Airport','الدوحة','Doha','قطر','Qatar'],
+ ['LHR','مطار لندن هيثرو','London Heathrow Airport','لندن','London','المملكة المتحدة','United Kingdom'],
+ ['IST','مطار إسطنبول','Istanbul Airport','إسطنبول','Istanbul','تركيا','Türkiye'],
+ ['CDG','مطار باريس شارل ديغول','Paris Charles de Gaulle Airport','باريس','Paris','فرنسا','France'],
+ ['FCO','مطار روما فيوميتشينو','Rome Fiumicino Airport','روما','Rome','إيطاليا','Italy'],
+ ['MXP','مطار ميلانو مالبينسا','Milan Malpensa Airport','ميلانو','Milan','إيطاليا','Italy'],
+ ['AUH','مطار أبوظبي الدولي','Abu Dhabi International Airport','أبوظبي','Abu Dhabi','الإمارات','United Arab Emirates'],
+ ['SHJ','مطار الشارقة الدولي','Sharjah International Airport','الشارقة','Sharjah','الإمارات','United Arab Emirates'],
+ ['SSH','مطار شرم الشيخ الدولي','Sharm El Sheikh International Airport','شرم الشيخ','Sharm El Sheikh','مصر','Egypt'],
+ ['HRG','مطار الغردقة الدولي','Hurghada International Airport','الغردقة','Hurghada','مصر','Egypt'],
+ ['DMM','مطار الملك فهد الدولي','King Fahd International Airport','الدمام','Dammam','السعودية','Saudi Arabia'],
+ ['KWI','مطار الكويت الدولي','Kuwait International Airport','الكويت','Kuwait City','الكويت','Kuwait'],
+ ['BAH','مطار البحرين الدولي','Bahrain International Airport','المنامة','Manama','البحرين','Bahrain'],
+ ['MCT','مطار مسقط الدولي','Muscat International Airport','مسقط','Muscat','عُمان','Oman'],
+ ['AMM','مطار الملكة علياء الدولي','Queen Alia International Airport','عمّان','Amman','الأردن','Jordan']
+];
+var _trSel={f:null,t:null},_trPax=2,_trCache=new Map();
+const trNorm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+function trAp(r){
+ const ar=currentLang==='ar',name=r[ar?1:2],city=r[ar?3:4],country=r[ar?5:6];
+ return{kind:'airport',title:name,sub:[city,country].join(' • '),code:r[0],show:`${name} (${r[0]})`,wv:`${r[2]} (${r[0]})`};
+}
+function trQuick(){return TR_AP.slice(0,10).map(trAp)}
+function trLocal(term){
+ const q=trNorm(term),up=term.trim().toUpperCase(),sc=[];
+ TR_AP.forEach(r=>{
+  const hay=[r[1],r[2],r[3],r[4],r[5],r[6]].map(trNorm);
+  let s=-1;
+  if(r[0]===up)s=0;else if(r[0].startsWith(up)&&up.length>=2)s=1;
+  else if(hay[3]&&(hay[2].startsWith(q)||hay[3].startsWith(q)||hay[2].replace(/^ال/,'').startsWith(q)||hay[3].replace(/^ال/,'').startsWith(q)))s=2;
+  else if(hay.slice(0,4).some(h=>h.split(/[\s\-،,]+/).some(w=>w.startsWith(q)||(w.startsWith('ال')&&w.slice(2).startsWith(q)))||(q.length>=4&&h.includes(q))))s=3;
+  else if(hay.slice(4).some(h=>h.startsWith(q)))s=4;
+  if(s>=0)sc.push([s,r]);
+ });
+ return sc.sort((a,b)=>a[0]-b[0]).map(x=>trAp(x[1])).slice(0,6);
+}
+async function trWorker(term,sig){
+ const l=await acFetch(term,sig);
+ return l.filter(x=>x.t==='airport').slice(0,4).map(x=>{const title=x.airport||x.city;return{kind:'airport',title,sub:[x.city,x.country].filter(Boolean).join(' • '),code:x.code,show:`${title} (${x.code})`,wv:`${title} (${x.code})`}});
+}
+async function trPhoton(term,sig){
+ const k=term.toLowerCase();if(_trCache.has(k))return _trCache.get(k);
+ /* Photon لا يدعم العربية في معامل lang، لذا يُطلب بالإنجليزية (الاستعلام نفسه يمكن أن يكون بالعربية) */
+ const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(term)}&limit=6&lang=en`,{signal:sig});
+ if(!r.ok)throw new Error('photon');
+ const j=await r.json(),out=[];
+ (j.features||[]).forEach(f=>{
+  const p=f.properties||{},key=p.osm_key,val=p.osm_value;
+  const title=p.name||[p.street,p.housenumber].filter(Boolean).join(' ');if(!title)return;
+  let kind='place',pr=3;
+  if(key==='aeroway'&&/aerodrome|terminal|airport|heliport/.test(val)){kind='airport';pr=0}
+  else if(key==='tourism'&&/hotel|hostel|guest_house|motel|resort|apartment|chalet/.test(val)){kind='hotel';pr=1}
+  else if((key==='place'&&/city|town|village|suburb|district|neighbourhood|quarter|island/.test(val))||key==='boundary'){kind='city';pr=2}
+  const area=[p.district||p.locality,p.city,p.state,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i&&v!==title);
+  out.push({kind,pr,title,sub:area.join(' • '),code:'',show:[title,p.city&&p.city!==title?p.city:''].filter(Boolean).join(', '),wv:[title,...area.slice(0,2)].join(', ')});
+ });
+ out.sort((a,b)=>a.pr-b.pr);_trCache.set(k,out);return out;
+}
+function trMerge(...lists){
+ const seen=new Set(),out=[];
+ lists.flat().forEach(x=>{const k=trNorm(x.title)+(x.code||'');if(seen.has(k)||seen.has(trNorm(x.title)))return;seen.add(k);seen.add(trNorm(x.title));out.push(x)});
+ return out.slice(0,9);
+}
+const TR_ICON={airport:'fa-plane-departure',hotel:'fa-hotel',city:'fa-city',place:'fa-location-dot'};
+function trAcAttach(inp,list,key){
+ let items=[],act=-1,tok=0,tm=0,ctl=null,head='';
+ const hide=()=>{list.classList.remove('open');inp.setAttribute('aria-expanded','false');act=-1};
+ const paint=note=>{
+  if(!items.length&&!note){hide();return}
+  list.innerHTML=(head?`<div class="tr-hd">${esc(head)}</div>`:'')+(note?`<div class="ac-empty">${esc(note)}</div>`:'')+items.map((x,i)=>`<div class="ac-item${i===act?' act':''}" role="option" data-i="${i}" aria-selected="${i===act}"><span class="ac-ic"><i class="fa-solid ${TR_ICON[x.kind]||TR_ICON.place}"></i></span><span class="ac-main"><span class="ac-t">${esc(x.title)}</span><span class="ac-s">${esc(x.sub)}</span></span>${x.code?`<span class="ac-code">${esc(x.code)}</span>`:''}</div>`).join('');
+  list.classList.add('open');inp.setAttribute('aria-expanded','true');
+ };
+ const pick=i=>{const x=items[i];if(!x)return;inp.value=x.show;_trSel[key]={show:x.show,wv:x.wv};hide();$('trMsg').textContent=''};
+ const run=term=>{
+  clearTimeout(tm);if(ctl)ctl.abort();const my=++tok;act=-1;
+  if(term.length<2){head=T('أشهر المطارات','Popular airports');items=trQuick();paint();return}
+  head='';const loc=trLocal(term);items=loc;paint(loc.length?'':T('جاري البحث...','Searching...'));
+  tm=setTimeout(async()=>{
+   ctl=new AbortController();
+   const [w,ph]=await Promise.all([trWorker(term,ctl.signal).catch(()=>[]),trPhoton(term,ctl.signal).catch(()=>[])]);
+   if(my!==tok)return;
+   items=trMerge(loc,w,ph);paint(items.length?'':T('لا توجد نتائج. يمكنك كتابة العنوان يدوياً والمتابعة.','No results. You can type the address manually and continue.'));
+  },250);
+ };
+ inp.addEventListener('input',()=>{_trSel[key]=null;run(inp.value.trim())});
+ inp.addEventListener('focus',()=>run(inp.value.trim()));
+ inp.addEventListener('keydown',e=>{
+  const open=list.classList.contains('open');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!open||!items.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;paint();const a=list.querySelector('.ac-item.act');if(a)a.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&open&&act>=0){e.preventDefault();pick(act)}
+  else if(e.key==='Escape'||e.key==='Tab')hide();
+ });
+ list.addEventListener('mousedown',e=>{const it=e.target.closest('.ac-item');if(it){e.preventDefault();pick(+it.dataset.i)}});
+ document.addEventListener('click',e=>{if(!inp.parentNode.contains(e.target))hide()});
+}
+function trSwap(){
+ const f=$('trFrom'),t=$('trTo'),v=f.value;f.value=t.value;t.value=v;
+ const s=_trSel.f;_trSel.f=_trSel.t;_trSel.t=s;$('trMsg').textContent='';
+}
+function trPax(d){_trPax=Math.min(8,Math.max(1,_trPax+d));$('trPn').textContent=_trPax;$('trPm').disabled=_trPax<=1;$('trPp').disabled=_trPax>=8}
 function trUrl(){return 'https://tp.media/r?marker=758619&trs=564484&p=647&u='+encodeURIComponent('https://kiwitaxi.com/'+(currentLang==='ar'?'ar':'en'))}
+function trSummary(){
+ const box=$('tp-transfers'),s=$('trSum');if(!box||!s)return;
+ s.innerHTML='';const b=document.createElement('b');b.textContent=`${box.dataset.fromShow||box.dataset.from} ⇄ ${box.dataset.toShow||box.dataset.to}`;b.dir='auto';
+ const d=$('trDate').value,meta=document.createElement('div');meta.style.cssText='font-size:.72rem;color:#94a3b8';
+ meta.textContent=[d,`${_trPax} ${T(_trPax===1?'مسافر':'مسافرين','passenger'+(_trPax>1?'s':''))}`].filter(Boolean).join(' • ');
+ s.appendChild(b);s.appendChild(meta);
+}
 function trI18n(){
  const f=$('trFrom'),t=$('trTo'),d=$('trDate');if(!f)return;
- f.placeholder=T('مطار أو محطة أو مدينة','Airport, station or city');
- t.placeholder=T('فندق أو عنوان أو مدينة','Hotel, address or city');
- d.min=todayISO();d.lang=currentLang;const r=$('trRet');if(r){r.min=d.value||todayISO();r.lang=currentLang}
+ f.placeholder=T('مطار، ميناء، أو عنوان','Airport, port or address');
+ t.placeholder=T('مطار، فندق، أو عنوان','Airport, hotel or address');
+ d.min=todayISO();d.lang=currentLang;
+ const a=$('trAlt');if(a)a.href=trUrl();
+ if($('trRes').style.display!=='none')trSummary();
 }
-var _trType='oneway';
-function trSetType(t){
- _trType=t==='round'?'round':'oneway';
- $('trForm').classList.toggle('tr-round',_trType==='round');
- $('trTabOne').classList.toggle('active',_trType==='oneway');
- $('trTabRound').classList.toggle('active',_trType==='round');
- if(_trType==='oneway')$('trRet').value='';
- $('trMsg').textContent='';
-}
-function trSearch(){
- const f=$('trFrom').value.trim(),t=$('trTo').value.trim(),d=$('trDate').value,r=$('trRet').value,m=$('trMsg');
+function trContinue(){
+ const f=$('trFrom').value.trim(),t=$('trTo').value.trim(),m=$('trMsg');
  if(!f||!t){m.textContent=T('أدخل نقطة الانطلاق والوجهة.','Enter the pick-up point and the destination.');return}
- if(_trType==='round'){
-  if(!r){m.textContent=T('اختر تاريخ العودة أو غيّر النوع إلى ذهاب فقط.','Choose a return date or switch to one way.');return}
-  if(d&&r<d){m.textContent=T('تاريخ العودة يجب أن يكون بعد تاريخ الذهاب.','The return date must be after the departure date.');return}
- }
+ if(trNorm(f)===trNorm(t)){m.textContent=T('نقطة الانطلاق والوجهة متطابقتان.','Pick-up and destination are the same.');return}
  m.textContent='';
- const w=window.open(trUrl(),'_blank','noopener');
- if(!w){m.innerHTML='';const a=document.createElement('a');a.href=trUrl();a.target='_blank';a.rel='noopener sponsored';a.className='underline';a.style.color='#38bdf8';a.textContent=T('اضغط هنا لفتح نتائج التوصيل','Click here to open the transfer results');m.appendChild(a)}
+ const sf=_trSel.f&&_trSel.f.show===f?_trSel.f.wv:f,st=_trSel.t&&_trSel.t.show===t?_trSel.t.wv:t;
+ const box=$('tp-transfers');
+ box.dataset.from=sf;box.dataset.to=st;box.dataset.fromShow=f;box.dataset.toShow=t;box.dataset.src=''; /* إجبار إعادة الحقن بالقيم الجديدة */
+ $('trRes').style.display='block';$('trAlt').href=trUrl();trSummary();tpMount();
+ $('trRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function trInit(){
+ trAcAttach($('trFrom'),$('acTrF'),'f');trAcAttach($('trTo'),$('acTrT'),'t');trPax(0);trI18n();
 }
 /* ========== الودجتات الخارجية: العروض + eSIM + الجولات + السيارات ========== */
 /* كل ودجت يُبنى رابطه بلغة العملة والموقع الحاليتين؛ تُفرَّغ الحاوية قبل كل حقن حتى لا تتكرر النماذج */
@@ -1501,6 +1625,7 @@ function tpParams(type,box){
  const cur=curCode().toUpperCase(),lang=currentLang==='ar'?'ar':'en',base={trs:'564484',shmarker:'758619'};
  if(type==='deals')return{currency:cur,...base,locale:lang,limit:String(box.dataset.limit||4),powered_by:'false',form_background_color:'0D1527',promo_id:'4563',campaign_id:'111'};
  if(type==='esim')return{...base,locale:lang,powered_by:'false',color_button:'#f59e0b',color_focused:'#0ea5e9',secondary:'#0f172a',dark:'#ffffff',light:'#1e293b',special:'#334155',border_radius:'8',plain:'true',no_labels:'true',promo_id:'8588',campaign_id:'541'};
+ if(type==='transfers')return{currency:cur,...base,locale:lang,from:box.dataset.from||'',to:box.dataset.to||'',powered_by:'false',transfers_limit:'10',disable_currency_selector:'true',hide_form_extras:'true',hide_external_links:'true',campaign_id:'1',promo_id:'3879'};
  if(type==='tours')return{currency:cur,...base,language:lang,locale:'260932',layout:'horizontal',cards:'4',powered_by:'false',campaign_id:'89',promo_id:'3947'};
  if(type==='cars')return{...base,locale:lang,powered_by:'false',campaign_id:'172',promo_id:'4850'};
  return null;
@@ -1539,7 +1664,7 @@ function tpMountOne(box){
 function tpMount(){
  document.querySelectorAll('[data-tp-widget],[data-deals-widget]').forEach(box=>{
   const pg=box.closest('.page-view');
-  const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen);
+  const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen)&&(box.dataset.tpWidget!=='transfers'||!!box.dataset.from);
   if(!on){if(box.dataset.src){if(box._mo){box._mo.disconnect();box._mo=null}clearTimeout(box._to);box.dataset.src='';box.innerHTML=''}return}
   tpMountOne(box);
  });
@@ -1557,7 +1682,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('settingsCountry').innerHTML=Object.entries(CTRY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  try{const s=JSON.parse(localStorage.getItem('alh_settings')||'null');if(s){$('settingsCurrency').value=s.currency;$('settingsCountry').value=s.country;$('marketingSwitch').checked=!!s.marketing}}catch{}
  $('futurePriceAlertLink').value=localStorage.getItem('alh_price_alert_link')||'';
- initCurrency();renderRecent();dealsInit();trI18n();$('trDate').addEventListener('change',()=>{const r=$('trRet');r.min=$('trDate').value||todayISO();if(r.value&&r.value<r.min)r.value=''});
+ initCurrency();renderRecent();dealsInit();trInit();
  checkStoredUser();renderStrip();hydrate(document.querySelector('.hero'));initFlightUI();
  if(localStorage.getItem('alh_lang')==='ar')switchLanguage('ar');else authUI();
  updateBottomIndicator(0);
