@@ -105,6 +105,32 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .ac-s{display:block;font-size:.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-code{flex:none;font-weight:800;font-size:.72rem;color:#020617;background:#fbbf24;border-radius:.4rem;padding:.15rem .45rem;letter-spacing:.05em}
 .ac-empty{padding:.8rem;font-size:.75rem;color:#94a3b8;text-align:center}
+/* ===== خانة المسافرين المدمجة ===== */
+.pax-wrap{position:relative}
+.pax-btn{display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-align:start;cursor:pointer}
+#fCls,#fCur,#paxBtn{height:2.25rem}
+.pax-btn .pax-chev{font-size:.65rem;color:#94a3b8;transition:transform .2s}
+.pax-btn[aria-expanded=true]{border-color:#0ea5e9}
+.pax-btn[aria-expanded=true] .pax-chev{transform:rotate(180deg)}
+.pax-pop{display:none;position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:max(100%,17rem);max-width:calc(100vw - 2rem);z-index:70;background:#0f172a;border:1px solid #334155;border-radius:1rem;padding:.85rem;box-shadow:0 24px 50px -12px rgba(0,0,0,.9)}
+.pax-pop.open{display:block}
+.pax-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-bottom:1px solid #1e293b}
+.pax-row:last-of-type{border-bottom:0}
+.pax-row b{display:block;font-size:.8rem;color:#fff}
+.pax-row small{display:block;font-size:.62rem;color:#94a3b8;margin-top:1px}
+.pax-ctl{display:flex;align-items:center;gap:.7rem}
+.pax-ctl span{width:1.2rem;text-align:center;font-weight:800;color:#fff;font-size:.85rem}
+.pax-b{width:2rem;height:2rem;border-radius:999px;background:#1e293b;color:#fff;font-size:1.1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.pax-b.pax-p{background:#0ea5e9;color:#020617}
+.pax-b:disabled{opacity:.35;cursor:not-allowed}
+.pax-warn{min-height:1rem;font-size:.68rem;color:#fbbf24;margin:.35rem 0 .5rem}
+/* ===== حاويات ودجتات الخدمات ===== */
+.tp-box{position:relative;width:100%;max-width:100%;min-height:12rem}
+.tp-box>*{max-width:100%}
+.tp-box iframe{max-width:100%!important;border:0}
+.tp-load{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:3rem 0;font-size:.75rem;color:#94a3b8;text-align:center}
+.tp-load button{background:#0ea5e9;color:#020617;font-weight:700;border-radius:.75rem;padding:.4rem .9rem;font-size:.72rem}
+.tp-sub{font-size:.72rem;color:#94a3b8;margin:-.5rem 0 1rem}
 /* ===== قسم العروض (ودجت العروض) ===== */
 .dl-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
 .dl-title{display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:900;color:#fff;margin:0}
@@ -185,6 +211,9 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   <button onclick="navigateToTab('flights',0)" id="mainTabBtn0" class="tab-btn active flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-300 font-bold shadow-lg"><i class="fa-solid fa-plane text-xl md:text-2xl text-sky-400"></i><span class="text-xs md:text-sm" data-ar="رحلات" data-en="Flights">Flights</span></button>
   <button onclick="navigateToTab('hotels',1)" id="mainTabBtn1" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-bed text-xl md:text-2xl text-amber-400"></i><span class="text-xs md:text-sm" data-ar="أماكن إقامة" data-en="Hotels">Hotels</span></button>
   <button onclick="navigateToTab('cars',2)" id="mainTabBtn2" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-car text-xl md:text-2xl text-emerald-400"></i><span class="text-xs md:text-sm" data-ar="السيارات" data-en="Cars">Cars</span></button>
+  <button onclick="navigateToTab('esim',3)" id="mainTabBtn3" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-sim-card text-xl md:text-2xl" style="color:#a78bfa"></i><span class="text-xs md:text-sm" data-ar="شرائح إنترنت" data-en="eSIM">eSIM</span></button>
+  <button onclick="navigateToTab('transfers',4)" id="mainTabBtn4" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-van-shuttle text-xl md:text-2xl" style="color:#fb923c"></i><span class="text-xs md:text-sm" data-ar="توصيل مطار" data-en="Transfers">Transfers</span></button>
+  <button onclick="navigateToTab('tours',5)" id="mainTabBtn5" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-ticket text-xl md:text-2xl" style="color:#f472b6"></i><span class="text-xs md:text-sm" data-ar="جولات وتذاكر" data-en="Tours">Tours</span></button>
  </div>
  <section class="mb-8"><div class="flex items-center justify-between mb-3"><h3 class="text-sm md:text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-compass text-amber-400"></i><span data-ar="وجهات مميزة" data-en="Featured Destinations">Featured Destinations</span></h3><button onclick="navigateTo('explore')" class="text-xs text-sky-400 font-bold underline" data-ar="عرض الكل" data-en="See all">See all</button></div><div id="featuredStrip" class="strip flex gap-3 overflow-x-auto pb-2 snap-x"></div></section>
  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
@@ -215,9 +244,20 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
    <div id="fRetWrap"><label class="lb" for="fRet" data-ar="تاريخ العودة" data-en="Return">Return</label><input type="text" id="fRet" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog"></div>
   </div>
   <div id="multiFields" class="col-span-2 hidden space-y-3"><div id="mcLegs" class="space-y-3"></div><datalist id="dlM"></datalist><button type="button" id="addLegBtn" onclick="addLeg()" class="text-xs text-sky-400 font-bold underline"><i class="fa-solid fa-plus"></i> <span data-ar="إضافة رحلة" data-en="Add flight">Add flight</span></button></div>
+  <div class="col-span-2 grid grid-cols-2 md:grid-cols-3 gap-3">
   <div><label class="lb" for="fCls" data-ar="الفئة" data-en="Cabin class">Cabin class</label><select id="fCls" class="in"><option value="economy" data-ar="سياحية" data-en="Economy">Economy</option><option value="premium" data-ar="سياحية مميزة" data-en="Premium economy">Premium economy</option><option value="business" data-ar="رجال الأعمال" data-en="Business">Business</option><option value="first" data-ar="الدرجة الأولى" data-en="First">First</option></select></div>
   <div><label class="lb" for="fCur" data-ar="العملة" data-en="Currency">Currency</label><select id="fCur" class="in"></select></div>
-  <div class="col-span-2 grid grid-cols-1 md:grid-cols-3 gap-3"><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="بالغ" data-en="Adults">Adults</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('a',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pA" class="w-4 text-center font-bold">1</span><button type="button" onclick="pax('a',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="أطفال" data-en="Children">Children</div><div class="text-[10px] text-slate-400" data-ar="من 2 إلى 12 سنة" data-en="Ages 2–12">Ages 2–12</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('c',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pC" class="w-4 text-center font-bold">0</span><button type="button" onclick="pax('c',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div><div class="bx !p-3 flex items-center justify-between"><div><div class="text-sm font-bold text-white" data-ar="رضّع" data-en="Infants">Infants</div><div class="text-[10px] text-slate-400" data-ar="أقل من سنتين" data-en="Under 2">Under 2</div></div><div class="flex items-center gap-3"><button type="button" onclick="pax('i',-1)" class="w-8 h-8 rounded-full bg-slate-800 text-white text-lg leading-none" aria-label="-">−</button><span id="pI" class="w-4 text-center font-bold">0</span><button type="button" onclick="pax('i',1)" class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 text-lg leading-none" aria-label="+">+</button></div></div></div>
+  <div id="paxWrap" class="pax-wrap col-span-2 md:col-span-1"><label class="lb" for="paxBtn" data-ar="المسافرون" data-en="Passengers">Passengers</label>
+   <button type="button" id="paxBtn" class="in pax-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="paxPop" onclick="paxToggle()"><span id="paxSum">1 Passenger</span><i class="fa-solid fa-chevron-down pax-chev"></i></button>
+   <div id="paxPop" class="pax-pop" role="dialog" aria-label="Passengers">
+   <div class="pax-row"><div><b data-ar="بالغ" data-en="Adults">Adults</b><small data-ar="12 سنة فأكثر" data-en="Ages 12+">Ages 12+</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pma" onclick="pax('a',-1)" aria-label="-">−</button><span id="pA" aria-live="polite">1</span><button type="button" class="pax-b pax-p" id="ppa" onclick="pax('a',1)" aria-label="+">+</button></div></div>
+   <div class="pax-row"><div><b data-ar="أطفال" data-en="Children">Children</b><small data-ar="من 2 إلى 12 سنة" data-en="Ages 2–12">Ages 2–12</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmc" onclick="pax('c',-1)" aria-label="-">−</button><span id="pC" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppc" onclick="pax('c',1)" aria-label="+">+</button></div></div>
+   <div class="pax-row"><div><b data-ar="رضّع" data-en="Infants">Infants</b><small data-ar="أقل من سنتين" data-en="Under 2">Under 2</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmi" onclick="pax('i',-1)" aria-label="-">−</button><span id="pI" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppi" onclick="pax('i',1)" aria-label="+">+</button></div></div>
+   <p id="paxWarn" class="pax-warn" aria-live="polite"></p>
+    <button type="button" class="bt !py-2" onclick="paxClose()" data-ar="تم" data-en="Done">Done</button>
+   </div>
+  </div>
+ </div>
   <div id="cachedOpts" class="col-span-2 grid grid-cols-2 gap-3" style="display:none">
    <div class="col-span-2"><label class="lb" for="fSort" data-ar="ترتيب النتائج" data-en="Sort results">Sort results</label><select id="fSort" class="in"><option value="cheapest" data-ar="الأرخص أولاً" data-en="Cheapest first">Cheapest first</option><option value="fastest" data-ar="الأسرع أولاً" data-en="Fastest first">Fastest first</option><option value="best" data-ar="الأفضل قيمة" data-en="Best value">Best value</option></select></div>
    <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" id="fFlex" class="accent-sky-500"><span data-ar="مرونة: الشهر كاملاً" data-en="Flexible: whole month">Flexible: whole month</span></label>
@@ -258,8 +298,30 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 
 <!-- CARS -->
 <div id="page-cars" class="page-view">
- <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car text-emerald-400"></i><span data-ar="محرك بحث تأجير السيارات" data-en="Car Rental Search Engine">Car Rental Search Engine</span></h3>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950"><iframe id="carsIframe" data-src="https://www.economybookings.com/?marker=758619" src="about:blank" class="w-full h-[600px] border-0" title="Car Rental"></iframe></div></div>
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car" style="color:#34d399"></i><span data-ar="محرك بحث تأجير السيارات" data-en="Car Rental Search Engine">Car Rental Search Engine</span></h3>
+ <p class="tp-sub" data-ar="قارن أسعار تأجير السيارات في آلاف الوجهات واحجز بأفضل سعر" data-en="Compare car rental prices in thousands of destinations and book at the best rate">Compare car rental prices in thousands of destinations and book at the best rate</p>
+ <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-cars" class="tp-box" data-tp-widget="cars"></div></div>
+</div>
+
+<!-- ESIM -->
+<div id="page-esim" class="page-view">
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-sim-card" style="color:#a78bfa"></i><span data-ar="شرائح الإنترنت (eSIM) للسفر" data-en="Travel eSIM Data Plans">Travel eSIM Data Plans</span></h3>
+ <p class="tp-sub" data-ar="تصفّح بإنترنت سريع في وجهتك دون شريحة محلية" data-en="Stay online at your destination without a local SIM">Stay online at your destination without a local SIM</p>
+ <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-esim" class="tp-box" data-tp-widget="esim"></div></div>
+</div>
+
+<!-- TRANSFERS -->
+<div id="page-transfers" class="page-view">
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-van-shuttle" style="color:#fb923c"></i><span data-ar="توصيل من وإلى المطار" data-en="Airport Transfers">Airport Transfers</span></h3>
+ <p class="tp-sub" data-ar="احجز سيارة توصيل خاصة من المطار إلى وجهتك مسبقاً" data-en="Pre-book a private transfer from the airport to your destination">Pre-book a private transfer from the airport to your destination</p>
+ <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-transfers" class="tp-box" data-tp-widget="transfers"></div></div>
+</div>
+
+<!-- TOURS -->
+<div id="page-tours" class="page-view">
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-ticket" style="color:#f472b6"></i><span data-ar="جولات وتذاكر سياحية" data-en="Tours & Attraction Tickets">Tours & Attraction Tickets</span></h3>
+ <p class="tp-sub" data-ar="تذاكر المعالم والجولات والأنشطة بأسعار مميزة" data-en="Tickets for attractions, tours and activities at great prices">Tickets for attractions, tours and activities at great prices</p>
+ <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-tours" class="tp-box" data-tp-widget="tours"></div></div>
 </div>
 
 <!-- WHY US -->
@@ -484,7 +546,7 @@ function lazyWidgets(id){
  });
 }
 function loadZen(){if(_ld.zen)return;_ld.zen=1;const s=document.createElement('script');s.src='https://cpa.zenhotels.com/static/widget/scripts/a8aeb00be396bca1bc84675bf6f7d73f.js';s.async=true;const hide=()=>{$('zenHotelsLoader').style.display='none'};s.onload=hide;setTimeout(hide,8000);$('zenHotelsContainer').appendChild(s)}
-function loadCars(){const f=$('carsIframe');if(f.src==='about:blank'||f.getAttribute('src')==='about:blank')f.src=f.dataset.src}
+function loadCars(){/* صفحة السيارات تُحمَّل الآن عبر tpMount() */}
 addEventListener('load',()=>{const go=()=>{loadTP();addScript('https://tpembars.com/NTY0NDg0.js?t=564484',null,false,{'data-cmp-ab':'2'})};window.requestIdleCallback?requestIdleCallback(go,{timeout:5000}):setTimeout(go,3000)});
 
 /* ========== اللغة ========== */
@@ -495,7 +557,7 @@ function switchLanguage(lang){
  $('langBtnText').innerText=lang==='ar'?'English':'العربية';
  document.querySelectorAll('[data-ar]').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');
- authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();
+ authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();paxUI();
  if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
@@ -511,7 +573,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(id==='destinations')lazyWidgets(id);
  if(id==='drops'&&window.startOffers)startOffers();
  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active-page'));
- t.classList.add('active-page');dealsMount();
+ t.classList.add('active-page');tpMount();
  if(add&&historyStack[historyStack.length-1]!==id)historyStack.push(id);
  $('brandLogoContainer').style.display=id==='home'?'flex':'none';
  $('backButtonContainer').classList.toggle('hidden',id==='home');
@@ -521,7 +583,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(scrollTop)window.scrollTo({top:0}); /* يُعطَّل من fillSearch() حتى لا يتعارض مع التمرير السلس إلى مربع البحث */
 }
 function goBack(){if(historyStack.length>1){historyStack.pop();navigateTo(historyStack[historyStack.length-1],false)}else navigateTo('home',false)}
-function navigateToTab(page,i){for(let k=0;k<3;k++)$('mainTabBtn'+k).classList.toggle('active',k===i);navigateTo(page)}
+function navigateToTab(page,i){for(let k=0;k<6;k++)$('mainTabBtn'+k).classList.toggle('active',k===i);navigateTo(page)}
 function handleAccountNavClick(){currentUserGlobal?navigateTo('account-main'):openModal('loginModal')}
 function updateBottomIndicator(i){
  currentActiveNavIndex=i;
@@ -1038,13 +1100,33 @@ function setTrip(t){
  $('fRetWrap').classList.toggle('hidden',t!=='round');$('cachedOpts').classList.toggle('hidden',t==='multi');
  $('fMsg').textContent='';$('fResults').innerHTML='';
 }
-function paxUI(){['a','c','i'].forEach(k=>$('p'+k.toUpperCase()).textContent=_pax[k])}
+function paxSummary(){
+ const n=_pax.a+_pax.c+_pax.i;
+ if(currentLang==='ar')return n===1?'1 مسافر':n===2?'2 مسافران':`${n} ${n<=10?'مسافرين':'مسافراً'}`;
+ return `${n} Passenger${n>1?'s':''}`;
+}
+function paxUI(){
+ ['a','c','i'].forEach(k=>{const e=$('p'+k.toUpperCase());if(e)e.textContent=_pax[k]});
+ const s=$('paxSum');if(s)s.textContent=paxSummary();
+ const lim={a:[1,9],c:[0,6],i:[0,6]};
+ ['a','c','i'].forEach(k=>{const m=$('pm'+k),p=$('pp'+k);if(m)m.disabled=_pax[k]<=lim[k][0];if(p)p.disabled=_pax[k]>=lim[k][1]});
+}
+function paxWarn(t){const w=$('paxWarn');if(w)w.textContent=t||''}
 function pax(k,d){
  const lim={a:[1,9],c:[0,6],i:[0,6]}[k],v=Math.min(lim[1],Math.max(lim[0],_pax[k]+d)),n={..._pax,[k]:v};
- if(n.i>n.a)return $('fMsg').textContent=T('عدد الرضّع لا يجوز أن يزيد على عدد البالغين.','Infants cannot outnumber adults.');
- if(n.a+n.c>9)return $('fMsg').textContent=T('الحد الأقصى 9 مسافرين (بالغون وأطفال).','Maximum 9 travellers (adults and children).');
- _pax=n;paxUI();
+ if(n.i>n.a)return paxWarn(T('عدد الرضّع لا يجوز أن يزيد على عدد البالغين.','Infants cannot outnumber adults.'));
+ if(n.a+n.c>9)return paxWarn(T('الحد الأقصى 9 مسافرين (بالغون وأطفال).','Maximum 9 travellers (adults and children).'));
+ paxWarn('');_pax=n;paxUI();
 }
+function paxToggle(force){
+ const pop=$('paxPop'),btn=$('paxBtn');if(!pop)return;
+ const open=force===undefined?!pop.classList.contains('open'):force;
+ pop.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
+ if(!open)paxWarn('');
+}
+function paxClose(){paxToggle(false)}
+document.addEventListener('click',e=>{const w=$('paxWrap');if(w&&!w.contains(e.target))paxToggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')paxToggle(false)});
 function renderLegs(){
  const min=new Date().toISOString().slice(0,10);
  $('mcLegs').innerHTML=_legs.map((l,i)=>`<div class="bx !p-3 grid grid-cols-2 gap-2 relative"><div class="col-span-2 text-[11px] font-bold text-sky-400">${T('الرحلة','Flight')} ${i+1}${_legs.length>2?`<button type="button" onclick="delLeg(${i})" class="absolute top-2 end-3 text-rose-400" aria-label="Remove"><i class="fa-solid fa-trash"></i></button>`:''}</div><input id="lo${i}" list="dlM" class="in" placeholder="${T('من','From')}" value="${esc(l.o)}" ${i?'readonly':''} oninput="legSet(${i},'o',this.value,this)" autocomplete="off"><input id="ld${i}" list="dlM" class="in" placeholder="${T('إلى','To')}" value="${esc(l.d)}" oninput="legSet(${i},'d',this.value,this)" autocomplete="off"><input type="date" class="in col-span-2" value="${esc(l.dep)}" min="${min}" onchange="legSet(${i},'dep',this.value)"></div>`).join('');
@@ -1352,37 +1434,61 @@ function calInit(){
  addEventListener('keydown',e=>{if(e.key==='Escape')calClose()});
 }
 
-/* ========== ودجت العروض (promo_id=4563): يُحمَّل بلغة وعملة الموقع الحاليتين ========== */
+/* ========== الودجتات الخارجية: العروض + eSIM + التوصيل + الجولات + السيارات ========== */
+/* كل ودجت يُبنى رابطه بلغة العملة والموقع الحاليتين؛ تُفرَّغ الحاوية قبل كل حقن حتى لا تتكرر النماذج */
 var _dealsSeen=false;
-function dealsSrc(limit){
+function tpParams(type,box){
+ const cur=curCode().toUpperCase(),lang=currentLang==='ar'?'ar':'en',base={trs:'564484',shmarker:'758619'};
+ if(type==='deals')return{currency:cur,...base,locale:lang,limit:String(box.dataset.limit||4),powered_by:'false',form_background_color:'0D1527',promo_id:'4563',campaign_id:'111'};
+ if(type==='esim')return{...base,locale:lang,powered_by:'false',color_button:'#f59e0b',color_focused:'#0ea5e9',secondary:'#0f172a',dark:'#ffffff',light:'#1e293b',special:'#334155',border_radius:'8',plain:'true',no_labels:'true',promo_id:'8588',campaign_id:'541'};
+ if(type==='transfers')return{currency:cur,...base,locale:lang,powered_by:'false',transfer_options_limit:'10',transfer_options:'MCR',disable_currency_selector:'true',hide_form_extras:'true',hide_external_links:'true',campaign_id:'1',promo_id:'3879'};
+ if(type==='tours')return{currency:cur,...base,language:lang,locale:'260932',layout:'horizontal',cards:'4',powered_by:'false',campaign_id:'89',promo_id:'3947'};
+ if(type==='cars')return{...base,locale:lang,powered_by:'false',campaign_id:'172',promo_id:'4850'};
+ return null;
+}
+function tpSrc(box){
+ const type=box.dataset.tpWidget||(box.dataset.dealsWidget?'deals':'');
+ const q=tpParams(type,box);if(!q)return '';
  const u=new URL('https://tpwgts.com/content');
- const q={currency:curCode().toUpperCase(),trs:'564484',shmarker:'758619',locale:currentLang==='ar'?'ar':'en',limit:String(limit||4),powered_by:'false',form_background_color:'0D1527',promo_id:'4563',campaign_id:'111'};
  for(const k in q)u.searchParams.set(k,q[k]);
  return u.toString();
 }
-function dealsMountOne(box){
- const src=dealsSrc(box.dataset.limit);
- if(box.dataset.src===src)return; /* نفس اللغة والعملة محمَّلة مسبقاً */
+function tpMountOne(box){
+ const src=tpSrc(box);if(!src||box.dataset.src===src)return; /* نفس اللغة والعملة محمَّلة مسبقاً */
+ if(box._mo){box._mo.disconnect();box._mo=null}clearTimeout(box._to);
  box.dataset.src=src;box.innerHTML='';
- const s=document.createElement('script');
- s.async=true;s.charset='utf-8';s.src=src;
- s.setAttribute('data-affilid','travelpayoutswidget');
- s.setAttribute('data-sub1','c13feffc86684af3b85c4e3e2-758619');
+ const ld=document.createElement('div');ld.className='tp-load';
+ ld.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i><span></span>';ld.lastChild.textContent=T('جاري التحميل...','Loading...');
+ box.appendChild(ld);
+ const fail=()=>{if(box.dataset.src!==src||!ld.parentNode)return;
+  ld.innerHTML='<span></span>';ld.firstChild.textContent=T('تعذّر تحميل الخدمة الآن.','This service could not be loaded right now.');
+  const b=document.createElement('button');b.type='button';b.textContent=T('إعادة المحاولة','Retry');b.onclick=()=>{box.dataset.src='';tpMountOne(box)};ld.appendChild(b)};
+ /* يختفي المؤشّر بمجرد أن يضيف الودجت أي عنصر مرئي (غير السكريبت والمؤشّر نفسه) */
+ if(window.MutationObserver){
+  box._mo=new MutationObserver(()=>{
+   if([...box.children].some(c=>c!==ld&&c.tagName!=='SCRIPT')){ld.remove();box._mo.disconnect();box._mo=null;clearTimeout(box._to)}
+  });
+  box._mo.observe(box,{childList:true});
+ }
+ box._to=setTimeout(fail,15000);
+ const s=document.createElement('script');s.async=true;s.charset='utf-8';s.src=src;
+ if((box.dataset.tpWidget||'deals')==='deals'){s.setAttribute('data-affilid','travelpayoutswidget');s.setAttribute('data-sub1','c13feffc86684af3b85c4e3e2-758619')}
+ s.onerror=fail;
  box.appendChild(s);
 }
-/* يُحمَّل الودجت في الصفحة الظاهرة فقط، ويُفرَّغ في الصفحات المخفية لتجنّب تكرار نفس الودجت في الصفحة */
-function dealsMount(){
- document.querySelectorAll('[data-deals-widget]').forEach(box=>{
+/* يُحمَّل الودجت في الصفحة الظاهرة فقط، ويُفرَّغ في الصفحات المخفية لتجنّب تكرار الودجت */
+function tpMount(){
+ document.querySelectorAll('[data-tp-widget],[data-deals-widget]').forEach(box=>{
   const pg=box.closest('.page-view');
   const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen);
-  if(!on){if(box.dataset.src){box.dataset.src='';box.innerHTML=''}return}
-  dealsMountOne(box);
+  if(!on){if(box.dataset.src){if(box._mo){box._mo.disconnect();box._mo=null}clearTimeout(box._to);box.dataset.src='';box.innerHTML=''}return}
+  tpMountOne(box);
  });
 }
-function dealsRefresh(){dealsMount()}
+function dealsRefresh(){tpMount()}
 function dealsInit(){
  const s=$('dealsSec');if(!s)return;
- const go=()=>{_dealsSeen=true;dealsMount()};
+ const go=()=>{_dealsSeen=true;tpMount()};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'200px'});io.observe(s)}else go();
 }
 
@@ -1397,7 +1503,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(localStorage.getItem('alh_lang')==='ar')switchLanguage('ar');else authUI();
  updateBottomIndicator(0);
  bootFromUrl();
- try{const g=new URLSearchParams(location.search).get('go');if(['flights','hotels','cars'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
+ try{const g=new URLSearchParams(location.search).get('go');if(['flights','hotels','cars','esim','transfers','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
 });
 </script>
 
