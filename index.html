@@ -109,6 +109,63 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .pax-wrap{position:relative}
 .pax-btn{display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-align:start;cursor:pointer}
 #fCls,#fCur,#paxBtn{height:2.25rem}
+
+/* ===== نموذج بحث الطيران المدمج ===== */
+#flightApp{max-width:36rem;margin-inline:auto}
+.fs-tabs{display:flex;gap:.25rem;background:#0b1220;border:1px solid #1e293b;border-radius:1rem;padding:.25rem;margin-bottom:1rem}
+.fs-tab{flex:1;min-width:0;padding:.55rem .25rem;border-radius:.75rem;font-size:.72rem;font-weight:700;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.2s}
+.fs-tab.on{background:linear-gradient(135deg,#00B4D8,#0284C7);color:#fff}
+.fs-form{display:flex;flex-direction:column;gap:.75rem}
+.fs-pair{position:relative;display:flex;flex-direction:column;gap:.5rem}
+.fs-pair .in{padding-inline-end:3.4rem;height:2.6rem}
+.fs-swap{position:absolute;inset-inline-end:.7rem;top:50%;transform:translateY(-50%);z-index:6;width:2.5rem;height:2.5rem;border-radius:999px;background:#0f172a;border:2px solid #0ea5e9;color:#38bdf8;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -4px rgba(0,0,0,.7);transition:background .2s,color .2s}
+.fs-swap:hover{background:#0ea5e9;color:#020617}
+.fs-swap .fs-ic{transition:transform .35s ease}
+.fs-swap.spin .fs-ic{transform:rotate(180deg)}
+.fs-dates{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem}
+.dt-box{position:relative;height:2.6rem}
+.dt-box .in{height:100%;color:transparent;caret-color:transparent;cursor:pointer;-webkit-text-fill-color:transparent;padding-inline:.5rem}
+.dt-box .in::placeholder{color:transparent}
+.dt-show{position:absolute;inset:0;display:flex;align-items:center;padding-inline:.6rem;gap:.35rem;pointer-events:none;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.dt-show.ph{color:#64748b;font-weight:500}
+.dt-show i{color:#38bdf8;font-size:.7rem;flex:none}
+.fs-leg{background:#0b1220;border:1px solid #1e293b;border-radius:1rem;padding:.75rem;display:flex;flex-direction:column;gap:.5rem;position:relative}
+.fs-leg-h{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;font-weight:800;color:#38bdf8}
+.fs-leg-h button{color:#fb7185;font-size:.75rem;padding:.15rem .4rem}
+.fs-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.fs-leg .in{height:2.6rem}
+.fs-add{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;padding:.7rem;border-radius:.9rem;border:1.5px dashed #0ea5e9;color:#38bdf8;font-size:.78rem;font-weight:800;background:rgba(14,165,233,.06);transition:.2s}
+.fs-add:hover{background:rgba(14,165,233,.16)}
+.fs-opts{display:flex;gap:.5rem}
+.fs-o{flex:1;min-width:0}
+.fs-chip{width:100%;height:2.5rem;display:flex;align-items:center;justify-content:center;gap:.45rem;background:#0f172a;border:1px solid #334155;border-radius:999px;color:#e2e8f0;font-size:.76rem;font-weight:700;padding:0 .7rem;white-space:nowrap;transition:border-color .2s}
+.fs-chip i:first-child{color:#fbbf24;font-size:.75rem}
+.fs-chip .pax-chev{font-size:.6rem;color:#94a3b8;transition:transform .2s}
+.fs-chip:hover,.fs-chip[aria-expanded=true]{border-color:#0ea5e9}
+.fs-chip[aria-expanded=true] .pax-chev{transform:rotate(180deg)}
+#paxPop{inset-inline-end:auto;inset-inline-start:0}
+#clsPop{inset-inline-end:0;inset-inline-start:auto;width:min(15rem,calc(100vw - 2rem))}
+.cls-opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.65rem .7rem;border-radius:.7rem;font-size:.8rem;font-weight:700;color:#e2e8f0;text-align:start}
+.cls-opt:hover{background:#1e293b}
+.cls-opt.on{background:rgba(14,165,233,.16);color:#38bdf8}
+.cls-opt i{font-size:.75rem;opacity:0}
+.cls-opt.on i{opacity:1}
+.fs-sw{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.2rem .15rem;font-size:.78rem;font-weight:700;color:#cbd5e1;cursor:pointer;user-select:none}
+.fs-sw input{position:absolute;opacity:0;width:0;height:0}
+.fs-knob{position:relative;flex:none;width:2.6rem;height:1.45rem;border-radius:999px;background:#334155;transition:background .2s}
+.fs-knob::after{content:"";position:absolute;top:.15rem;inset-inline-start:.15rem;width:1.15rem;height:1.15rem;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.fs-sw input:checked+.fs-knob{background:#0ea5e9}
+.fs-sw input:checked+.fs-knob::after{inset-inline-start:calc(100% - 1.3rem)}
+.fs-sw input:focus-visible+.fs-knob{outline:2px solid #fbbf24;outline-offset:2px}
+.cur-wrap{position:relative}
+.cur-pop{display:none;position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:90;width:13rem;max-width:calc(100vw - 2rem);background:#0f172a;border:1px solid #334155;border-radius:1rem;padding:.4rem;box-shadow:0 24px 50px -12px rgba(0,0,0,.9);flex-direction:column;gap:.15rem;max-height:min(22rem,60vh);overflow-y:auto;overscroll-behavior:contain}
+.cur-pop.open{display:flex}
+.cur-pop button{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;padding:.6rem .75rem;border-radius:.65rem;font-size:.8rem;color:#e2e8f0;background:transparent;text-align:start;flex:none}
+.cur-pop button b{font-weight:800;letter-spacing:.04em}
+.cur-pop button small{font-size:.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur-pop button:hover{background:#1e293b}
+.cur-pop button.on{background:rgba(14,165,233,.18);color:#38bdf8}
+.cur-pop button.on small{color:#7dd3fc}
 .pax-btn .pax-chev{font-size:.65rem;color:#94a3b8;transition:transform .2s}
 .pax-btn[aria-expanded=true]{border-color:#0ea5e9}
 .pax-btn[aria-expanded=true] .pax-chev{transform:rotate(180deg)}
@@ -204,6 +261,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   </div>
   <div class="flex items-center gap-2">
    <button onclick="switchLanguage(currentLang==='en'?'ar':'en')" class="bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs"><i class="fa-solid fa-globe"></i><span id="langBtnText">العربية</span></button>
+   <div class="cur-wrap" id="curWrap"><button type="button" id="curBtn" onclick="curToggle()" aria-haspopup="listbox" aria-expanded="false" aria-controls="curPop" aria-label="Currency" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs"><i class="fa-solid fa-coins"></i><span id="curBtnTxt">USD</span><i class="fa-solid fa-chevron-down" style="font-size:.55rem;opacity:.7"></i></button><div id="curPop" class="cur-pop" role="listbox"></div><select id="fCur" class="hidden" tabindex="-1" aria-hidden="true"></select></div>
    <div class="relative">
     <button id="loggedOutBtn" onclick="openModal('loginModal')" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-3 py-2 rounded-xl flex items-center gap-2 text-xs"><i class="fa-solid fa-user"></i><span data-ar="تسجيل الدخول / إنشاء حساب" data-en="Login / Sign Up">Login / Sign Up</span></button>
     <div id="loggedInMenu" class="hidden relative">
@@ -263,35 +321,47 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-flights" class="page-view">
  <div id="search-engine" class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="scrollToResults()" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
  <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="flightApp" class="hidden mb-2">
- <div id="tripTypes" class="flex gap-2 mb-4 flex-wrap"><button type="button" data-type="round" onclick="setTrip('round')" class="article-tab-btn active-article-tab px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button><button type="button" data-type="oneway" onclick="setTrip('oneway')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" data-type="multi" onclick="setTrip('multi')" class="article-tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-800 bg-slate-900 text-slate-300" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
- <form onsubmit="event.preventDefault();searchFlights()" class="grid grid-cols-2 gap-3">
-  <div id="simpleFields" class="col-span-2 grid grid-cols-2 gap-3">
-   <div class="col-span-2 md:col-span-1 ac-wrap"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" class="in" placeholder="Dubai / DXB" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acO"><div id="acO" class="ac-list" role="listbox"></div></div>
-   <div class="col-span-2 md:col-span-1 ac-wrap"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" class="in" placeholder="London / LHR" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acD"><div id="acD" class="ac-list" role="listbox"></div></div>
-   <div><label class="lb" for="fDep" data-ar="تاريخ الذهاب" data-en="Departure">Departure</label><input type="text" id="fDep" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog"></div>
-   <div id="fRetWrap"><label class="lb" for="fRet" data-ar="تاريخ العودة" data-en="Return">Return</label><input type="text" id="fRet" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog"></div>
-  </div>
-  <div id="multiFields" class="col-span-2 hidden space-y-3"><div id="mcLegs" class="space-y-3"></div><datalist id="dlM"></datalist><button type="button" id="addLegBtn" onclick="addLeg()" class="text-xs text-sky-400 font-bold underline"><i class="fa-solid fa-plus"></i> <span data-ar="إضافة رحلة" data-en="Add flight">Add flight</span></button></div>
-  <div class="col-span-2 grid grid-cols-2 md:grid-cols-3 gap-3">
-  <div><label class="lb" for="fCls" data-ar="الفئة" data-en="Cabin class">Cabin class</label><select id="fCls" class="in"><option value="economy" data-ar="سياحية" data-en="Economy">Economy</option><option value="premium" data-ar="سياحية مميزة" data-en="Premium economy">Premium economy</option><option value="business" data-ar="رجال الأعمال" data-en="Business">Business</option><option value="first" data-ar="الدرجة الأولى" data-en="First">First</option></select></div>
-  <div><label class="lb" for="fCur" data-ar="العملة" data-en="Currency">Currency</label><select id="fCur" class="in"></select></div>
-  <div id="paxWrap" class="pax-wrap col-span-2 md:col-span-1"><label class="lb" for="paxBtn" data-ar="المسافرون" data-en="Passengers">Passengers</label>
-   <button type="button" id="paxBtn" class="in pax-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="paxPop" onclick="paxToggle()"><span id="paxSum">1 Passenger</span><i class="fa-solid fa-chevron-down pax-chev"></i></button>
-   <div id="paxPop" class="pax-pop" role="dialog" aria-label="Passengers">
-   <div class="pax-row"><div><b data-ar="بالغ" data-en="Adults">Adults</b><small data-ar="12 سنة فأكثر" data-en="Ages 12+">Ages 12+</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pma" onclick="pax('a',-1)" aria-label="-">−</button><span id="pA" aria-live="polite">1</span><button type="button" class="pax-b pax-p" id="ppa" onclick="pax('a',1)" aria-label="+">+</button></div></div>
-   <div class="pax-row"><div><b data-ar="أطفال" data-en="Children">Children</b><small data-ar="من 2 إلى 12 سنة" data-en="Ages 2–12">Ages 2–12</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmc" onclick="pax('c',-1)" aria-label="-">−</button><span id="pC" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppc" onclick="pax('c',1)" aria-label="+">+</button></div></div>
-   <div class="pax-row"><div><b data-ar="رضّع" data-en="Infants">Infants</b><small data-ar="أقل من سنتين" data-en="Under 2">Under 2</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmi" onclick="pax('i',-1)" aria-label="-">−</button><span id="pI" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppi" onclick="pax('i',1)" aria-label="+">+</button></div></div>
-   <p id="paxWarn" class="pax-warn" aria-live="polite"></p>
-    <button type="button" class="bt !py-2" onclick="paxClose()" data-ar="تم" data-en="Done">Done</button>
+ <div id="tripTypes" class="fs-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-type="round" onclick="setTrip('round')" class="fs-tab on" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button><button type="button" role="tab" aria-selected="false" data-type="oneway" onclick="setTrip('oneway')" class="fs-tab" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" role="tab" aria-selected="false" data-type="multi" onclick="setTrip('multi')" class="fs-tab" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
+ <form onsubmit="event.preventDefault();searchFlights()" class="fs-form">
+  <div id="simpleFields" class="flex flex-col gap-3">
+   <div class="fs-pair">
+    <div class="ac-wrap"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" class="in" placeholder="Dubai / DXB" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acO"><div id="acO" class="ac-list" role="listbox"></div></div>
+    <div class="ac-wrap"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" class="in" placeholder="London / LHR" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acD"><div id="acD" class="ac-list" role="listbox"></div></div>
+    <button type="button" id="swapBtn" class="fs-swap" onclick="window.swapAirports()" aria-label="Swap airports"><svg class="fs-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V5M8 5 4 9M8 5l4 4"/><path d="M16 4v15M16 19l-4-4M16 19l4-4"/></svg></button>
+   </div>
+   <div class="fs-dates">
+    <div><label class="lb" for="fDep" data-ar="تاريخ الذهاب" data-en="Departure">Departure</label><div class="dt-box"><input type="text" id="fDep" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog" data-ph-ar="اختر التاريخ" data-ph-en="Select date"><span class="dt-show"></span></div></div>
+    <div id="fRetWrap"><label class="lb" for="fRet" data-ar="تاريخ العودة" data-en="Return">Return</label><div class="dt-box"><input type="text" id="fRet" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog" data-ph-ar="اختر التاريخ" data-ph-en="Select date"><span class="dt-show"></span></div></div>
    </div>
   </div>
- </div>
+  <div id="multiFields" class="hidden flex flex-col gap-3"><div id="mcLegs" class="flex flex-col gap-3"></div><button type="button" id="addLegBtn" onclick="addLeg()" class="fs-add"><i class="fa-solid fa-plus"></i><span data-ar="إضافة رحلة" data-en="Add flight">Add flight</span></button></div>
+  <div class="fs-opts">
+   <div id="paxWrap" class="pax-wrap fs-o">
+    <button type="button" id="paxBtn" class="fs-chip" aria-haspopup="dialog" aria-expanded="false" aria-controls="paxPop" onclick="paxToggle()"><i class="fa-solid fa-user"></i><span id="paxSum">1 Passenger</span><i class="fa-solid fa-chevron-down pax-chev"></i></button>
+    <div id="paxPop" class="pax-pop" role="dialog" aria-label="Passengers">
+    <div class="pax-row"><div><b data-ar="بالغ" data-en="Adults">Adults</b><small data-ar="12 سنة فأكثر" data-en="Ages 12+">Ages 12+</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pma" onclick="pax('a',-1)" aria-label="-">−</button><span id="pA" aria-live="polite">1</span><button type="button" class="pax-b pax-p" id="ppa" onclick="pax('a',1)" aria-label="+">+</button></div></div>
+    <div class="pax-row"><div><b data-ar="أطفال" data-en="Children">Children</b><small data-ar="من 2 إلى 12 سنة" data-en="Ages 2–12">Ages 2–12</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmc" onclick="pax('c',-1)" aria-label="-">−</button><span id="pC" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppc" onclick="pax('c',1)" aria-label="+">+</button></div></div>
+    <div class="pax-row"><div><b data-ar="رضّع" data-en="Infants">Infants</b><small data-ar="أقل من سنتين" data-en="Under 2">Under 2</small></div><div class="pax-ctl"><button type="button" class="pax-b" id="pmi" onclick="pax('i',-1)" aria-label="-">−</button><span id="pI" aria-live="polite">0</span><button type="button" class="pax-b pax-p" id="ppi" onclick="pax('i',1)" aria-label="+">+</button></div></div>
+    <p id="paxWarn" class="pax-warn" aria-live="polite"></p>
+     <button type="button" class="bt !py-2" onclick="paxClose()" data-ar="تم" data-en="Done">Done</button>
+    </div>
+   </div>
+   <div id="clsWrap" class="pax-wrap fs-o">
+    <button type="button" id="clsBtn" class="fs-chip" aria-haspopup="listbox" aria-expanded="false" aria-controls="clsPop" onclick="clsToggle()"><i class="fa-solid fa-couch"></i><span id="clsSum">Economy</span><i class="fa-solid fa-chevron-down pax-chev"></i></button>
+    <div id="clsPop" class="pax-pop" role="listbox" aria-label="Cabin class">
+     <button type="button" role="option" class="cls-opt on" data-v="economy" onclick="clsPick('economy')"><span data-ar="اقتصادية" data-en="Economy">Economy</span><i class="fa-solid fa-check"></i></button>
+     <button type="button" role="option" class="cls-opt" data-v="business" onclick="clsPick('business')"><span data-ar="رجال الأعمال" data-en="Business">Business</span><i class="fa-solid fa-check"></i></button>
+     <button type="button" role="option" class="cls-opt" data-v="first" onclick="clsPick('first')"><span data-ar="الدرجة الأولى" data-en="First">First</span><i class="fa-solid fa-check"></i></button>
+    </div>
+    <select id="fCls" class="hidden" tabindex="-1" aria-hidden="true"><option value="economy">Economy</option><option value="premium">Premium economy</option><option value="business">Business</option><option value="first">First</option></select>
+   </div>
+  </div>
+  <label class="fs-sw" for="fDirect"><span data-ar="رحلات مباشرة فقط" data-en="Direct flights only">Direct flights only</span><input type="checkbox" id="fDirect" role="switch"><i class="fs-knob" aria-hidden="true"></i></label>
   <div id="cachedOpts" class="col-span-2 grid grid-cols-2 gap-3" style="display:none">
    <div class="col-span-2"><label class="lb" for="fSort" data-ar="ترتيب النتائج" data-en="Sort results">Sort results</label><select id="fSort" class="in"><option value="cheapest" data-ar="الأرخص أولاً" data-en="Cheapest first">Cheapest first</option><option value="fastest" data-ar="الأسرع أولاً" data-en="Fastest first">Fastest first</option><option value="best" data-ar="الأفضل قيمة" data-en="Best value">Best value</option></select></div>
    <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" id="fFlex" class="accent-sky-500"><span data-ar="مرونة: الشهر كاملاً" data-en="Flexible: whole month">Flexible: whole month</span></label>
-   <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" id="fDirect" class="accent-sky-500"><span data-ar="رحلات مباشرة فقط" data-en="Direct flights only">Direct flights only</span></label>
   </div>
-  <button type="submit" class="bt col-span-2 !py-3"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="ابحث" data-en="Search">Search</span></button>
+  <button type="submit" class="bt !py-3"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث" data-en="Search">Search</span></button>
  </form>
  <p id="fMsg" class="text-xs text-slate-400 my-3" aria-live="polite"></p>
  <div id="fResults" class="space-y-3"></div>
@@ -573,7 +643,7 @@ window.isSignUpMode=false;window.isForgotPasswordMode=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=(ar,en)=>currentLang==='ar'?ar:en;
-const CUR='USD EUR SAR AED EGP KWD QAR BHD OMR JOD GBP CAD AUD JPY CHF TRY INR CNY'.split(' ');
+const CUR='USD EUR SAR AED EGP KWD QAR BHD OMR JOD GBP CAD AUD JPY CHF TRY INR CNY ALL AMD ARS AZN BAM BDT BGN BRL BYN CLP COP CZK DKK DZD ETB GEL GHS HKD HUF IDR ILS IQD ISK KES KGS KRW KZT LBP LKR MAD MDL MKD MNT MUR MVR MXN MYR NGN NOK NPR NZD PEN PHP PKR PLN RON RSD RUB SEK SGD THB TJS TND TWD TZS UAH UGX UZS VND XAF XOF ZAR ZMW'.split(' ');
 const CTRY={AE:'United Arab Emirates',SA:'Saudi Arabia',EG:'Egypt',KW:'Kuwait',QA:'Qatar',BH:'Bahrain',OM:'Oman',JO:'Jordan',LB:'Lebanon',MA:'Morocco',DZ:'Algeria',TN:'Tunisia',US:'United States',GB:'United Kingdom',CA:'Canada',DE:'Germany',FR:'France',TR:'Turkey',IN:'India',JP:'Japan',CN:'China',ALL:'Select any other country...'};
 
 /* ========== تحميل كسول للطرف الثالث ========== */
@@ -604,7 +674,7 @@ function switchLanguage(lang){
  $('langBtnText').innerText=lang==='ar'?'English':'العربية';
  document.querySelectorAll('[data-ar]').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');
- authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();paxUI();trI18n();
+ authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();paxUI();clsUI();dtShow();curUI();trI18n();
  if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
@@ -1082,7 +1152,9 @@ function acAttach(inp,list,key){
   const x=items[i];if(!x)return;
   const name=x.t==='airport'?(x.airport||x.city):x.city;
   inp.value=`${name} (${x.code})`;_sel[key]={code:x.code,name,text:inp.value};hide();calPrefetch();
+  inp.dispatchEvent(new Event('change'));
   if(key==='o')$('fDest').focus();
+  else if(/^lo\d+$/.test(key)){const n=$('ld'+key.slice(2));if(n)n.focus()}
  };
  inp.addEventListener('input',()=>{
   _sel[key]=null;clearTimeout(tm);if(ctl)ctl.abort();items=[];
@@ -1142,11 +1214,70 @@ function showLive(note){
 }
 function setTrip(t){
  _type=t;
- document.querySelectorAll('#tripTypes button').forEach(b=>b.classList.toggle('active-article-tab',b.dataset.type===t));
+ document.querySelectorAll('#tripTypes button').forEach(b=>{const on=b.dataset.type===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
  $('simpleFields').classList.toggle('hidden',t==='multi');$('multiFields').classList.toggle('hidden',t!=='multi');
- $('fRetWrap').classList.toggle('hidden',t!=='round');$('cachedOpts').classList.toggle('hidden',t==='multi');
- $('fMsg').textContent='';$('fResults').innerHTML='';
+ $('fRetWrap').classList.toggle('hidden',t!=='round');
+ $('fMsg').textContent='';$('fResults').innerHTML='';dtShow();
 }
+/* ===== عرض التاريخ بصيغة واضحة في سطر واحد (القيمة المخزنة تبقى YYYY-MM-DD) ===== */
+function dtFmt(iso){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||''))return'';
+ const [y,m,d]=iso.split('-').map(Number),ar=currentLang==='ar';
+ try{return new Intl.DateTimeFormat(ar?'ar-EG-u-nu-latn':'en-GB',{weekday:ar?'long':'short',day:'numeric',month:ar?'long':'short'}).format(new Date(y,m-1,d))}catch{return iso}
+}
+function dtShow(){
+ document.querySelectorAll('.dt-box').forEach(b=>{
+  const i=b.querySelector('input'),sp=b.querySelector('.dt-show'),t=dtFmt(i.value);
+  sp.classList.toggle('ph',!t);
+  sp.innerHTML='<i class="fa-regular fa-calendar"></i>';
+  const x=document.createElement('span');x.textContent=t||T(i.dataset.phAr||'اختر التاريخ',i.dataset.phEn||'Select date');sp.appendChild(x);
+ });
+}
+/* ===== درجة السفر ===== */
+function clsLabel(v){return({economy:T('اقتصادية','Economy'),premium:T('سياحية مميزة','Premium economy'),business:T('رجال الأعمال','Business'),first:T('الدرجة الأولى','First')})[v]||v}
+function clsUI(){
+ const v=$('fCls').value,e=$('clsSum');if(e)e.textContent=clsLabel(v);
+ document.querySelectorAll('#clsPop .cls-opt').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+}
+function clsToggle(force){
+ const pop=$('clsPop'),btn=$('clsBtn');if(!pop)return;
+ const open=force===undefined?!pop.classList.contains('open'):force;
+ if(open)paxToggle(false);
+ pop.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function clsPick(v){$('fCls').value=v;clsUI();clsToggle(false)}
+document.addEventListener('click',e=>{const w=$('clsWrap');if(w&&!w.contains(e.target))clsToggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){clsToggle(false);curToggle(false)}});
+/* ===== تبديل المطارين (النص + رمز IATA المخزّن) ===== */
+window.swapAirports=function(){
+ const o=$('fOrigin'),d=$('fDest'),v=o.value;o.value=d.value;d.value=v;
+ const t=_sel.o;_sel.o=_sel.d;_sel.d=t;
+ const b=$('swapBtn');if(b){b.classList.toggle('spin');}
+ calPrefetch();
+};
+/* ===== العملة في الهيدر ===== */
+const CUR_N={USD:['دولار أمريكي','US Dollar'],EUR:['يورو','Euro'],SAR:['ريال سعودي','Saudi Riyal'],AED:['درهم إماراتي','UAE Dirham'],EGP:['جنيه مصري','Egyptian Pound'],KWD:['دينار كويتي','Kuwaiti Dinar'],QAR:['ريال قطري','Qatari Riyal'],BHD:['دينار بحريني','Bahraini Dinar'],OMR:['ريال عماني','Omani Rial'],JOD:['دينار أردني','Jordanian Dinar'],GBP:['جنيه إسترليني','Pound Sterling'],CAD:['دولار كندي','Canadian Dollar'],AUD:['دولار أسترالي','Australian Dollar'],JPY:['ين ياباني','Japanese Yen'],CHF:['فرنك سويسري','Swiss Franc'],TRY:['ليرة تركية','Turkish Lira'],INR:['روبية هندية','Indian Rupee'],CNY:['يوان صيني','Chinese Yuan'],ALL:['ليك ألباني','Albanian Lek'],AMD:['درام أرميني','Armenian Dram'],ARS:['بيزو أرجنتيني','Argentine Peso'],AZN:['مانات أذربيجاني','Azerbaijani Manat'],BAM:['مارك البوسنة','Bosnia Mark'],BDT:['تاكا بنغلاديشي','Bangladeshi Taka'],BGN:['ليف بلغاري','Bulgarian Lev'],BRL:['ريال برازيلي','Brazilian Real'],BYN:['روبل بيلاروسي','Belarusian Ruble'],CLP:['بيزو تشيلي','Chilean Peso'],COP:['بيزو كولومبي','Colombian Peso'],CZK:['كورونا تشيكية','Czech Koruna'],DKK:['كرونة دنماركية','Danish Krone'],DZD:['دينار جزائري','Algerian Dinar'],ETB:['بير إثيوبي','Ethiopian Birr'],GEL:['لاري جورجي','Georgian Lari'],GHS:['سيدي غاني','Ghanaian Cedi'],HKD:['دولار هونغ كونغ','Hong Kong Dollar'],HUF:['فورنت مجري','Hungarian Forint'],IDR:['روبية إندونيسية','Indonesian Rupiah'],ILS:['شيكل إسرائيلي','Israeli Shekel'],IQD:['دينار عراقي','Iraqi Dinar'],ISK:['كرونة آيسلندية','Icelandic Krona'],KES:['شلن كيني','Kenyan Shilling'],KGS:['سوم قيرغيزي','Kyrgyzstani Som'],KRW:['وون كوري جنوبي','South Korean Won'],KZT:['تينغي كازاخستاني','Kazakhstani Tenge'],LBP:['ليرة لبنانية','Lebanese Pound'],LKR:['روبية سريلانكية','Sri Lankan Rupee'],MAD:['درهم مغربي','Moroccan Dirham'],MDL:['ليو مولدوفي','Moldovan Leu'],MKD:['دينار مقدوني','Macedonian Denar'],MNT:['توغروغ منغولي','Mongolian Tugrik'],MUR:['روبية موريشيوسية','Mauritian Rupee'],MVR:['روفيه مالديفية','Maldivian Rufiyaa'],MXN:['بيزو مكسيكي','Mexican Peso'],MYR:['رينغيت ماليزي','Malaysian Ringgit'],NGN:['نايرا نيجيري','Nigerian Naira'],NOK:['كرونة نرويجية','Norwegian Krone'],NPR:['روبية نيبالية','Nepalese Rupee'],NZD:['دولار نيوزيلندي','New Zealand Dollar'],PEN:['سول بيروفي','Peruvian Sol'],PHP:['بيزو فلبيني','Philippine Peso'],PKR:['روبية باكستانية','Pakistani Rupee'],PLN:['زلوتي بولندي','Polish Zloty'],RON:['ليو روماني','Romanian Leu'],RSD:['دينار صربي','Serbian Dinar'],RUB:['روبل روسي','Russian Ruble'],SEK:['كرونة سويدية','Swedish Krona'],SGD:['دولار سنغافوري','Singapore Dollar'],THB:['بات تايلاندي','Thai Baht'],TJS:['سوموني طاجيكي','Tajikistani Somoni'],TND:['دينار تونسي','Tunisian Dinar'],TWD:['دولار تايواني','New Taiwan Dollar'],TZS:['شلن تنزاني','Tanzanian Shilling'],UAH:['هريفنيا أوكرانية','Ukrainian Hryvnia'],UGX:['شلن أوغندي','Ugandan Shilling'],UZS:['سوم أوزبكي','Uzbekistani Som'],VND:['دونغ فيتنامي','Vietnamese Dong'],XAF:['فرنك وسط أفريقيا','Central African CFA Franc'],XOF:['فرنك غرب أفريقيا','West African CFA Franc'],ZAR:['راند جنوب أفريقي','South African Rand'],ZMW:['كواشا زامبي','Zambian Kwacha']};
+const curName=c=>(CUR_N[c]||[c,c])[currentLang==='ar'?0:1];
+function curUI(){
+ document.querySelectorAll('#curPop button small').forEach(e=>{e.textContent=curName(e.parentNode.dataset.c)});
+ const c=curCode().toUpperCase(),t=$('curBtnTxt');if(t)t.textContent=c;
+ document.querySelectorAll('#curPop button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+}
+function curToggle(force){
+ const pop=$('curPop'),btn=$('curBtn');if(!pop)return;
+ const open=force===undefined?!pop.classList.contains('open'):force;
+ pop.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
+ if(open)curPlace();
+}
+function curPlace(){
+ const pop=$('curPop'),r=$('curBtn').getBoundingClientRect(),w=Math.min(208,innerWidth-16);
+ let left=currentLang==='ar'?r.left:r.right-w;
+ left=Math.max(8,Math.min(left,innerWidth-w-8));
+ pop.style.cssText=`position:fixed;top:${Math.round(r.bottom+8)}px;left:${Math.round(left)}px;right:auto;inset-inline-end:auto;width:${w}px;max-height:${Math.max(160,Math.min(352,innerHeight-r.bottom-24))}px`;
+}
+addEventListener('resize',()=>{const p=$('curPop');if(p&&p.classList.contains('open'))curPlace()});
+addEventListener('scroll',()=>{const p=$('curPop');if(p&&p.classList.contains('open'))curToggle(false)},{passive:true});
+document.addEventListener('click',e=>{const w=$('curWrap');if(w&&!w.contains(e.target))curToggle(false)});
 function paxSummary(){
  const n=_pax.a+_pax.c+_pax.i;
  if(currentLang==='ar')return n===1?'1 مسافر':n===2?'2 مسافران':`${n} ${n<=10?'مسافرين':'مسافراً'}`;
@@ -1168,23 +1299,46 @@ function pax(k,d){
 function paxToggle(force){
  const pop=$('paxPop'),btn=$('paxBtn');if(!pop)return;
  const open=force===undefined?!pop.classList.contains('open'):force;
+ if(open&&window.clsToggle)clsToggle(false);
  pop.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
  if(!open)paxWarn('');
 }
 function paxClose(){paxToggle(false)}
 document.addEventListener('click',e=>{const w=$('paxWrap');if(w&&!w.contains(e.target))paxToggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')paxToggle(false)});
+function legsSync(){
+ _legs.forEach((l,i)=>{const o=$('lo'+i),d=$('ld'+i),t=$('lg'+i);if(o)l.o=o.value;if(d)l.d=d.value;if(t)l.dep=t.value});
+}
 function renderLegs(){
- const min=new Date().toISOString().slice(0,10);
- $('mcLegs').innerHTML=_legs.map((l,i)=>`<div class="bx !p-3 grid grid-cols-2 gap-2 relative"><div class="col-span-2 text-[11px] font-bold text-sky-400">${T('الرحلة','Flight')} ${i+1}${_legs.length>2?`<button type="button" onclick="delLeg(${i})" class="absolute top-2 end-3 text-rose-400" aria-label="Remove"><i class="fa-solid fa-trash"></i></button>`:''}</div><input id="lo${i}" list="dlM" class="in" placeholder="${T('من','From')}" value="${esc(l.o)}" ${i?'readonly':''} oninput="legSet(${i},'o',this.value,this)" autocomplete="off"><input id="ld${i}" list="dlM" class="in" placeholder="${T('إلى','To')}" value="${esc(l.d)}" oninput="legSet(${i},'d',this.value,this)" autocomplete="off"><input type="date" class="in col-span-2" value="${esc(l.dep)}" min="${min}" onchange="legSet(${i},'dep',this.value)"></div>`).join('');
+ const box=$('mcLegs');if(!box)return;
+ legsSync();
+ box.innerHTML=_legs.map((l,i)=>`<div class="fs-leg"><div class="fs-leg-h"><span>${T('الرحلة','Flight')} ${i+1}</span>${_legs.length>2&&i>=2?`<button type="button" onclick="delLeg(${i})" aria-label="${T('حذف','Remove')}"><i class="fa-solid fa-trash"></i></button>`:''}</div>
+  <div class="fs-row2"><div class="ac-wrap"><input id="lo${i}" class="in" placeholder="${T('من','From')}" value="${esc(l.o)}" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="acLo${i}"><div id="acLo${i}" class="ac-list" role="listbox"></div></div>
+  <div class="ac-wrap"><input id="ld${i}" class="in" placeholder="${T('إلى','To')}" value="${esc(l.d)}" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="acLd${i}"><div id="acLd${i}" class="ac-list" role="listbox"></div></div></div>
+  <div class="dt-box"><input type="text" id="lg${i}" class="in" readonly inputmode="none" autocomplete="off" value="${esc(l.dep)}" aria-haspopup="dialog" data-ph-ar="تاريخ الرحلة" data-ph-en="Flight date"><span class="dt-show"></span></div></div>`).join('');
+ _legs.forEach((l,i)=>{
+  acAttach($('lo'+i),$('acLo'+i),'lo'+i);acAttach($('ld'+i),$('acLd'+i),'ld'+i);
+  ['lo','ld'].forEach(k=>{const el=$(k+i);['input','change'].forEach(ev=>el.addEventListener(ev,()=>legChanged(i,k)))});
+  const t=$('lg'+i);t.addEventListener('click',()=>calOpen('lg'+i));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();calOpen('lg'+i)}});
+ });
  $('addLegBtn').classList.toggle('hidden',_legs.length>=5);
+ dtShow();
 }
-function legSet(i,k,v,el){
- _legs[i][k]=v;if(el)placesSuggest(el,'dlM');
- if(k==='d'&&_legs[i+1]){_legs[i+1].o=v;const n=$('lo'+(i+1));if(n)n.value=v}
+function legChanged(i,k){
+ const el=$(k+i);if(!el)return;
+ const old=_legs[i][k==='lo'?'o':'d'];_legs[i][k==='lo'?'o':'d']=el.value;
+ if(k==='ld'&&_legs[i+1]&&(!_legs[i+1].o||_legs[i+1].o===old)){
+  _legs[i+1].o=el.value;const n=$('lo'+(i+1));if(n)n.value=el.value;
+  if(_sel['ld'+i])_sel['lo'+(i+1)]=_sel['ld'+i];
+ }
 }
-function addLeg(){if(_legs.length<5){_legs.push({o:_legs[_legs.length-1].d,d:'',dep:''});renderLegs()}}
-function delLeg(i){if(_legs.length>2){_legs.splice(i,1);for(let k=1;k<_legs.length;k++)_legs[k].o=_legs[k-1].d;renderLegs()}}
+function addLeg(){
+ if(_legs.length>=5)return;
+ legsSync();
+ _legs.push({o:_legs[_legs.length-1].d,d:'',dep:''});renderLegs();
+ const n=$('ld'+(_legs.length-1));if(n)n.focus();
+}
+function delLeg(i){if(_legs.length>2&&i>=2){legsSync();_legs.splice(i,1);for(let k=1;k<_legs.length;k++){if(k>=i&&!_legs[k].o)_legs[k].o=_legs[k-1].d}renderLegs()}}
 function money(v,cur){try{return new Intl.NumberFormat(currentLang==='ar'?'ar-EG-u-nu-latn':'en',{style:'currency',currency:cur.toUpperCase(),maximumFractionDigits:0}).format(v)}catch{return `${v} ${cur.toUpperCase()}`}}
 function flightCard(f,cur){
  const bk=/^https:\/\/www\.aviasales\.com\//.test(f.book||'')?f.book:liveLink();
@@ -1246,11 +1400,12 @@ function wlRefresh(){
  wlWatch(false);
 }
 function startWL(q,oName,dName){
- window.location.href=resultsUrl({o:q.o,oName,d:q.d,dName,dep:q.dep,ret:q.ret,a:q.a,c:q.c,i:q.i,cls:q.cls,cur:curCode()});
+ window.location.href=resultsUrl({o:q.o,oName,d:q.d,dName,dep:q.dep,ret:q.ret,a:q.a,c:q.c,i:q.i,cls:q.cls,direct:q.direct,cur:curCode()});
 }
 async function searchFlights(){
- const msg=$('fMsg'),cls=$('fCls').value,base={cls,a:_pax.a,c:_pax.c,i:_pax.i,type:_type};
+ const msg=$('fMsg'),cls=$('fCls').value,base={cls,a:_pax.a,c:_pax.c,i:_pax.i,type:_type,direct:$('fDirect').checked};
  if(_type==='multi'){
+  legsSync();
   const legs=_legs.map(l=>({o:iata(l.o),d:iata(l.d),dep:l.dep}));
   if(legs.some(l=>!l.o||!l.d||!l.dep))return msg.textContent=T('أكمل مدن وتواريخ كل الرحلات (اختر المدينة من القائمة أو اكتب رمز المطار).','Complete the cities and dates of every flight (pick from the list or type the airport code).');
   if(legs.some((l,k)=>k&&l.dep<legs[k-1].dep))return msg.textContent=T('يجب أن تكون التواريخ مرتبة.','Dates must be in order.');
@@ -1265,7 +1420,7 @@ async function searchFlights(){
  if(_type==='round'&&!ret)return msg.textContent=T('اختر تاريخ العودة أو غيّر النوع إلى ذهاب فقط','Choose a return date or switch to one way');
  if(ret&&ret<dep)return msg.textContent=T('تاريخ العودة يجب أن يكون بعد الذهاب','Return date must be after departure');
  _q={...base,o:so.code,d:sd.code,dep,ret};
- recentSave({o:so.code,oName:so.name,d:sd.code,dName:sd.name,dep,ret,a:_pax.a,c:_pax.c,i:_pax.i,cls,cur:curCode(),type:_type,ts:Date.now()});
+ recentSave({o:so.code,oName:so.name,d:sd.code,dName:sd.name,dep,ret,a:_pax.a,c:_pax.c,i:_pax.i,cls,direct:$('fDirect').checked,cur:curCode(),type:_type,ts:Date.now()});
  startWL(_q,so.name,sd.name);
 }
 /* فتح الصفحة مباشرة على النتائج عندما يحمل الرابط معلمات البحث (إعادة تحميل / مشاركة الرابط) */
@@ -1276,7 +1431,7 @@ function qToSearch(p){
  const ret=g('return_date','return');
  const uiCls=g('cabin_ui'); /* المصدر الأول للفئة الحقيقية التي اختارها الزائر */
  const cls=['economy','premium','business','first'].includes(uiCls)?uiCls:(parseTripClass(g('trip_class'))||'economy');
- return{o,oName:g('origin_name')||o,d,dName:g('destination_name')||d,dep:g('depart_date','departure'),ret,a:+g('adults')||1,c:+g('children')||0,i:+g('infants')||0,cls,cur:g('currency').toLowerCase()};
+ return{o,oName:g('origin_name')||o,d,dName:g('destination_name')||d,dep:g('depart_date','departure'),ret,a:+g('adults')||1,c:+g('children')||0,i:+g('infants')||0,cls,direct:/^(1|true)$/i.test(g('direct')),cur:g('currency').toLowerCase()};
 }
 /* وضع التعديل: تعبئة الحقول من الرابط (أو من آخر بحث محفوظ) والتمرير لمربع البحث */
 function bootFromUrl(){
@@ -1302,7 +1457,7 @@ function initFlightUI(){
  const t=new Date().toISOString().slice(0,10);['fDep','fRet'].forEach(i=>$(i).min=t);
  ['filterPrice','filterDuration','filterAirline','sortResultsBy'].forEach(i=>$(i).addEventListener('change',renderPro));
  ['fSort','fDirect'].forEach(i=>$(i).addEventListener('change',()=>lastFlights&&renderFlights()));
- renderLegs();paxUI();
+ renderLegs();paxUI();clsUI();dtShow();
  acAttach($('fOrigin'),$('acO'),'o');acAttach($('fDest'),$('acD'),'d');calInit();
  $('flightApp').classList.remove('hidden');
 }
@@ -1311,6 +1466,8 @@ function initFlightUI(){
 function curCode(){return String(($('fCur')&&$('fCur').value)||'usd').toLowerCase()}
 function initCurrency(){
  $('fCur').innerHTML=CUR.map(c=>`<option value="${c.toLowerCase()}">${c}</option>`).join('');
+ $('curPop').innerHTML=CUR.map(c=>`<button type="button" role="option" data-c="${c}"><b>${c}</b><small>${curName(c)}</small></button>`).join('');
+ $('curPop').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){setCurrency(b.dataset.c);curToggle(false)}});
  let c='';
  try{c=(localStorage.getItem('alh_cur')||'').toLowerCase();if(!c){const st=JSON.parse(localStorage.getItem('alh_settings')||'null');c=((st&&st.currency)||'').toLowerCase()}}catch{}
  setCurrency(c,true);
@@ -1320,7 +1477,7 @@ function initCurrency(){
 function setCurrency(c,init){
  c=String(c||'usd').toLowerCase();if(!CUR.some(x=>x.toLowerCase()===c))c='usd';
  try{localStorage.setItem('alh_cur',c)}catch{}
- $('fCur').value=c;$('settingsCurrency').value=c.toUpperCase();lastCur=c;
+ $('fCur').value=c;$('settingsCurrency').value=c.toUpperCase();lastCur=c;curUI();
  if(init){wlConfig();return}
  calRefresh();wlRefresh();dealsRefresh();
 }
@@ -1368,6 +1525,7 @@ function wlSearchCode(x){
 function resultsUrl(x){
  const p=new URLSearchParams({origin_iata:x.o,origin_name:x.oName||x.o,destination_iata:x.d,destination_name:x.dName||x.d,depart_date:x.dep,adults:x.a||1,children:x.c||0,infants:x.i||0,trip_class:TC[x.cls]||'Y',cabin_ui:x.cls||'economy',currency:String(x.cur||curCode()).toUpperCase(),locale:currentLang,language:currentLang,with_request:'true'});
  if(x.ret)p.set('return_date',x.ret);
+ if(x.direct)p.set('direct','true');
  if(String(x.cur||curCode()).toLowerCase()==='usd')p.set('market','us');
  p.set('flightSearch',wlSearchCode(x)); /* المعامل الذي يُشغّل فعلياً بحث العلامة البيضاء بالفئة الصحيحة */
  return 'results.html?'+p.toString();
@@ -1379,9 +1537,9 @@ function fillSearch(x,scroll){
  $('fOrigin').value=`${on} (${x.o})`;_sel.o={code:x.o,name:on,text:$('fOrigin').value};
  $('fDest').value=`${dn} (${x.d})`;_sel.d={code:x.d,name:dn,text:$('fDest').value};
  _pax={a:Math.min(9,Math.max(1,+x.a||1)),c:Math.min(6,Math.max(0,+x.c||0)),i:Math.min(6,Math.max(0,+x.i||0))};paxUI();
- $('fCls').value=x.cls||'economy';
+ $('fCls').value=x.cls||'economy';clsUI();$('fDirect').checked=!!x.direct;
  setTrip(x.ret?'round':'oneway');
- $('fDep').value=x.dep||'';$('fRet').value=x.ret||'';
+ $('fDep').value=x.dep||'';$('fRet').value=x.ret||'';dtShow();
  navigateTo('flights',true,false); /* بلا قفزة فورية لأعلى الصفحة: التمرير السلس أدناه هو الوحيد */
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$('search-engine');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}));
 }
@@ -1399,7 +1557,9 @@ const calCache={};let calS={tgt:null,y:0,m:0,tok:0};
 const pad2=n=>String(n).padStart(2,'0');
 const isoD=(y,m,d)=>`${y}-${pad2(m+1)}-${pad2(d)}`;
 const todayISO=()=>{const t=new Date();return isoD(t.getFullYear(),t.getMonth(),t.getDate())};
+function legMin(tgt){const m=/^lg(\d+)$/.exec(tgt);if(!m||+m[1]===0)return'';legsSync();return(_legs[+m[1]-1]||{}).dep||''}
 function calRoute(tgt){
+ if(/^lg\d+$/.test(tgt)){legsSync();const l=_legs[+tgt.slice(2)],o=l&&iata(l.o),d=l&&iata(l.d);return o&&d?{o,d}:null}
  const so=pickCode($('fOrigin'),'o'),sd=pickCode($('fDest'),'d');
  if(!so||!sd)return null;
  return tgt==='fRet'?{o:sd.code,d:so.code}:{o:so.code,d:sd.code};
@@ -1440,7 +1600,7 @@ async function calRender(){
 }
 function calPaint(prices,state){
  const {tgt,y,m}=calS,loc=currentLang==='ar'?'ar':'en',dep=$('fDep').value,sel=$(tgt).value;
- const min=tgt==='fRet'&&dep?dep:todayISO();
+ const min=tgt==='fRet'&&dep?dep:(legMin(tgt)||todayISO());
  const title=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(new Date(y,m,1));
  const wd=[0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(loc,{weekday:'short'}).format(new Date(2023,0,1+i)));
  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
@@ -1462,11 +1622,12 @@ function calPaint(prices,state){
 }
 function calPick(iso){
  const tgt=calS.tgt;$(tgt).value=iso;
+ if(/^lg\d+$/.test(tgt)){_legs[+tgt.slice(2)].dep=iso;calClose();dtShow();return}
  if(tgt==='fDep'){
   if($('fRet').value&&$('fRet').value<iso)$('fRet').value='';
-  calClose();
+  calClose();dtShow();
   if(_type==='round')calOpen('fRet');
- }else calClose();
+ }else{calClose();dtShow()}
 }
 function calInit(){
  ['fDep','fRet'].forEach(id=>{const el=$(id);el.addEventListener('click',()=>calOpen(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();calOpen(id)}})});
