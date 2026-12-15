@@ -160,6 +160,8 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .cur-wrap{position:relative}
 .cur-pop{display:none;position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:90;width:13rem;max-width:calc(100vw - 2rem);background:#0f172a;border:1px solid #334155;border-radius:1rem;padding:.4rem;box-shadow:0 24px 50px -12px rgba(0,0,0,.9);flex-direction:column;gap:.15rem;max-height:min(22rem,60vh);overflow-y:auto;overscroll-behavior:contain}
 .cur-pop.open{display:flex}
+.cur-q{position:sticky;top:0;z-index:2;width:100%;flex:none;margin-bottom:.25rem;background:#1e293b;border:1px solid #334155;border-radius:.65rem;padding:.55rem .7rem;font-size:.78rem;color:#fff;outline:0}
+.cur-q:focus{border-color:#0ea5e9}
 .cur-pop button{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;padding:.6rem .75rem;border-radius:.65rem;font-size:.8rem;color:#e2e8f0;background:transparent;text-align:start;flex:none}
 .cur-pop button b{font-weight:800;letter-spacing:.04em}
 .cur-pop button small{font-size:.68rem;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -225,27 +227,58 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .dl-widget iframe{max-width:100%;border:0}
 /* ===== تقويم الأسعار ===== */
 #fDep,#fRet{cursor:pointer}
-.cal-ov{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:1rem}
+.cal-ov{display:none;position:fixed;inset:0;z-index:95;background:rgba(2,6,23,.82);align-items:stretch;justify-content:center}
 .cal-ov.open{display:flex}
-.cal-box{width:100%;max-width:26rem;background:#0f172a;border:1px solid #334155;border-radius:1.25rem;padding:1rem;max-height:94vh;overflow-y:auto;box-shadow:0 24px 60px -12px rgba(0,0,0,.9)}
-.cal-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
-.cal-h b{color:#fff;font-size:.9rem}
-.cal-nav,.cal-x{width:2rem;height:2rem;border-radius:.6rem;background:#1e293b;color:#e2e8f0;display:inline-flex;align-items:center;justify-content:center}
-.cal-nav:disabled{opacity:.3;cursor:not-allowed}
-.cal-note{font-size:.68rem;color:#94a3b8;text-align:center;margin-bottom:.6rem;min-height:1rem}
-.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-w{font-size:.62rem;color:#94a3b8;text-align:center;padding:.2rem 0}
-.cal-d{aspect-ratio:1/1.15;border-radius:.6rem;background:#1e293b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;line-height:1.1;border:1px solid transparent;padding:0}
-.cal-d small{font-size:.58rem;font-weight:700;margin-top:2px}
-.cal-d:disabled{opacity:.3;cursor:not-allowed}
-.cal-d.lo{background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.55);color:#6ee7b7}
-.cal-d.mi{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.5);color:#fcd34d}
-.cal-d.hi{background:rgba(244,63,94,.2);border-color:rgba(244,63,94,.5);color:#fda4af}
-.cal-d.sel{outline:2px solid #38bdf8;outline-offset:1px}
-.cal-d.nd{color:#64748b}
+.cal-box{width:100%;max-width:34rem;height:100%;background:#0b1220;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:640px){.cal-ov{padding:2vh 1rem}.cal-box{border:1px solid #334155;border-radius:1.25rem;box-shadow:0 24px 60px -12px rgba(0,0,0,.9)}}
+.cal-top{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem .4rem}
+.cal-top b{color:#fff;font-size:1.05rem;font-weight:800}
+.cal-x{width:2.2rem;height:2.2rem;border-radius:999px;background:#1e293b;color:#e2e8f0;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;line-height:1}
+.cal-tabs{display:flex;gap:.25rem;margin:.2rem 1rem .6rem;background:#0f172a;border:1px solid #1e293b;border-radius:.9rem;padding:.2rem}
+.cal-tab{flex:1;padding:.5rem .3rem;border-radius:.7rem;font-size:.76rem;font-weight:800;color:#94a3b8}
+.cal-tab.on{background:linear-gradient(135deg,#00B4D8,#0284C7);color:#fff}
+.cal-sel{margin:0 1rem .5rem;display:flex;gap:.5rem;align-items:center}
+.cal-sel select{background:#0f172a;border:1px solid #334155;color:#fff;border-radius:.7rem;padding:.5rem .6rem;font-size:.78rem;font-weight:700;max-width:100%}
+.cal-fl{display:flex;gap:.5rem;margin:0 1rem .5rem}
+.cal-f{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:.3rem;background:#0f172a;border:1.5px solid #334155;border-radius:.8rem;padding:.55rem .65rem;font-size:.74rem;font-weight:700;color:#fff;white-space:nowrap}
+.cal-f.act{border-color:#38bdf8}
+.cal-f .ph{color:#64748b;font-weight:500}
+.cal-f .cl{color:#94a3b8;font-size:1rem;line-height:1;padding:0 .15rem}
+.cal-wk{display:grid;grid-template-columns:repeat(7,1fr);padding:.3rem 1rem;border-block:1px solid #1e293b;background:#0b1220}
+.cal-wk span{text-align:center;font-size:.64rem;color:#94a3b8;font-weight:700}
+.cal-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 1rem 1rem}
+.cal-m h4{color:#fff;font-size:.9rem;font-weight:800;margin:1rem 0 .5rem;text-align:start}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}
+.cal-d{height:3.1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;color:#fff;line-height:1.1;padding:0;position:relative;border-radius:0;background:transparent}
+.cal-d i{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;font-style:normal}
+.cal-d small{font-size:.5rem;font-weight:700;margin-top:1px;color:#94a3b8;white-space:nowrap;max-width:100%;overflow:hidden}
+@media(min-width:420px){.cal-d small{font-size:.58rem}}
+.cal-d.lo small{color:#4ade80}
+.cal-d.lo i{background:rgba(74,222,128,.16)}
+.cal-d.sel i{background:#0ea5e9;color:#020617}
+.cal-d.sel small{color:#7dd3fc}
+.cal-d.rng{background:rgba(14,165,233,.14)}
+.cal-d:disabled{opacity:.28;cursor:not-allowed}
 .cal-d.empty{visibility:hidden}
-.cal-lg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;justify-content:center;margin-top:.8rem;font-size:.68rem;color:#cbd5e1}
-.cal-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:.2rem;margin-inline-end:.3rem;vertical-align:-1px}
+.cal-note{font-size:.72rem;color:#94a3b8;text-align:center;padding:.9rem .4rem}
+.cal-bar{border-top:1px solid #1e293b;background:#0f172a;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.cal-bar .bi{min-width:0}
+.cal-bar .bi b{display:block;color:#fff;font-size:.88rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-bar .bi small{display:block;color:#94a3b8;font-size:.64rem;margin-top:.1rem}
+.cal-bar .bt{width:auto;min-width:7.5rem;padding:.7rem 1.2rem;flex:none}
+.cal-bar .bt:disabled{opacity:.4;cursor:not-allowed}
+.cal-fx{display:flex;align-items:center;justify-content:space-between;margin:.2rem 0 .7rem}
+.cal-fx b{color:#fff;font-size:.95rem;font-weight:800}
+.cal-fx button{color:#38bdf8;font-size:.78rem;font-weight:800;text-decoration:underline}
+.cal-mg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mc{position:relative;overflow:hidden;text-align:start;background:#0f172a;border:1.5px solid #334155;border-radius:1rem;padding:.75rem .8rem 1.5rem;display:flex;flex-direction:column;gap:.15rem;min-height:5.6rem}
+.mc small{color:#94a3b8;font-size:.68rem;font-weight:700}
+.mc b{color:#fff;font-size:1rem;font-weight:800}
+.mc span{color:#38bdf8;font-size:.8rem;font-weight:800;margin-top:.2rem}
+.mc.sel{border-color:#38bdf8;background:rgba(14,165,233,.12)}
+.mc.ch{border-color:#22c55e}
+.mc em{position:absolute;inset-inline:0;bottom:0;background:#16a34a;color:#fff;font-style:normal;font-size:.66rem;font-weight:800;text-align:center;padding:.22rem 0}
+.mc:disabled{opacity:.35;cursor:not-allowed}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white pb-24">
@@ -643,7 +676,7 @@ window.isSignUpMode=false;window.isForgotPasswordMode=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=(ar,en)=>currentLang==='ar'?ar:en;
-const CUR='USD EUR SAR AED EGP KWD QAR BHD OMR JOD GBP CAD AUD JPY CHF TRY INR CNY ALL AMD ARS AZN BAM BDT BGN BRL BYN CLP COP CZK DKK DZD ETB GEL GHS HKD HUF IDR ILS IQD ISK KES KGS KRW KZT LBP LKR MAD MDL MKD MNT MUR MVR MXN MYR NGN NOK NPR NZD PEN PHP PKR PLN RON RSD RUB SEK SGD THB TJS TND TWD TZS UAH UGX UZS VND XAF XOF ZAR ZMW'.split(' ');
+const CUR='USD EUR GBP AED SAR EGP KWD QAR BHD OMR JOD IQD LBP MAD TND DZD TRY ILS CAD AUD NZD JPY CNY HKD TWD KRW SGD MYR THB IDR PHP VND INR PKR BDT LKR NPR MVR KZT UZS KGS AZN AMD GEL RUB UAH BYN MDL PLN CZK HUF RON BGN RSD DKK NOK SEK ISK CHF ZAR NGN KES GHS ETB TZS UGX BRL MXN ARS CLP COP PEN ALL BAM MKD MNT MUR TJS XAF XOF ZMW'.split(' ');
 const CTRY={AE:'United Arab Emirates',SA:'Saudi Arabia',EG:'Egypt',KW:'Kuwait',QA:'Qatar',BH:'Bahrain',OM:'Oman',JO:'Jordan',LB:'Lebanon',MA:'Morocco',DZ:'Algeria',TN:'Tunisia',US:'United States',GB:'United Kingdom',CA:'Canada',DE:'Germany',FR:'France',TR:'Turkey',IN:'India',JP:'Japan',CN:'China',ALL:'Select any other country...'};
 
 /* ========== تحميل كسول للطرف الثالث ========== */
@@ -1256,9 +1289,10 @@ window.swapAirports=function(){
  calPrefetch();
 };
 /* ===== العملة في الهيدر ===== */
-const CUR_N={USD:['دولار أمريكي','US Dollar'],EUR:['يورو','Euro'],SAR:['ريال سعودي','Saudi Riyal'],AED:['درهم إماراتي','UAE Dirham'],EGP:['جنيه مصري','Egyptian Pound'],KWD:['دينار كويتي','Kuwaiti Dinar'],QAR:['ريال قطري','Qatari Riyal'],BHD:['دينار بحريني','Bahraini Dinar'],OMR:['ريال عماني','Omani Rial'],JOD:['دينار أردني','Jordanian Dinar'],GBP:['جنيه إسترليني','Pound Sterling'],CAD:['دولار كندي','Canadian Dollar'],AUD:['دولار أسترالي','Australian Dollar'],JPY:['ين ياباني','Japanese Yen'],CHF:['فرنك سويسري','Swiss Franc'],TRY:['ليرة تركية','Turkish Lira'],INR:['روبية هندية','Indian Rupee'],CNY:['يوان صيني','Chinese Yuan'],ALL:['ليك ألباني','Albanian Lek'],AMD:['درام أرميني','Armenian Dram'],ARS:['بيزو أرجنتيني','Argentine Peso'],AZN:['مانات أذربيجاني','Azerbaijani Manat'],BAM:['مارك البوسنة','Bosnia Mark'],BDT:['تاكا بنغلاديشي','Bangladeshi Taka'],BGN:['ليف بلغاري','Bulgarian Lev'],BRL:['ريال برازيلي','Brazilian Real'],BYN:['روبل بيلاروسي','Belarusian Ruble'],CLP:['بيزو تشيلي','Chilean Peso'],COP:['بيزو كولومبي','Colombian Peso'],CZK:['كورونا تشيكية','Czech Koruna'],DKK:['كرونة دنماركية','Danish Krone'],DZD:['دينار جزائري','Algerian Dinar'],ETB:['بير إثيوبي','Ethiopian Birr'],GEL:['لاري جورجي','Georgian Lari'],GHS:['سيدي غاني','Ghanaian Cedi'],HKD:['دولار هونغ كونغ','Hong Kong Dollar'],HUF:['فورنت مجري','Hungarian Forint'],IDR:['روبية إندونيسية','Indonesian Rupiah'],ILS:['شيكل إسرائيلي','Israeli Shekel'],IQD:['دينار عراقي','Iraqi Dinar'],ISK:['كرونة آيسلندية','Icelandic Krona'],KES:['شلن كيني','Kenyan Shilling'],KGS:['سوم قيرغيزي','Kyrgyzstani Som'],KRW:['وون كوري جنوبي','South Korean Won'],KZT:['تينغي كازاخستاني','Kazakhstani Tenge'],LBP:['ليرة لبنانية','Lebanese Pound'],LKR:['روبية سريلانكية','Sri Lankan Rupee'],MAD:['درهم مغربي','Moroccan Dirham'],MDL:['ليو مولدوفي','Moldovan Leu'],MKD:['دينار مقدوني','Macedonian Denar'],MNT:['توغروغ منغولي','Mongolian Tugrik'],MUR:['روبية موريشيوسية','Mauritian Rupee'],MVR:['روفيه مالديفية','Maldivian Rufiyaa'],MXN:['بيزو مكسيكي','Mexican Peso'],MYR:['رينغيت ماليزي','Malaysian Ringgit'],NGN:['نايرا نيجيري','Nigerian Naira'],NOK:['كرونة نرويجية','Norwegian Krone'],NPR:['روبية نيبالية','Nepalese Rupee'],NZD:['دولار نيوزيلندي','New Zealand Dollar'],PEN:['سول بيروفي','Peruvian Sol'],PHP:['بيزو فلبيني','Philippine Peso'],PKR:['روبية باكستانية','Pakistani Rupee'],PLN:['زلوتي بولندي','Polish Zloty'],RON:['ليو روماني','Romanian Leu'],RSD:['دينار صربي','Serbian Dinar'],RUB:['روبل روسي','Russian Ruble'],SEK:['كرونة سويدية','Swedish Krona'],SGD:['دولار سنغافوري','Singapore Dollar'],THB:['بات تايلاندي','Thai Baht'],TJS:['سوموني طاجيكي','Tajikistani Somoni'],TND:['دينار تونسي','Tunisian Dinar'],TWD:['دولار تايواني','New Taiwan Dollar'],TZS:['شلن تنزاني','Tanzanian Shilling'],UAH:['هريفنيا أوكرانية','Ukrainian Hryvnia'],UGX:['شلن أوغندي','Ugandan Shilling'],UZS:['سوم أوزبكي','Uzbekistani Som'],VND:['دونغ فيتنامي','Vietnamese Dong'],XAF:['فرنك وسط أفريقيا','Central African CFA Franc'],XOF:['فرنك غرب أفريقيا','West African CFA Franc'],ZAR:['راند جنوب أفريقي','South African Rand'],ZMW:['كواشا زامبي','Zambian Kwacha']};
+const CUR_N={USD:['دولار أمريكي','US Dollar'],EUR:['يورو','Euro'],GBP:['جنيه إسترليني','Pound Sterling'],AED:['درهم إماراتي','UAE Dirham'],SAR:['ريال سعودي','Saudi Riyal'],EGP:['جنيه مصري','Egyptian Pound'],KWD:['دينار كويتي','Kuwaiti Dinar'],QAR:['ريال قطري','Qatari Riyal'],BHD:['دينار بحريني','Bahraini Dinar'],OMR:['ريال عماني','Omani Rial'],JOD:['دينار أردني','Jordanian Dinar'],IQD:['دينار عراقي','Iraqi Dinar'],LBP:['ليرة لبنانية','Lebanese Pound'],MAD:['درهم مغربي','Moroccan Dirham'],TND:['دينار تونسي','Tunisian Dinar'],DZD:['دينار جزائري','Algerian Dinar'],TRY:['ليرة تركية','Turkish Lira'],ILS:['شيكل إسرائيلي','Israeli Shekel'],CAD:['دولار كندي','Canadian Dollar'],AUD:['دولار أسترالي','Australian Dollar'],NZD:['دولار نيوزيلندي','New Zealand Dollar'],JPY:['ين ياباني','Japanese Yen'],CNY:['يوان صيني','Chinese Yuan'],HKD:['دولار هونغ كونغ','Hong Kong Dollar'],TWD:['دولار تايواني','Taiwan Dollar'],KRW:['وون كوري','South Korean Won'],SGD:['دولار سنغافوري','Singapore Dollar'],MYR:['رينغيت ماليزي','Malaysian Ringgit'],THB:['بات تايلندي','Thai Baht'],IDR:['روبية إندونيسية','Indonesian Rupiah'],PHP:['بيزو فلبيني','Philippine Peso'],VND:['دونغ فيتنامي','Vietnamese Dong'],INR:['روبية هندية','Indian Rupee'],PKR:['روبية باكستانية','Pakistani Rupee'],BDT:['تاكا بنغلاديشي','Bangladeshi Taka'],LKR:['روبية سريلانكية','Sri Lankan Rupee'],NPR:['روبية نيبالية','Nepalese Rupee'],MVR:['روفيا مالديفية','Maldivian Rufiyaa'],KZT:['تنغي كازاخستاني','Kazakhstani Tenge'],UZS:['سوم أوزبكي','Uzbekistani Som'],KGS:['سوم قرغيزي','Kyrgyzstani Som'],AZN:['مانات أذربيجاني','Azerbaijani Manat'],AMD:['درام أرميني','Armenian Dram'],GEL:['لاري جورجي','Georgian Lari'],RUB:['روبل روسي','Russian Ruble'],UAH:['هريفنيا أوكرانية','Ukrainian Hryvnia'],BYN:['روبل بيلاروسي','Belarusian Ruble'],MDL:['ليو مولدوفي','Moldovan Leu'],PLN:['زلوتي بولندي','Polish Zloty'],CZK:['كرونة تشيكية','Czech Koruna'],HUF:['فورنت مجري','Hungarian Forint'],RON:['ليو روماني','Romanian Leu'],BGN:['ليف بلغاري','Bulgarian Lev'],RSD:['دينار صربي','Serbian Dinar'],DKK:['كرونة دنماركية','Danish Krone'],NOK:['كرونة نرويجية','Norwegian Krone'],SEK:['كرونة سويدية','Swedish Krona'],ISK:['كرونة أيسلندية','Icelandic Krona'],CHF:['فرنك سويسري','Swiss Franc'],ZAR:['راند جنوب أفريقي','South African Rand'],NGN:['نايرا نيجيرية','Nigerian Naira'],KES:['شيلينغ كيني','Kenyan Shilling'],GHS:['سيدي غاني','Ghanaian Cedi'],ETB:['بر إثيوبي','Ethiopian Birr'],TZS:['شيلينغ تنزاني','Tanzanian Shilling'],UGX:['شيلينغ أوغندي','Ugandan Shilling'],BRL:['ريال برازيلي','Brazilian Real'],MXN:['بيزو مكسيكي','Mexican Peso'],ARS:['بيزو أرجنتيني','Argentine Peso'],CLP:['بيزو تشيلي','Chilean Peso'],COP:['بيزو كولومبي','Colombian Peso'],PEN:['سول بيروفي','Peruvian Sol'],ALL:['ليك ألباني','Albanian Lek'],BAM:['مارك البوسنة','Bosnia Convertible Mark'],MKD:['دينار مقدوني','Macedonian Denar'],MNT:['توغروغ منغولي','Mongolian Tugrik'],MUR:['روبية موريشيوسية','Mauritian Rupee'],TJS:['سوموني طاجيكي','Tajikistani Somoni'],XAF:['فرنك وسط أفريقيا','Central African CFA Franc'],XOF:['فرنك غرب أفريقيا','West African CFA Franc'],ZMW:['كواشا زامبي','Zambian Kwacha']};
 const curName=c=>(CUR_N[c]||[c,c])[currentLang==='ar'?0:1];
 function curUI(){
+ const cq=$('curQ');if(cq)cq.placeholder=T('ابحث عن عملة...','Search currency...');
  document.querySelectorAll('#curPop button small').forEach(e=>{e.textContent=curName(e.parentNode.dataset.c)});
  const c=curCode().toUpperCase(),t=$('curBtnTxt');if(t)t.textContent=c;
  document.querySelectorAll('#curPop button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
@@ -1466,7 +1500,9 @@ function initFlightUI(){
 function curCode(){return String(($('fCur')&&$('fCur').value)||'usd').toLowerCase()}
 function initCurrency(){
  $('fCur').innerHTML=CUR.map(c=>`<option value="${c.toLowerCase()}">${c}</option>`).join('');
- $('curPop').innerHTML=CUR.map(c=>`<button type="button" role="option" data-c="${c}"><b>${c}</b><small>${curName(c)}</small></button>`).join('');
+ $('curPop').innerHTML=`<input type="search" id="curQ" class="cur-q" autocomplete="off" aria-label="Search currency">`+CUR.map(c=>`<button type="button" role="option" data-c="${c}"><b>${c}</b><small>${curName(c)}</small></button>`).join('');
+ $('curQ').placeholder=T('ابحث عن عملة...','Search currency...');
+ $('curQ').addEventListener('input',()=>{const q=$('curQ').value.trim().toLowerCase();document.querySelectorAll('#curPop button[data-c]').forEach(b=>{const n=(CUR_N[b.dataset.c]||['','']);b.style.display=!q||(b.dataset.c.toLowerCase()+' '+n[0]+' '+n[1].toLowerCase()).includes(q)?'':'none'})});
  $('curPop').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){setCurrency(b.dataset.c);curToggle(false)}});
  let c='';
  try{c=(localStorage.getItem('alh_cur')||'').toLowerCase();if(!c){const st=JSON.parse(localStorage.getItem('alh_settings')||'null');c=((st&&st.currency)||'').toLowerCase()}}catch{}
@@ -1553,7 +1589,7 @@ function runRecent(i){
 addEventListener('pageshow',()=>renderRecent());
 
 /* ========== تقويم الأسعار التفاعلي ========== */
-const calCache={};let calS={tgt:null,y:0,m:0,tok:0};
+const calCache={};let calS={tgt:null,tok:0};
 const pad2=n=>String(n).padStart(2,'0');
 const isoD=(y,m,d)=>`${y}-${pad2(m+1)}-${pad2(d)}`;
 const todayISO=()=>{const t=new Date();return isoD(t.getFullYear(),t.getMonth(),t.getDate())};
@@ -1580,66 +1616,147 @@ async function calLoad(rt,y,m){
  const o=calParse(await r.json());calCache[k]=o;return o;
 }
 function calPrefetch(){const rt=calRoute('fDep');if(rt){const t=new Date();calLoad(rt,t.getFullYear(),t.getMonth()).catch(()=>{})}}
+const calFmtNum=v=>new Intl.NumberFormat('en',{maximumFractionDigits:v>=1e6?1:0,notation:v>=10000?'compact':'standard'}).format(v);
+const calMoney=v=>`${curCode().toUpperCase()} ${calFmtNum(v)}`;
+const calIsLeg=t=>/^lg\d+$/.test(t||'');
+function calMonthsList(){const t=new Date(),a=[];for(let i=0;i<12;i++){const d=new Date(t.getFullYear(),t.getMonth()+i,1);a.push({y:d.getFullYear(),m:d.getMonth(),ym:`${d.getFullYear()}-${pad2(d.getMonth()+1)}`})}return a}
+function calKey(rt,ym){return `${rt.o}-${rt.d}-${ym}-${curCode()}`}
+function calGet(ym,rev){const rt=rev&&calS.rtR?calS.rtR:calS.rt;return rt?calCache[calKey(rt,ym)]:null}
+function calMin(){return calS.act==='ret'&&calS.dep?calS.dep:(calS.leg?legMin(calS.tgt):'')||todayISO()}
 function calOpen(tgt){
- const base=$(tgt).value||(tgt==='fRet'&&$('fDep').value)||todayISO();
- const [y,m]=base.split('-').map(Number);
- calS.tgt=tgt;calS.y=y;calS.m=m-1;
+ const leg=calIsLeg(tgt);
+ calS={tgt,leg,tab:'dates',tok:(calS.tok||0)+1,type:leg?'oneway':(_type==='oneway'?'oneway':'round'),dep:$(leg?tgt:'fDep').value||'',ret:leg?'':($('fRet').value||''),act:tgt==='fRet'?'ret':'dep',status:'',fm:'',rt:calRoute(leg?tgt:'fDep'),rtR:leg?null:calRoute('fRet')};
+ if(calS.type==='oneway')calS.act='dep';
  $('calOv').classList.add('open');document.body.style.overflow='hidden';
- calRender();
+ calBuild();calLoadAll();
+ if(calS.dep||calS.ret)setTimeout(()=>{const el=document.querySelector(`#calScroll [data-d="${calS.act==='ret'&&calS.ret?calS.ret:calS.dep||calS.ret}"]`);if(el)el.scrollIntoView({block:'center'})},60);
 }
-function calClose(){$('calOv').classList.remove('open');document.body.style.overflow=''}
-function calRefresh(){const o=$('calOv');if(o&&o.classList.contains('open'))calRender()}
-async function calRender(){
- const tok=++calS.tok,rt=calRoute(calS.tgt);
- calPaint(null,rt?'load':'noroute');
- if(!rt)return;
- let prices=null,state;
- try{prices=await calLoad(rt,calS.y,calS.m);state=Object.keys(prices).length?'ok':'none'}catch{state='err'}
+function calClose(){$('calOv').classList.remove('open');document.body.style.overflow='';calS.tok++}
+function calRefresh(){const o=$('calOv');if(o&&o.classList.contains('open')){calS.rt=calRoute(calS.leg?calS.tgt:'fDep');calS.rtR=calS.leg?null:calRoute('fRet');calBuild();calLoadAll()}}
+async function calLoadAll(){
+ const tok=++calS.tok,rt=calS.act==='ret'&&calS.rtR?calS.rtR:calS.rt;if(!rt)return;
+ const list=calMonthsList();let i=0;
+ let fail=0;
+ const worker=async()=>{while(i<list.length){const mo=list[i++];try{await calLoad(rt,mo.y,mo.m)}catch{fail++}if(tok!==calS.tok)return;calRepaint()}};
+ await Promise.all([worker(),worker(),worker()]);
  if(tok!==calS.tok)return;
- calPaint(prices,state);
+ const any=list.some(mo=>{const c=calCache[calKey(rt,mo.ym)];return c&&Object.keys(c).length});
+ calS.status=any?'':(fail>=list.length?'err':'none');calStatusUI();
 }
-function calPaint(prices,state){
- const {tgt,y,m}=calS,loc=currentLang==='ar'?'ar':'en',dep=$('fDep').value,sel=$(tgt).value;
- const min=tgt==='fRet'&&dep?dep:(legMin(tgt)||todayISO());
- const title=new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(new Date(y,m,1));
- const wd=[0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(loc,{weekday:'short'}).format(new Date(2023,0,1+i)));
- const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
- const pre=`${y}-${pad2(m+1)}`;
- const vals=Object.entries(prices||{}).filter(([d])=>d.startsWith(pre)).map(([,v])=>v).sort((a,b)=>a-b);
- const n=vals.length,t1=vals[Math.floor((n-1)/3)],t2=vals[Math.floor(2*(n-1)/3)];
- const fmt=v=>new Intl.NumberFormat('en',{maximumFractionDigits:0,notation:v>=10000?'compact':'standard'}).format(v);
- let cells='';
- for(let i=0;i<first;i++)cells+='<span class="cal-d empty"></span>';
- for(let d=1;d<=days;d++){
-  const iso=isoD(y,m,d),pr=prices&&prices[iso],tier=pr?(pr<=t1?'lo':pr<=t2?'mi':'hi'):'';
-  const isSel=iso===sel||(tgt==='fRet'&&iso===dep);
-  const nd=!pr&&iso>=min; /* يوم قابل للاختيار بلا سعر حقيقي: شرطة رمادية هادئة، بلا أي لون أو رقم مولَّد */
-  cells+=`<button type="button" class="cal-d ${tier}${nd?' nd':''} ${isSel?'sel':''}" data-d="${iso}" ${iso<min?'disabled':''}>${d}${pr?`<small>${fmt(pr)}</small>`:(nd?'<small>—</small>':'')}</button>`;
+function calBuild(){
+ const ar=currentLang==='ar',leg=calS.leg;
+ $('calBox').innerHTML=`<div class="cal-top"><b>${T('التواريخ','Dates')}</b><button type="button" class="cal-x" data-x="1" aria-label="${T('إغلاق','Close')}">×</button></div>
+ <div class="cal-tabs" role="tablist"><button type="button" role="tab" class="cal-tab" data-tab="dates">${T('التواريخ المحددة','Specific dates')}</button><button type="button" role="tab" class="cal-tab" data-tab="flex">${T('التواريخ المرنة','Flexible dates')}</button></div>
+ ${leg?'':`<div class="cal-sel"><select id="calType" aria-label="${T('نوع الرحلة','Trip type')}"><option value="oneway">${T('ذهاب فقط','One way')}</option><option value="round">${T('ذهاب وعودة','Round trip')}</option></select></div>`}
+ <div id="calHead"></div><div class="cal-scroll" id="calScroll"></div>
+ <div class="cal-bar"><div class="bi" id="calInfo"></div><button type="button" class="bt" id="calGo" data-go="1">${T('متابعة','Continue')}</button></div>`;
+ const sel=$('calType');if(sel)sel.value=calS.type;
+ calTabUI();
+}
+function calTabUI(){
+ document.querySelectorAll('#calBox .cal-tab').forEach(b=>{const on=b.dataset.tab===calS.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+ const ar=currentLang==='ar',loc=ar?'ar':'en';
+ if(calS.tab==='dates'){
+  const fl=(k,lab,v)=>`<div class="cal-f ${calS.act===k?'act':''}" data-f="${k}"><span class="${v?'':'ph'}">${v?esc(dtFmt(v)):lab}</span>${v?`<button type="button" class="cl" data-clr="${k}" aria-label="${T('مسح','Clear')}">×</button>`:''}</div>`;
+  $('calHead').innerHTML=`<div class="cal-fl">${fl('dep',T('الذهاب','Departure'),calS.dep)}${calS.type==='round'&&!calS.leg?fl('ret',T('العودة','Return'),calS.ret):''}</div><div class="cal-wk">${[0,1,2,3,4,5,6].map(i=>`<span>${new Intl.DateTimeFormat(loc,{weekday:'short'}).format(new Date(2023,0,1+i))}</span>`).join('')}</div>`;
+  $('calScroll').innerHTML=(calS.rt?'':`<p class="cal-note">${T('اختر مطار الانطلاق والوجهة أولاً لعرض الأسعار — ويمكنك اختيار التاريخ الآن','Select origin and destination first to see prices — you can still pick a date now')}</p>`)+calMonthsList().map(mo=>`<section class="cal-m" data-ym="${mo.ym}"><h4>${esc(new Intl.DateTimeFormat(loc,{month:'long',year:'numeric'}).format(new Date(mo.y,mo.m,1)))}</h4><div class="cal-g"></div></section>`).join('');
+  calRepaint();
+ }else{
+  $('calHead').innerHTML='';
+  $('calScroll').innerHTML=`<div class="cal-fx"><b>${T('الشهر','Month')}</b><button type="button" data-any="1">${T('ابحث في أي وقت','Search anytime')}</button></div>`+(calS.rt?'<div class="cal-mg" id="calMg"></div>':`<p class="cal-note">${T('اختر مطار الانطلاق والوجهة أولاً لعرض أسعار الأشهر','Select origin and destination first to see monthly prices')}</p>`);
+  calRepaint();
  }
- const now=new Date(),minIdx=now.getFullYear()*12+now.getMonth(),idx=y*12+m;
- const note={noroute:T('اختر مطار الانطلاق والوجهة أولاً لعرض أسعار الشهر','Select origin and destination first to see monthly prices'),load:T('جاري تحميل الأسعار...','Loading prices...'),none:T('لا تتوفر أسعار لهذا الشهر','No prices available for this month'),err:T('تعذّر تحميل الأسعار الآن','Could not load prices right now'),ok:`${T('الأسعار بعملة','Prices in')} ${curCode().toUpperCase()} • ${T('للبالغ الواحد','per adult')}`}[state];
- $('calBox').innerHTML=`<div class="cal-h"><button type="button" class="cal-nav" data-nav="-1" ${idx<=minIdx?'disabled':''} aria-label="Previous"><i class="fa-solid fa-chevron-left flip"></i></button><b>${esc(title)}</b><button type="button" class="cal-nav" data-nav="1" ${idx>=minIdx+12?'disabled':''} aria-label="Next"><i class="fa-solid fa-chevron-right flip"></i></button><button type="button" class="cal-x" data-x="1" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><div class="cal-note">${esc(note)}</div><div class="cal-g">${wd.map(w=>`<span class="cal-w">${esc(w)}</span>`).join('')}${cells}</div><div class="cal-lg"><span><i class="cal-dot" style="background:#10b981"></i>الأرخص • Cheapest</span><span><i class="cal-dot" style="background:#f59e0b"></i>متوسط • Average</span><span><i class="cal-dot" style="background:#f43f5e"></i>مرتفع • Expensive</span></div>`;
 }
-function calPick(iso){
- const tgt=calS.tgt;$(tgt).value=iso;
- if(/^lg\d+$/.test(tgt)){_legs[+tgt.slice(2)].dep=iso;calClose();dtShow();return}
- if(tgt==='fDep'){
-  if($('fRet').value&&$('fRet').value<iso)$('fRet').value='';
-  calClose();dtShow();
-  if(_type==='round')calOpen('fRet');
- }else{calClose();dtShow()}
+function calRepaint(){
+ if(!$('calScroll'))return;
+ const loc=currentLang==='ar'?'ar':'en',dep=calS.dep,ret=calS.ret,round=calS.type==='round'&&!calS.leg,min=calMin();
+ if(calS.tab==='dates'){
+  document.querySelectorAll('#calScroll .cal-m').forEach(sec=>{
+   const ym=sec.dataset.ym,[y,m]=ym.split('-').map(Number),pr=calGet(ym,calS.act==='ret')||{};
+   const vals=Object.values(pr).sort((a,b)=>a-b),cut=vals.length?vals[Math.floor((vals.length-1)*.25)]:0;
+   const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();let h='';
+   for(let i=0;i<first;i++)h+='<span class="cal-d empty"></span>';
+   for(let d=1;d<=days;d++){
+    const iso=`${ym}-${pad2(d)}`,p=pr[iso],isSel=iso===dep||(round&&iso===ret),inR=round&&dep&&ret&&iso>dep&&iso<ret;
+    h+=`<button type="button" class="cal-d${p&&p<=cut?' lo':''}${isSel?' sel':''}${inR?' rng':''}" data-d="${iso}" ${iso<todayISO()||(calS.act==='ret'&&dep&&iso<dep)?'disabled':''}><i>${d}</i>${p?`<small>${calMoney(p)}</small>`:''}</button>`;
+   }
+   sec.querySelector('.cal-g').innerHTML=h;
+  });
+ }else if($('calMg')){
+  const list=calMonthsList(),mins=list.map(mo=>{const pr=calGet(mo.ym);const v=pr?Object.values(pr):[];return v.length?Math.min(...v):0});
+  const pos=mins.filter(Boolean),best=pos.length?Math.min(...pos):0;
+  $('calMg').innerHTML=list.map((mo,i)=>{
+   const v=mins[i],isBest=v&&v===best,cls=(calS.fm===mo.ym?' sel':'')+(isBest?' ch':'');
+   return `<button type="button" class="mc${cls}" data-ym="${mo.ym}"><small>${mo.y}</small><b>${esc(new Intl.DateTimeFormat(loc,{month:'long'}).format(new Date(mo.y,mo.m,1)))}</b><span>${v?T('من ','from ')+calMoney(v):'—'}</span>${isBest?`<em>${T('أرخص شهر','Cheapest month')}</em>`:''}</button>`}).join('');
+ }
+ calInfoUI();calStatusUI();
+}
+function calStatusUI(){
+ const sc=$('calScroll');if(!sc)return;let n=$('calSt');
+ if(!calS.status){if(n)n.remove();return}
+ if(!n){n=document.createElement('p');n.id='calSt';n.className='cal-note';sc.prepend(n)}
+ n.textContent=calS.status==='err'?T('تعذّر تحميل الأسعار الآن — يمكنك اختيار التاريخ والبحث كالمعتاد','Could not load prices right now — you can still pick a date and search'):T('لا تتوفر أسعار لهذا المسار حالياً — يمكنك اختيار التاريخ والبحث كالمعتاد','No prices available for this route right now — you can still pick a date and search');
+}
+function calPriceOf(iso){if(!iso)return 0;const pr=calGet(iso.slice(0,7));return pr&&pr[iso]||0}
+function calInfoUI(){
+ const info=$('calInfo'),go=$('calGo');if(!info)return;
+ const round=calS.type==='round'&&!calS.leg,tl=round?T('ذهاب وعودة','Round trip'):T('ذهاب فقط','One way');
+ let price=0,ok=false;
+ if(calS.tab==='dates'){price=calPriceOf(calS.dep);ok=!!calS.dep&&(!round||!!calS.ret)}
+ else{const pr=calS.fm&&calGet(calS.fm);const v=pr?Object.values(pr):[];price=v.length?Math.min(...v):0;ok=!!calS.fm}
+ info.innerHTML=`<b>${tl}${price?' '+T('من','from')+' '+calMoney(price):''}</b><small>${T('الأسعار تقديرية وقد تتغير','Prices are estimates and may change')}</small>`;
+ go.disabled=!ok;
+}
+function calDay(iso){
+ if(calS.type==='oneway'||calS.leg){calS.dep=iso;calS.ret='';calS.act='dep'}
+ else if(calS.act==='ret'&&calS.dep&&iso>=calS.dep){calS.ret=iso}
+ else{calS.dep=iso;if(calS.ret&&calS.ret<iso)calS.ret='';calS.act='ret'}
+ calTabUI();calLoadAll();
+}
+function calApply(dep,ret,type){
+ if(calS.leg){const i=+calS.tgt.slice(2);$(calS.tgt).value=dep;_legs[i].dep=dep;calClose();dtShow();return}
+ if(type!==_type)setTrip(type);
+ $('fDep').value=dep;$('fRet').value=type==='round'?ret:'';dtShow();calClose();
+ searchFlights();
+}
+function calAddDays(iso,n){const [y,m,d]=iso.split('-').map(Number),t=new Date(y,m-1,d+n);return isoD(t.getFullYear(),t.getMonth(),t.getDate())}
+function calCheapestIn(ym){
+ const pr=calGet(ym)||{},min=calMin();let best='',bv=1e18;
+ for(const d in pr)if(d>=min&&pr[d]<bv){bv=pr[d];best=d}
+ if(best)return best;
+ const [y,m]=ym.split('-').map(Number);const f=`${ym}-01`;return f>=min?f:(min.startsWith(ym)?min:'');
+}
+function calGo(){
+ const round=calS.type==='round'&&!calS.leg;
+ if(calS.tab==='dates'){if(calS.dep&&(!round||calS.ret))calApply(calS.dep,calS.ret,calS.type);return}
+ if(!calS.fm)return;
+ const dep=calCheapestIn(calS.fm);if(!dep)return;
+ calApply(dep,round?calAddDays(dep,7):'',calS.type);
+}
+function calAny(){
+ let best='',bv=1e18;
+ calMonthsList().forEach(mo=>{const pr=calGet(mo.ym)||{};for(const d in pr)if(d>=calMin()&&pr[d]<bv){bv=pr[d];best=d}});
+ if(!best){const t=calMonthsList()[0];best=calCheapestIn(t.ym)||todayISO()}
+ calApply(best,calS.type==='round'&&!calS.leg?calAddDays(best,7):'',calS.type);
 }
 function calInit(){
  ['fDep','fRet'].forEach(id=>{const el=$(id);el.addEventListener('click',()=>calOpen(id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();calOpen(id)}})});
  $('calOv').addEventListener('click',e=>{if(e.target===$('calOv'))calClose()});
- $('calBox').addEventListener('click',e=>{
-  const b=e.target.closest('[data-d],[data-nav],[data-x]');if(!b||b.disabled)return;
-  if(b.dataset.x)return calClose();
-  if(b.dataset.d)return calPick(b.dataset.d);
-  const d=+b.dataset.nav;calS.m+=d;if(calS.m<0){calS.m=11;calS.y--}else if(calS.m>11){calS.m=0;calS.y++}
-  calRender();
+ $('calBox').addEventListener('change',e=>{
+  if(e.target.id==='calType'){calS.type=e.target.value;if(calS.type==='oneway'){calS.ret='';calS.act='dep'}calTabUI()}
  });
- addEventListener('keydown',e=>{if(e.key==='Escape')calClose()});
+ $('calBox').addEventListener('click',e=>{
+  const t=e.target.closest('[data-x],[data-tab],[data-d],[data-clr],[data-f],[data-ym],[data-any],[data-go]');if(!t||t.disabled)return;
+  if(t.dataset.x)return calClose();
+  if(t.dataset.tab){calS.tab=t.dataset.tab;return calTabUI()}
+  if(t.dataset.go)return calGo();
+  if(t.dataset.any)return calAny();
+  if(t.dataset.clr){if(t.dataset.clr==='dep'){calS.dep='';calS.ret='';calS.act='dep'}else{calS.ret='';calS.act='ret'}calTabUI();return calLoadAll()}
+  if(t.dataset.f){if(t.dataset.f==='ret'&&!calS.dep)return;calS.act=t.dataset.f;calTabUI();return calLoadAll()}
+  if(t.dataset.d)return calDay(t.dataset.d);
+  if(t.dataset.ym){calS.fm=t.dataset.ym;return calRepaint()}
+ });
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('calOv').classList.contains('open'))calClose()});
 }
 
 /* ========== توصيل المطار: نموذج أصيل + اقتراحات فورية + عرض الخيارات داخل الصفحة ========== */
