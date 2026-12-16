@@ -90,6 +90,8 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .in:focus{border-color:#0ea5e9}
 .bt{display:inline-block;background:#0ea5e9;color:#020617;font-weight:700;padding:.55rem 1rem;border-radius:.75rem;font-size:.75rem;transition:.2s;text-decoration:none}
 .bt:hover{background:#38bdf8}
+.ghost.on{background:rgba(244,63,94,.15);border-color:#f43f5e;color:#fda4af}
+#rsFav{cursor:pointer}
 .ghost{display:inline-block;background:#1e293b;color:#e2e8f0;font-weight:700;padding:.55rem 1rem;border-radius:.75rem;font-size:.75rem;border:1px solid #334155;text-decoration:none}
 .ghost:hover{background:#334155}
 #tpwl-search{display:none!important}
@@ -138,6 +140,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    <div class="rs-meta" id="rsMeta"></div>
   </div>
   <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+   <button type="button" id="rsFav" class="ghost" aria-pressed="false"><i class="fa-regular fa-heart" id="rsFavI"></i> <span id="rsFavT" data-ar="أضف للمفضلة" data-en="Save">Save</span></button>
    <a id="rsEdit" href="index.html" class="bt"><i class="fa-solid fa-pen"></i> <span data-ar="تعديل البحث" data-en="Modify search">Modify search</span></a>
   </div>
  </div>
@@ -191,7 +194,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var $=function(id){return document.getElementById(id)};
  var L=window.__alh.l,C=window.__alh.c;
  var T=function(ar,en){return L==='ar'?ar:en};
- var CUR='USD EUR SAR AED EGP KWD QAR BHD OMR JOD GBP CAD AUD JPY CHF TRY INR CNY'.split(' ');
+ var CUR='USD EUR GBP AED SAR EGP KWD QAR BHD OMR JOD IQD LBP MAD TND DZD TRY ILS CAD AUD NZD JPY CNY HKD TWD KRW SGD MYR THB IDR PHP VND INR PKR BDT LKR NPR MVR KZT UZS KGS AZN AMD GEL RUB UAH BYN MDL PLN CZK HUF RON BGN RSD DKK NOK SEK ISK CHF ZAR NGN KES GHS ETB TZS UGX BRL MXN ARS CLP COP PEN ALL BAM MKD MNT MUR TJS XAF XOF ZMW'.split(' ');
  var P=new URLSearchParams(location.search);
  var O=(P.get('origin_iata')||'').toUpperCase(),D=(P.get('destination_iata')||'').toUpperCase();
  var valid=/^[A-Z]{3}$/.test(O)&&/^[A-Z]{3}$/.test(D);
@@ -250,6 +253,22 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var px=[a1+' '+T('بالغ','adult(s)'),c1?c1+' '+T('طفل','child(ren)'):'',i1?i1+' '+T('رضيع','infant(s)'):''].filter(Boolean).join(', ');
  $('rsMeta').textContent=dep+(ret?' → '+ret:'')+' • '+px+' • '+cn+' • '+C.toUpperCase();
  $('rsMeta').dir='auto';
+
+ /* المفضلة: حفظ/إزالة هذا البحث (الأسعار تُحدَّث عند فتحه) */
+ (function(){
+  var K='alh_favorites',key=location.search;
+  function load(){try{var a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function idx(a){for(var i=0;i<a.length;i++)if(a[i]&&a[i].url===key)return i;return -1}
+  function ui(on){var b=$('rsFav');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');$('rsFavI').className=(on?'fa-solid':'fa-regular')+' fa-heart';$('rsFavT').textContent=on?T('محفوظة في المفضلة','Saved'):T('أضف للمفضلة','Save')}
+  ui(idx(load())>-1);
+  $('rsFav').addEventListener('click',function(){
+   var a=load(),i=idx(a);
+   if(i>-1)a.splice(i,1);
+   else a.unshift({kind:'flight',type:'Flight',typeAr:'رحلة',typeEn:'Flight',title:on+' ('+O+') '+(ret?'⇄':'→')+' '+dn+' ('+D+')',date:dep+(ret?' → '+ret:''),url:key,ts:Date.now()});
+   try{localStorage.setItem(K,JSON.stringify(a.slice(0,50)))}catch(e){}
+   ui(i===-1);
+  });
+ })();
 
  /* حفظ البحث في السجل الموحد (آخر 5 عمليات دون تكرار) */
  (function(){try{
