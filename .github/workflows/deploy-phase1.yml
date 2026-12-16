@@ -1,0 +1,76 @@
+name: Deploy Phase 1 (unpack alhayat-phase1.zip)
+
+on:
+  push:
+    paths:
+      - 'alhayat-phase1.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: deploy-phase1
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check that the zip exists
+        id: chk
+        run: |
+          if [ -f alhayat-phase1.zip ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; echo "No alhayat-phase1.zip in repo root, nothing to do."; fi
+
+      - name: Unzip into a temp folder
+        if: steps.chk.outputs.found == 'true'
+        run: |
+          rm -rf "$RUNNER_TEMP/p1"
+          mkdir -p "$RUNNER_TEMP/p1"
+          unzip -q alhayat-phase1.zip -d "$RUNNER_TEMP/p1"
+          # support the zip with or without an outer folder
+          if [ ! -d "$RUNNER_TEMP/p1/1-site-files" ]; then
+            inner=$(find "$RUNNER_TEMP/p1" -maxdepth 2 -type d -name 1-site-files | head -n1)
+            [ -n "$inner" ] && mv "$(dirname "$inner")"/* "$RUNNER_TEMP/p1"/ 2>/dev/null || true
+          fi
+          test -d "$RUNNER_TEMP/p1/1-site-files" || { echo "1-site-files not found in zip"; exit 1; }
+          test -f "$RUNNER_TEMP/p1/2-replace-these/index.html" || { echo "index.html not found in zip"; exit 1; }
+          test -f "$RUNNER_TEMP/p1/2-replace-these/results.html" || { echo "results.html not found in zip"; exit 1; }
+
+      - name: Copy site files (keeps subfolders; never touches logo.png, manifest.json, dist)
+        if: steps.chk.outputs.found == 'true'
+        run: |
+          src="$RUNNER_TEMP/p1/1-site-files"
+          shopt -s dotglob nullglob
+          for item in "$src"/*; do
+            name=$(basename "$item")
+            case "$name" in
+              logo.png|manifest.json|dist|index.html|results.html) echo "skip $name"; continue ;;
+            esac
+            cp -a "$item" ./
+          done
+          cp "$RUNNER_TEMP/p1/2-replace-these/index.html" ./index.html
+          cp "$RUNNER_TEMP/p1/2-replace-these/results.html" ./results.html
+          touch .nojekyll
+
+      - name: Remove the zip, commit and push
+        if: steps.chk.outputs.found == 'true'
+        run: |
+          git rm -q --cached alhayat-phase1.zip || true
+          rm -f alhayat-phase1.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Deploy phase 1: static pages, legal pages, Turkish, sitemap, consent"
+          git push
+
+      - name: Ask GitHub Pages to rebuild
+        if: steps.chk.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped (Pages may use a different source)."
