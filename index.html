@@ -19,18 +19,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<meta property="og:title" content="ALHAYAT TRAVEL - Cheapest Flights, Hotels & Cars Booking">
-<meta property="og:description" content="Compare hundreds of airlines and hotels and get the best price in seconds.">
-<meta property="og:image" content="logo.png">
+<meta property="og:title" content="ALHAYAT TRAVEL (الحياة ترافل) – Compare Cheap Flights, Hotels &amp; Cars">
+<meta property="og:url" content="https://alhayattravels.com/">
+<meta property="og:description" content="Compare cheap flights, hotels and car rental from hundreds of providers in one place. Free to use, in Arabic, English and Turkish.">
+<meta property="og:image" content="https://alhayattravels.com/logo.png">
 <meta property="og:type" content="website">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-<title>ALHAYAT TRAVEL | Compare Flights, Hotels &amp; Cars</title>
-<meta name="description" content="Find the best price for your next trip ✈️. Compare hundreds of global companies and book your flight, hotel or car in seconds.">
+<title>ALHAYAT TRAVEL (الحياة ترافل) – Compare Cheap Flights, Hotels &amp; Cars</title>
+<meta name="description" content="ALHAYAT TRAVEL (الحياة ترافل) is a free travel price-comparison site. Compare cheap flights from hundreds of airlines and agents, plus hotels, car rental and airport transfers, in Arabic, English and Turkish.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"ALHAYAT TRAVEL","alternateName":"Alhayat Travel","url":"https://alhayattravels.com","publisher":{"@type":"Organization","name":"ALHAYAT TRAVEL","logo":{"@type":"ImageObject","url":"https://alhayattravels.com/logo.png"}}}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://alhayattravels.com/#org","name":"ALHAYAT TRAVEL","alternateName":["Alhayat Travel","Alhayat Travels","الحياة ترافل"],"url":"https://alhayattravels.com/","logo":{"@type":"ImageObject","url":"https://alhayattravels.com/logo.png"},"sameAs":["https://www.facebook.com/share/19LhVLUHoB/","https://www.instagram.com/alhaya_ttravel","https://x.com/alhaya_ttravel","https://www.youtube.com/@alhaya_ttravel","https://www.tiktok.com/@alhaya_ttravel"]},
+{"@type":"WebSite","@id":"https://alhayattravels.com/#website","name":"ALHAYAT TRAVEL","alternateName":["Alhayat Travel","Alhayat Travels","الحياة ترافل"],"url":"https://alhayattravels.com/","inLanguage":["ar","en","tr"],"publisher":{"@id":"https://alhayattravels.com/#org"}}]}
 </script>
 <link rel="preconnect" href="https://tpwgts.com" crossorigin>
 <link rel="stylesheet" href="./dist/output.css">
@@ -312,8 +315,14 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
   <div id="brandLogoContainer" class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
    <img src="logo.png" alt="ALHAYAT TRAVEL" class="h-10 md:h-12 w-auto object-contain rounded-lg" onerror="this.style.display='none'">
-   <h1 class="text-lg md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 tracking-wider">ALHAYAT TRAVEL</h1>
+   <h1 class="text-lg md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 tracking-wider">ALHAYAT TRAVEL<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (الحياة ترافل) – Compare Cheap Flights, Hotels &amp; Cars</span></h1>
   </div>
+  <nav aria-label="Main" class="hidden md:flex items-center gap-4 text-xs font-bold text-slate-300">
+   <a data-lp="about" href="/en/about/" class="hover:text-sky-400"><span data-ar="من نحن" data-en="About us">About us</span></a>
+   <a data-lp="how-it-works" href="/en/how-it-works/" class="hover:text-sky-400"><span data-ar="كيف يعمل" data-en="How it works">How it works</span></a>
+   <a data-fr="" href="/en/flights/" class="hover:text-sky-400"><span data-ar="الرحلات" data-en="Flights">Flights</span></a>
+   <a data-lp="contact" href="/en/contact/" class="hover:text-sky-400"><span data-ar="اتصل بنا" data-en="Contact">Contact</span></a>
+  </nav>
   <div id="backButtonContainer" class="hidden">
    <button onclick="goBack()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 border border-slate-700"><i class="fa-solid fa-arrow-left flip"></i><span data-ar="الرجوع" data-en="Back">Back</span></button>
   </div>
