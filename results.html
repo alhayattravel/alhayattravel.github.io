@@ -347,7 +347,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   Promise.race([Promise.all([city(L==='ar'?'ar':'en'),city('en')]),ctl]).then(function(n){
    var shown=n[0]||name,addr=n[1]||n[0]||name;
    $('rsHotelsT').textContent=L==='ar'?'هل تبحث عن إقامة في '+shown+'؟ قارن أرخص الفنادق الآن':L==='tr'?shown+' şehrinde otel mi arıyorsunuz? En ucuz fiyatları karşılaştırın':'Need a hotel in '+shown+'? Compare the cheapest stays';
-   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37'});
+   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
   });
