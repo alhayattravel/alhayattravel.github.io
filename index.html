@@ -334,8 +334,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .al-ctl button{width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid #d4af37;color:#d4af37;background:transparent;font-size:1rem}
 .al-ctl button:disabled{opacity:.35}
 .al-frame{display:none;margin-top:1rem}
-.al-frame{background:#0a1128;border:1px solid rgba(212,175,55,.45);border-radius:1rem;padding:.5rem}
-.al-frame iframe{display:block;width:100%;border:0;border-radius:.75rem;background:#0a1128}
+.al-frame iframe{display:block;width:100%;border:0;border-radius:1rem;background:#fff}
 .grc-card{background:#0a1128;border:1px solid #d4af37;border-radius:1.25rem;padding:.6rem .6rem 90px}
 .grc-card iframe{display:block;width:100%;border:0;border-radius:.8rem;background:#fff}
 .al-alt{display:block;text-align:center;font-size:.75rem;color:#d4af37;text-decoration:underline;margin-top:.7rem}
@@ -1337,14 +1336,12 @@ const stopsTxt=n=>n===0?T('مباشرة','Direct'):`${n??'?'} ${T('توقف','st
 const fdt=x=>x?`${x.slice(0,10)} ${x.slice(11,16)}`:'';
 let _type='round',_pax={a:1,c:0,i:0},_legs=[{o:'',d:'',dep:''},{o:'',d:'',dep:''}];
 const CLS={economy:'',premium:'w',business:'c',first:'f'};
-function avParams(){return new URLSearchParams({marker:'758619',shmarker:'758619',trs:'564484',currency:curCode(),locale:currentLang}).toString()}
 function liveLink(){
- const q=_q;if(!q)return 'https://www.aviasales.com/?'+avParams();
+ const q=_q;if(!q)return 'https://www.aviasales.com/?marker=758619';
  const dm=x=>x.slice(8,10)+x.slice(5,7);
- if(q.type==='multi')return `https://www.aviasales.com/search/${wlMultiCode(q)}?${avParams()}`; /* مسار واحد مدمج لكل المقاطع */
- const c=q.o+dm(q.dep)+q.d+(q.type==='round'&&q.ret?dm(q.ret):'');
+ const c=q.type==='multi'?q.legs[0].o+q.legs.map(l=>dm(l.dep)+l.d).join(''):q.o+dm(q.dep)+q.d+(q.type==='round'&&q.ret?dm(q.ret):'');
  let n=String(q.a);if(q.c||q.i)n+=q.c;if(q.i)n+=q.i;
- return `https://www.aviasales.com/search/${c}${CLS[q.cls]||''}${n}?${avParams()}`;
+ return `https://www.aviasales.com/search/${c}${CLS[q.cls]||''}${n}?marker=758619`;
 }
 function summary(){
  const q=_q,cn={economy:T('سياحية','Economy'),premium:T('سياحية مميزة','Premium economy'),business:T('رجال الأعمال','Business'),first:T('الأولى','First')}[q.cls];
@@ -2024,8 +2021,8 @@ function fpAttach(key){
 }
 function mcNotice(){
  const n=$('mcNote');if(!n)return;
- n.classList.remove('hidden');
- n.textContent=L3('تُبحث كل رحلاتك معاً كمسار واحد متعدد الوجهات، لتحصل على السعر الإجمالي لتذكرة مدمجة.','All your flights are searched together as one multi-city itinerary, so you get the total price of one combined ticket.','Tüm uçuşlarınız tek bir çoklu şehir rotası olarak birlikte aranır; birleşik biletin toplam fiyatını görürsünüz.');
+ n.classList.toggle('hidden',_legs.length<3);
+ n.textContent=L3('اخترت 3 وجهات أو أكثر. إذا لم يعرض محرك الشريك كل الرحلات معاً، ستجد في صفحة النتائج زراً لكل رحلة للبحث عنها على حدة داخل الموقع.','You chose 3 or more flights. If the partner engine cannot show them together, the results page has a button to search each flight separately on this site.','3 veya daha fazla uçuş seçtiniz. İş ortağı motoru hepsini birlikte gösteremezse, sonuç sayfasında her uçuşu ayrı ayrı arayabileceğiniz düğmeler bulunur.');
 }
 
 /* ---------- الفنادق (Stay22) ---------- */
@@ -2037,7 +2034,7 @@ const loc=()=>currentLang==='ar'?'ar-EG-u-nu-latn':currentLang==='tr'?'tr-TR':'e
 const dShort=iso=>new Intl.DateTimeFormat(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso+'T00:00Z'));
 function stay22Url(o){
  const u=new URL('https://www.stay22.com/embed/gm');
- const q={aid:'alhayattravel',address:o.address,checkin:o.checkin,checkout:o.checkout,adults:o.adults,children:o.children,rooms:o.rooms,currency:curCode().toUpperCase(),ljs:currentLang,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true',hideallezbutton:'true',min:o.min,max:o.max,minstarrating:o.stars,minguestrating:o.score};
+ const q={aid:'alhayattravel',address:o.address,checkin:o.checkin,checkout:o.checkout,adults:o.adults,children:o.children,rooms:o.rooms,currency:curCode().toUpperCase(),ljs:currentLang,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true',min:o.min,max:o.max,minstarrating:o.stars,minguestrating:o.score};
  for(const k in q)if(q[k]!==''&&q[k]!=null)u.searchParams.set(k,q[k]);
  return u.toString();
 }
