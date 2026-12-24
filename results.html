@@ -43,10 +43,22 @@
   var a=v.split(',');if(a.length<2||a.length>5)return;
   var o=[];for(var i=0;i<a.length;i++){var m=/^([A-Za-z]{3}):([A-Za-z]{3}):(\d{4}-\d{2}-\d{2})$/.exec(a[i]);if(!m)return;o.push({o:m[1].toUpperCase(),d:m[2].toUpperCase(),dep:m[3]})}
   LEGS=o;LEG=Math.min(o.length,Math.max(1,parseInt(h.get('leg'),10)||1))-1;
-  var x=o[LEG];
+  LEG=0;var x=o[0],xl=o[o.length-1];
   ['legs','trip','return_date','flightSearch'].forEach(function(k){p.delete(k)});
-  p.set('origin_iata',x.o);p.set('origin_name',x.o);p.set('destination_iata',x.d);p.set('destination_name',x.d);p.set('depart_date',x.dep);
+  p.set('origin_iata',x.o);p.set('origin_name',x.o);p.set('destination_iata',xl.d);p.set('destination_name',xl.d);p.set('depart_date',x.dep);
   p.set('shmarker','758619');p.set('trs','564484');p.set('with_request','true');
+  /* مسار واحد مدمج: كل المقاطع في كود بحث واحد (الصيغة الرسمية متعددة المقاطع) */
+  var dm=function(t){return t.slice(8,10)+t.slice(5,7)};
+  var FU={economy:'',premium:'w',business:'c',first:'f'},FT={Y:'',W:'w',C:'c',F:'f'},fu=p.get('cabin_ui'),ft=p.get('trip_class')||'';
+  var fc=FU[fu]!==undefined?FU[fu]:(FT[ft]!==undefined?FT[ft]:'');
+  var fa=Math.min(9,Math.max(1,+p.get('adults')||1)),fh=Math.min(9,Math.max(0,+p.get('children')||0)),fi=Math.min(9,Math.max(0,+p.get('infants')||0));
+  var fn=String(fa);if(fh||fi)fn+=fh;if(fi)fn+=fi;
+  window.__mcode=function(letter){
+   var c=o[0].o+dm(o[0].dep)+o[0].d;
+   for(var k=1;k<o.length;k++)c+=(o[k].o===o[k-1].d?'':o[k].o)+dm(o[k].dep)+o[k].d;
+   return c+(letter===undefined?fc:letter)+fn;
+  };
+  p.set('flightSearch',window.__mcode());
   hash='#legs='+a.join(',')+'&leg='+(LEG+1);
  })();
  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')&&!p.get('with_request'))p.set('with_request','true');
@@ -334,37 +346,19 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var e=new URLSearchParams(fullSearch());e.set('edit','1');e.delete('with_request');
  $('rsEdit').href='index.html?'+e.toString()+'#search-engine';
 
- /* شريط مقاطع الرحلة المتعددة */
+ /* ملخص المسار المتعدد: تذكرة واحدة تشمل كل المقاطع */
  if(LG)(function(){
   var box=$('rsLegs');
   var note=document.createElement('p');
-  note.textContent=T('رحلتك متعددة الوجهات: تُعرض كل رحلة على حدة كرحلة ذهاب، وتُحجز بشكل منفصل. اختر الرحلة:','Multi-city trip: each flight is shown separately as a one-way and booked on its own. Choose a flight:');
-  if(L==='tr')note.textContent='Çoklu şehir seyahati: her uçuş tek yön olarak ayrı gösterilir ve ayrı rezerve edilir. Uçuş seçin:';
+  note.textContent=L==='tr'?'Çoklu şehir yolculuğunuz tek bir güzergâh olarak aranıyor:':T('رحلتك متعددة الوجهات تُبحث كمسار واحد متكامل:','Your multi-city trip is searched as one combined itinerary:');
   var w=document.createElement('div');w.className='rs-legs';
-  var names={};
-  function label(c){return names[c]?names[c]+' ('+c+')':c}
   LG.forEach(function(l,i){
-   var b=document.createElement('button');b.type='button';b.className='rs-leg'+(i===LEG?' on':'');
-   if(i===LEG)b.setAttribute('aria-current','true');
+   var b=document.createElement('div');b.className='rs-leg';
    var t=document.createElement('b'),r=document.createElement('span'),d=document.createElement('small');
-   t.textContent=(L==='ar'?'الرحلة ':L==='tr'?'Uçuş ':'Flight ')+(i+1);d.textContent=l.dep;d.dir='ltr';
-   b.appendChild(t);b.appendChild(r);b.appendChild(d);
-   b.onclick=function(){
-    if(i===LEG)return;
-    var q=new URLSearchParams(location.search);q.delete('flightSearch');q.set('seg',i+1); /* تغيير الرابط يعيد تشغيل الويدجت على المقطع المختار */
-    location.href=location.pathname+'?'+q.toString()+'#legs='+legsStr+'&leg='+(i+1);
-   };
-   w.appendChild(b);
+   t.textContent=(L==='ar'?'الرحلة ':L==='tr'?'Uçuş ':'Flight ')+(i+1);r.textContent=l.o+(L==='ar'?' ← ':' → ')+l.d;r.dir='ltr';d.textContent=l.dep;d.dir='ltr';
+   b.appendChild(t);b.appendChild(r);b.appendChild(d);w.appendChild(b);
   });
-  function paint(){LG.forEach(function(l,i){w.children[i].children[1].textContent=label(l.o)+(L==='ar'?' ← ':' → ')+label(l.d)})}
-  box.appendChild(note);box.appendChild(w);box.style.display='block';paint();
-  var codes={};LG.forEach(function(l){codes[l.o]=1;codes[l.d]=1});
-  Object.keys(codes).forEach(function(c){
-   fetch('https://alhayat-api.alhayattravel395.workers.dev/places?term='+c+'&locale='+(L==='ar'?'ar':'en')).then(function(r){return r.json()}).then(function(a){
-    var x=(a||[]).filter(function(y){return String(y.code).toUpperCase()===c})[0];
-    var n=x&&(x.type==='city'?x.name:x.city_name);if(n){names[c]=n;paint()}
-   }).catch(function(){});
-  });
+  box.appendChild(note);box.appendChild(w);box.style.display='block';
  })();
 
  /* فنادق Stay22 في مدينة الوصول */
@@ -389,7 +383,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   Promise.race([Promise.all([city(L==='ar'?'ar':'en'),city('en')]),ctl]).then(function(n){
    var shown=n[0]||name,addr=n[1]||n[0]||name;
    $('rsHotelsT').textContent=L==='ar'?'هل تبحث عن إقامة في '+shown+'؟ قارن أرخص الفنادق الآن':L==='tr'?shown+' şehrinde otel mi arıyorsunuz? En ucuz fiyatları karşılaştırın':'Need a hotel in '+shown+'? Compare the cheapest stays';
-   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
+   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),lang:L,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
   });
@@ -431,6 +425,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  /* رابط احتياطي إلى Aviasales إن تأخر ظهور النتائج */
  function wlCode(letter){
   var dm=function(x){return x.slice(8,10)+x.slice(5,7)};
+  if(LG&&window.__mcode)return window.__mcode(letter);
   var n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
   return O+dm(dep)+D+(ret?dm(ret):'')+letter+n;
  }

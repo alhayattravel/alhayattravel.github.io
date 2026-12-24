@@ -1337,11 +1337,13 @@ const fdt=x=>x?`${x.slice(0,10)} ${x.slice(11,16)}`:'';
 let _type='round',_pax={a:1,c:0,i:0},_legs=[{o:'',d:'',dep:''},{o:'',d:'',dep:''}];
 const CLS={economy:'',premium:'w',business:'c',first:'f'};
 function liveLink(){
- const q=_q;if(!q)return 'https://www.aviasales.com/?marker=758619';
+ const q=_q,cur=String(curCode()).toUpperCase(),tail=`marker=758619&trs=564484&currency=${cur}&locale=${currentLang}`;
+ if(!q)return 'https://www.aviasales.com/?'+tail;
  const dm=x=>x.slice(8,10)+x.slice(5,7);
- const c=q.type==='multi'?q.legs[0].o+q.legs.map(l=>dm(l.dep)+l.d).join(''):q.o+dm(q.dep)+q.d+(q.type==='round'&&q.ret?dm(q.ret):'');
- let n=String(q.a);if(q.c||q.i)n+=q.c;if(q.i)n+=q.i;
- return `https://www.aviasales.com/search/${c}${CLS[q.cls]||''}${n}?marker=758619`;
+ let c;
+ if(q.type==='multi')c=wlMultiCode(q);
+ else{let n=String(q.a);if(q.c||q.i)n+=q.c;if(q.i)n+=q.i;c=q.o+dm(q.dep)+q.d+(q.type==='round'&&q.ret?dm(q.ret):'')+(CLS[q.cls]||'')+n}
+ return `https://www.aviasales.com/search/${c}?${tail}`;
 }
 function summary(){
  const q=_q,cn={economy:T('سياحية','Economy'),premium:T('سياحية مميزة','Premium economy'),business:T('رجال الأعمال','Business'),first:T('الأولى','First')}[q.cls];
@@ -2034,7 +2036,7 @@ const loc=()=>currentLang==='ar'?'ar-EG-u-nu-latn':currentLang==='tr'?'tr-TR':'e
 const dShort=iso=>new Intl.DateTimeFormat(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso+'T00:00Z'));
 function stay22Url(o){
  const u=new URL('https://www.stay22.com/embed/gm');
- const q={aid:'alhayattravel',address:o.address,checkin:o.checkin,checkout:o.checkout,adults:o.adults,children:o.children,rooms:o.rooms,currency:curCode().toUpperCase(),ljs:currentLang,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true',min:o.min,max:o.max,minstarrating:o.stars,minguestrating:o.score};
+ const q={aid:'alhayattravel',address:o.address,checkin:o.checkin,checkout:o.checkout,adults:o.adults,children:o.children,rooms:o.rooms,currency:curCode().toUpperCase(),lang:currentLang,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true',min:o.min,max:o.max,minstarrating:o.stars,minguestrating:o.score};
  for(const k in q)if(q[k]!==''&&q[k]!=null)u.searchParams.set(k,q[k]);
  return u.toString();
 }
