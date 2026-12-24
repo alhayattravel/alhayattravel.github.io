@@ -36,13 +36,13 @@
  var mk=c==='usd'?'us':'';
  p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);
  if(mk)p.set('market',mk);else p.delete('market');
- /* رحلات متعددة: الويدجت لا يدعمها، فيستلم مقطعاً واحداً فقط كرحلة ذهاب. المقاطع كلها تُحفظ بعد # حيث لا يقرؤها */
+ /* رحلات متعددة: مسار واحد مدمج يُفتح على Aviasales (الويدجت لا يُحمَّل هنا). المقاطع كلها تُحفظ في الرابط */
  var h=new URLSearchParams(location.hash.slice(1)),LEGS=null,LEG=0,hash='';
  (function(){
   var v=p.get('legs')||h.get('legs');if(!v)return;
   var a=v.split(',');if(a.length<2||a.length>5)return;
   var o=[];for(var i=0;i<a.length;i++){var m=/^([A-Za-z]{3}):([A-Za-z]{3}):(\d{4}-\d{2}-\d{2})$/.exec(a[i]);if(!m)return;o.push({o:m[1].toUpperCase(),d:m[2].toUpperCase(),dep:m[3]})}
-  LEGS=o;LEG=Math.min(o.length,Math.max(1,parseInt(h.get('leg'),10)||1))-1;
+  LEGS=o;LEG=0;
   var x=o[LEG];
   ['legs','trip','return_date','flightSearch'].forEach(function(k){p.delete(k)});
   p.set('origin_iata',x.o);p.set('origin_name',x.o);p.set('destination_iata',x.d);p.set('destination_name',x.d);p.set('depart_date',x.dep);
@@ -90,7 +90,7 @@
 })();
 </script>
 <!-- Travelpayouts White Label (wl_id=21096) -->
-<script async type="module" src="https://tpwgts.com/wl_web/main.js?wl_id=21096"></script>
+<script>(function(){if(/(^|[?&#])legs=/.test(location.search+'&'+location.hash.slice(1)))return;var s=document.createElement('script');s.type='module';s.async=true;s.src='https://tpwgts.com/wl_web/main.js?wl_id=21096';document.head.appendChild(s)})();</script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -136,7 +136,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 [dir=rtl] .flip{transform:scaleX(-1)}
 .rs-box{margin-top:1.5rem;background:#0a1128;border:1px solid rgba(212,175,55,.45);border-radius:1rem;padding:1rem}
 .rs-box h2{margin:0 0 .75rem;font-size:1rem;font-weight:800;color:#d4af37;line-height:1.6}
-.rs-box iframe{display:block;width:100%;height:600px;border:0;border-radius:.75rem;background:#fff}
+.rs-box iframe{display:block;width:100%;height:600px;border:0;border-radius:.75rem;background:#0a1128}
 .rs-legs{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
 .rs-leg{display:grid;gap:.2rem;text-align:start;background:#111a36;color:#fff;border:1px solid rgba(212,175,55,.45);border-radius:.75rem;padding:.65rem .85rem;font-family:inherit;cursor:pointer}
 .rs-leg b{font-size:.7rem;color:#d4af37}
@@ -145,6 +145,13 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .rs-leg.on{background:#d4af37;color:#0a1128;border-color:#d4af37}
 .rs-leg.on b,.rs-leg.on small{color:#0a1128}
 .rs-box p{font-size:.75rem;color:#cbd5e1;line-height:1.7;margin:0 0 .75rem}
+.rs-itin{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.5rem}
+.rs-itin li{display:flex;align-items:center;gap:.7rem;background:#111a36;border:1px solid rgba(212,175,55,.45);border-radius:.75rem;padding:.65rem .85rem;color:#fff}
+.rs-itin b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:#d4af37;color:#0a1128;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.rs-itin span{flex:1;min-width:0;font-size:.85rem;font-weight:700;line-height:1.6}
+.rs-itin small{flex:none;font-size:.72rem;color:#cbd5e1}
+.rs-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#d4af37;color:#0a1128!important;border-radius:.75rem;font-weight:800;font-size:.95rem;padding:.85rem 1rem;text-decoration:none}
+
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}[dir=rtl] *{letter-spacing:0!important}:is(h1,h2,h3,p,li,label){overflow-wrap:anywhere}.bg-clip-text{padding-inline:.15em}</style>
 </head>
@@ -334,30 +341,33 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var e=new URLSearchParams(fullSearch());e.set('edit','1');e.delete('with_request');
  $('rsEdit').href='index.html?'+e.toString()+'#search-engine';
 
- /* شريط مقاطع الرحلة المتعددة */
+ /* رحلة متعددة الوجهات: مسار واحد مدمج بسعر إجمالي واحد يُفتح على محرك Aviasales بمعرّفاتنا */
  if(LG)(function(){
-  var box=$('rsLegs');
-  var note=document.createElement('p');
-  note.textContent=T('رحلتك متعددة الوجهات: تُعرض كل رحلة على حدة كرحلة ذهاب، وتُحجز بشكل منفصل. اختر الرحلة:','Multi-city trip: each flight is shown separately as a one-way and booked on its own. Choose a flight:');
-  if(L==='tr')note.textContent='Çoklu şehir seyahati: her uçuş tek yön olarak ayrı gösterilir ve ayrı rezerve edilir. Uçuş seçin:';
-  var w=document.createElement('div');w.className='rs-legs';
-  var names={};
+  var box=$('rsLegs'),names={};
   function label(c){return names[c]?names[c]+' ('+c+')':c}
+  var dm=function(x){return x.slice(8,10)+x.slice(5,7)};
+  var code=LG[0].o+dm(LG[0].dep)+LG[0].d;
+  for(var k=1;k<LG.length;k++)code+=(LG[k].o===LG[k-1].d?'':LG[k].o)+dm(LG[k].dep)+LG[k].d;
+  var cl={economy:'',premium:'w',business:'c',first:'f'}[cabinKey]||'',n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
+  var u=new URL('https://www.aviasales.com/search/'+code+cl+n);
+  u.searchParams.set('marker','758619');u.searchParams.set('shmarker','758619');u.searchParams.set('trs','564484');
+  u.searchParams.set('currency',C);u.searchParams.set('locale',L);
+  var h2=document.createElement('h2');
+  h2.textContent=L==='tr'?'Birleşik rotanız: tek bilet, tek toplam fiyat':T('مسارك المدمج: تذكرة واحدة بسعر إجمالي واحد','Your combined itinerary: one ticket, one total price');
+  var note=document.createElement('p');
+  note.textContent=L==='tr'?'Tüm uçuşlarınız tek bir çoklu şehir rotası olarak birlikte aranır; birleşik biletin toplam fiyatını görürsünüz. Fiyatları görmek ve rezervasyonu iş ortağında tamamlamak için düğmeye dokunun.':T('تُبحث كل رحلاتك معاً كمسار واحد متعدد الوجهات، فتحصل على السعر الإجمالي للتذكرة المدمجة. اضغط الزر لعرض الأسعار وإتمام الحجز لدى الشريك.','All your flights are searched together as one multi-city itinerary, so you see the total price of one combined ticket. Tap the button to view prices and complete your booking with the partner.');
+  var ol=document.createElement('ol');ol.className='rs-itin';
+  var spans=[];
   LG.forEach(function(l,i){
-   var b=document.createElement('button');b.type='button';b.className='rs-leg'+(i===LEG?' on':'');
-   if(i===LEG)b.setAttribute('aria-current','true');
-   var t=document.createElement('b'),r=document.createElement('span'),d=document.createElement('small');
-   t.textContent=(L==='ar'?'الرحلة ':L==='tr'?'Uçuş ':'Flight ')+(i+1);d.textContent=l.dep;d.dir='ltr';
-   b.appendChild(t);b.appendChild(r);b.appendChild(d);
-   b.onclick=function(){
-    if(i===LEG)return;
-    var q=new URLSearchParams(location.search);q.delete('flightSearch');q.set('seg',i+1); /* تغيير الرابط يعيد تشغيل الويدجت على المقطع المختار */
-    location.href=location.pathname+'?'+q.toString()+'#legs='+legsStr+'&leg='+(i+1);
-   };
-   w.appendChild(b);
+   var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span'),sm=document.createElement('small');
+   b.textContent=i+1;sm.textContent=l.dep;sm.dir='ltr';spans.push(sp);
+   li.appendChild(b);li.appendChild(sp);li.appendChild(sm);ol.appendChild(li);
   });
-  function paint(){LG.forEach(function(l,i){w.children[i].children[1].textContent=label(l.o)+(L==='ar'?' ← ':' → ')+label(l.d)})}
-  box.appendChild(note);box.appendChild(w);box.style.display='block';paint();
+  function paint(){LG.forEach(function(l,i){spans[i].textContent=label(l.o)+(L==='ar'?' ← ':' → ')+label(l.d)})}
+  var a=document.createElement('a');a.className='rs-cta';a.href=u.toString();a.target='_blank';a.rel='noopener sponsored';
+  a.textContent=(L==='tr'?'Toplam fiyatı gör ve rezervasyon yap':T('عرض السعر الإجمالي وإتمام الحجز','View total price and book'))+' →';
+  box.appendChild(h2);box.appendChild(note);box.appendChild(ol);box.appendChild(a);box.style.display='block';paint();
+  $('resultsSection').style.display='none';
   var codes={};LG.forEach(function(l){codes[l.o]=1;codes[l.d]=1});
   Object.keys(codes).forEach(function(c){
    fetch('https://alhayat-api.alhayattravel395.workers.dev/places?term='+c+'&locale='+(L==='ar'?'ar':'en')).then(function(r){return r.json()}).then(function(a){
@@ -389,12 +399,13 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   Promise.race([Promise.all([city(L==='ar'?'ar':'en'),city('en')]),ctl]).then(function(n){
    var shown=n[0]||name,addr=n[1]||n[0]||name;
    $('rsHotelsT').textContent=L==='ar'?'هل تبحث عن إقامة في '+shown+'؟ قارن أرخص الفنادق الآن':L==='tr'?shown+' şehrinde otel mi arıyorsunuz? En ucuz fiyatları karşılaştırın':'Need a hotel in '+shown+'? Compare the cheapest stays';
-   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
+   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true',hideallezbutton:'true'});
    var f=document.createElement('iframe');f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
   });
  })();
 
+ if(LG)return; /* المسار المدمج لا يستخدم الويدجت */
  /* حالة التحميل: بدون إعادة تحميل الصفحة */
  var st=$('rsStatus'),box=$('tpwl-tickets');
  st.textContent=T('جاري البحث عن أفضل الرحلات...','Searching for the best flights...');
