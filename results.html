@@ -121,6 +121,12 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .rs-soc{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
 .rs-soc a{width:2.4rem;height:2.4rem;border-radius:.75rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff}
 [dir=rtl] .flip{transform:scaleX(-1)}
+.rs-box{margin-top:1.5rem;background:#0a1128;border:1px solid rgba(212,175,55,.45);border-radius:1rem;padding:1rem}
+.rs-box h2{margin:0 0 .75rem;font-size:1rem;font-weight:800;color:#d4af37;line-height:1.6}
+.rs-box iframe{display:block;width:100%;height:600px;border:0;border-radius:.75rem;background:#fff}
+.rs-legs{display:flex;flex-wrap:wrap;gap:.5rem}
+.rs-legs a{background:#d4af37;color:#0a1128;font-weight:800;font-size:.75rem;padding:.55rem .9rem;border-radius:.75rem;text-decoration:none}
+.rs-box p{font-size:.75rem;color:#cbd5e1;line-height:1.7;margin:0 0 .75rem}
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}[dir=rtl] *{letter-spacing:0!important}:is(h1,h2,h3,p,li,label){overflow-wrap:anywhere}.bg-clip-text{padding-inline:.15em}</style>
 </head>
@@ -149,6 +155,8 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   </div>
  </div>
 
+ <div id="rsLegs" class="rs-box" style="display:none"></div>
+
  <section id="resultsSection" aria-label="Flight results" style="margin-top:1rem">
   <p id="rsStatus" class="rs-st" aria-live="polite"></p>
   <div id="rsHint" class="rs-hint" style="display:none"></div>
@@ -156,6 +164,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   <div id="tpwl-tickets" class="w-full"></div>
   <div id="tpwl-modals"></div>
  </section>
+ <section id="rsHotels" class="rs-box" style="display:none"><h2 id="rsHotelsT"></h2><div id="rsHotelsF"></div></section>
 </main>
 
 <footer class="rs-foot">
@@ -299,6 +308,50 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  /* زر تعديل البحث: يعيد الزائر للرئيسية بحقول معبأة */
  var e=new URLSearchParams(location.search);e.set('edit','1');e.delete('with_request');
  $('rsEdit').href='index.html?'+e.toString()+'#search-engine';
+
+ /* رحلات متعددة: زر بحث مستقل لكل رحلة داخل الموقع (بنفس التتبع والعملة واللغة) */
+ if(LG)(function(){
+  var box=$('rsLegs'),TCL={economy:'Y',premium:'W',business:'C',first:'F'},FL={economy:'',premium:'w',business:'c',first:'f'};
+  var p=document.createElement('p');
+  p.textContent=L==='ar'?'تنبيه: قد يعرض محرك الشريك وجهة واحدة فقط من الرحلات المتعددة. ابحث عن كل رحلة على حدة من هنا:':L==='tr'?'Uyarı: İş ortağı motoru çoklu uçuşlardan yalnızca birini gösterebilir. Her uçuşu buradan ayrı ayrı arayın:':'Note: the partner engine may show only one of your flights. Search each flight separately here:';
+  var w=document.createElement('div');w.className='rs-legs';
+  LG.forEach(function(l,i){
+   var q=new URLSearchParams({origin_iata:l.o,destination_iata:l.d,depart_date:l.dep,adults:a1,children:c1,infants:i1,trip_class:TCL[cabinKey],cabin_ui:cabinKey,currency:C.toUpperCase(),locale:L,language:L,with_request:'true'});
+   var n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
+   q.set('flightSearch',l.o+l.dep.slice(8,10)+l.dep.slice(5,7)+l.d+FL[cabinKey]+n);
+   if(C==='usd')q.set('market','us');
+   var a=document.createElement('a');a.href='results.html?'+q.toString();a.textContent=(i+1)+'. '+l.o+' → '+l.d+' · '+l.dep;a.dir='ltr';w.appendChild(a);
+  });
+  box.appendChild(p);box.appendChild(w);box.style.display='block';
+ })();
+
+ /* فنادق Stay22 في مدينة الوصول */
+ (function(){
+  var iso=/^\d{4}-\d{2}-\d{2}$/;
+  function plus(d,n){var t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+  var code=D,cin=dep,cout=ret,name=dn;
+  if(LG){ /* آخر وجهة ليست مدينة الانطلاق */
+   var k=LG.length-1;while(k>0&&LG[k].d===LG[0].o)k--;
+   code=LG[k].d;cin=LG[k].dep;cout=LG[k+1]?LG[k+1].dep:'';name=code;
+  }
+  if(!iso.test(cin))return;
+  if(!iso.test(cout)||cout<=cin)cout=plus(cin,3);
+  var API='https://alhayat-api.alhayattravel395.workers.dev';
+  function city(loc){
+   return fetch(API+'/places?term='+code+'&locale='+loc).then(function(r){return r.json()}).then(function(a){
+    var x=(a||[]).filter(function(y){return String(y.code).toUpperCase()===code})[0];
+    return x?(x.type==='city'?x.name:x.city_name)||'':'';
+   }).catch(function(){return''});
+  }
+  var ctl=new Promise(function(ok){setTimeout(function(){ok(['',''])},4000)});
+  Promise.race([Promise.all([city(L==='ar'?'ar':'en'),city('en')]),ctl]).then(function(n){
+   var shown=n[0]||name,addr=n[1]||n[0]||name;
+   $('rsHotelsT').textContent=L==='ar'?'هل تبحث عن إقامة في '+shown+'؟ قارن أرخص الفنادق الآن':L==='tr'?shown+' şehrinde otel mi arıyorsunuz? En ucuz fiyatları karşılaştırın':'Need a hotel in '+shown+'? Compare the cheapest stays';
+   var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),ljs:L,maincolor:'d4af37'});
+   var f=document.createElement('iframe');f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
+   $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
+  });
+ })();
 
  /* حالة التحميل: بدون إعادة تحميل الصفحة */
  var st=$('rsStatus'),box=$('tpwl-tickets');

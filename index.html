@@ -230,24 +230,11 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 :is(#qeeq_widget_wrapper,.search-box-container,#tiqets_widget_wrapper,.tp-light) :is(select,option,optgroup){background-color:#fff!important}
 :is(#qeeq_widget_wrapper,.search-box-container,#tiqets_widget_wrapper,.tp-light) :is(input,select,textarea):-webkit-autofill{-webkit-text-fill-color:#0f172a!important;box-shadow:0 0 0 1000px #fff inset!important}
 /* ===== نموذج توصيل المطار الأصيل ===== */
-.tr-card{max-width:40rem;margin-inline:auto}
-.tr-form{display:grid;gap:.95rem}
 .tr-pair{position:relative;display:grid;gap:.95rem}
-.tr-form .in{height:2.9rem;font-size:.85rem}
 .tr-pair .in{padding-inline-end:3.4rem}
 .tr-swap{position:absolute;inset-inline-end:.6rem;top:50%;transform:translateY(-50%);z-index:3;width:2.4rem;height:2.4rem;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#fbbf24;display:flex;align-items:center;justify-content:center;transition:.2s}
 .tr-swap:hover{border-color:#fbbf24;background:#1e293b}
 .tr-swap:active{transform:translateY(-50%) scale(.92)}
-.tr-row{display:grid;grid-template-columns:1fr auto;gap:.9rem;align-items:end}
-.tr-form input[type=date]{color-scheme:dark;min-width:0}
-.tr-pax{display:flex;align-items:center;gap:.7rem;height:2.9rem;padding:0 .6rem;border-radius:.75rem;background:#1e293b;border:1px solid #334155}
-.tr-pax span{min-width:1.4rem;text-align:center;font-weight:800;color:#fff}
-.tr-msg{min-height:1rem;font-size:.72rem;color:#fbbf24;margin:0}
-.tr-go{width:100%;font-size:.9rem;padding:.8rem 1rem}
-.tr-res{margin-top:1.25rem}
-.tr-sum{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;justify-content:space-between;font-size:.78rem;color:#cbd5e1;margin-bottom:.75rem}
-.tr-sum b{color:#fff;font-size:.9rem}
-.tr-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin-top:.9rem;font-size:.72rem;color:#94a3b8;text-align:center}
 .tr-hd{padding:.5rem .75rem .25rem;font-size:.65rem;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
 /* ===== قسم العروض (ودجت العروض) ===== */
 .dl-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
@@ -310,6 +297,55 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .mc.ch{border-color:#22c55e}
 .mc em{position:absolute;inset-inline:0;bottom:0;background:#16a34a;color:#fff;font-style:normal;font-size:.66rem;font-weight:800;text-align:center;padding:.22rem 0}
 .mc:disabled{opacity:.35;cursor:not-allowed}
+</style>
+<style>
+/* ===== Phase 1: flights / hotels / transfers ===== */
+#page-flights .fs-tabs{background:transparent;border:0;border-bottom:1px solid #24304d;border-radius:0;padding:0;gap:0}
+#page-flights .fs-tab{border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:.7rem .25rem}
+#page-flights .fs-tab.on{background:transparent;color:#fff;border-bottom-color:#d4af37}
+#page-flights .fs-pair .in{height:3rem;padding-inline-start:2.6rem}
+#page-flights .fs-swap{border-color:#d4af37;color:#d4af37;background:#0a1128}
+#page-flights .fs-swap:hover{background:#d4af37;color:#0a1128}
+.al-gold,#page-flights form>.bt,#trForm .bt{background:#d4af37!important;color:#0a1128!important;width:100%;font-size:.95rem;font-weight:800;padding:.8rem 1rem;border-radius:.75rem;border:0;cursor:pointer}
+.al-field{position:relative}
+.al-field>.al-ico{position:absolute;inset-inline-start:.8rem;bottom:.85rem;color:#d4af37;width:1.3rem;height:1.3rem;pointer-events:none;z-index:2}
+[dir=rtl] .al-field>.al-ico{transform:scaleX(-1)}
+.al-pop{display:none;position:absolute;inset-inline:0;top:100%;margin-top:.25rem;z-index:46;max-height:22rem;overflow-y:auto;background:#0a1128;border:1px solid #d4af37;border-radius:.9rem;padding:.6rem;box-shadow:0 20px 45px -12px rgba(0,0,0,.9);text-align:start}
+.al-pop.open{display:block}
+.al-h{font-size:.68rem;font-weight:800;color:#d4af37;margin:.7rem .25rem .3rem}
+.al-row{display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem .5rem;border-radius:.6rem;font-size:.8rem;color:#fff;text-align:start;background:transparent;border:0;cursor:pointer}
+.al-row:hover,.al-row:focus-visible{background:#16213f}
+.al-row i{color:#d4af37;width:1.1rem;text-align:center}
+.al-row small{margin-inline-start:auto;color:#94a3b8;font-size:.66rem}
+.al-msg{font-size:.72rem;color:#fbbf24;margin:.3rem .25rem 0;min-height:.9rem}
+.al-note{font-size:.72rem;line-height:1.7;color:#e8d18a;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);border-radius:.75rem;padding:.6rem .75rem}
+.al-card{background:#0a1128;border:1px solid rgba(212,175,55,.35);border-radius:1.5rem;padding:1rem}
+.al-form{display:grid;gap:.8rem}
+.al-form .in{width:100%;min-width:0;height:2.9rem;font-size:.82rem;background:#111a36;border-color:#2a3760;color-scheme:dark}
+.al-btn{display:flex;align-items:center;gap:.5rem;text-align:start}
+.al-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
+.al-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.al-panel{display:none;background:#0d1630;border:1px solid #d4af37;border-radius:.9rem;padding:.8rem}
+.al-panel.open{display:block}
+.al-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;color:#fff;font-weight:800;font-size:.85rem}
+.al-cal-h button{width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid #d4af37;color:#d4af37;background:transparent}
+.al-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.al-cal span{font-size:.62rem;color:#94a3b8;padding:.2rem 0}
+.al-cal button{height:2.3rem;border-radius:.5rem;color:#fff;font-size:.78rem;background:transparent;border:0;cursor:pointer}
+.al-cal button:disabled{color:#475569;cursor:default}
+.al-cal button.rng{background:rgba(212,175,55,.22);border-radius:0}
+.al-cal button.sel{background:#d4af37;color:#0a1128;font-weight:900}
+.al-ctl{display:flex;align-items:center;justify-content:space-between;padding:.45rem 0;color:#fff;font-size:.82rem}
+.al-ctl div{display:flex;align-items:center;gap:.8rem}
+.al-ctl button{width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid #d4af37;color:#d4af37;background:transparent;font-size:1rem}
+.al-ctl button:disabled{opacity:.35}
+.al-frame{display:none;margin-top:1rem}
+.al-frame iframe{display:block;width:100%;border:0;border-radius:1rem;background:#fff}
+.al-alt{display:block;text-align:center;font-size:.75rem;color:#d4af37;text-decoration:underline;margin-top:.7rem}
+.tr-pair{grid-template-columns:1fr}
+#trSwapBtn{position:static;transform:none;justify-self:center}
+@media(min-width:768px){.tr-pair{grid-template-columns:1fr auto 1fr;align-items:end}#trSwapBtn{margin-bottom:.25rem}}
+.tr-pair .in{padding-inline-end:.6rem!important}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white pb-24">
@@ -396,12 +432,12 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-flights" class="page-view">
  <div id="search-engine" class="mb-4 flex items-center justify-between"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-plane text-sky-400"></i><span data-ar="محرك البحث عن الرحلات الجوية" data-en="Flights Search Engine">Flights Search Engine</span></h3><button onclick="scrollToResults()" class="bg-sky-500/25 hover:bg-sky-500/35 text-sky-400 border border-sky-500/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5"><i class="fa-solid fa-sliders"></i><span data-ar="النتائج والفلترة المتقدمة" data-en="Advanced Filters">Advanced Filters</span></button></div>
  <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="flightApp" class="hidden mb-2">
- <div id="tripTypes" class="fs-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-type="round" onclick="setTrip('round')" class="fs-tab on" data-ar="ذهاب وعودة" data-en="Round trip">Round trip</button><button type="button" role="tab" aria-selected="false" data-type="oneway" onclick="setTrip('oneway')" class="fs-tab" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" role="tab" aria-selected="false" data-type="multi" onclick="setTrip('multi')" class="fs-tab" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
+ <div id="tripTypes" class="fs-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-type="round" onclick="setTrip('round')" class="fs-tab on" data-ar="رحلة ذهاب وإياب" data-en="Round trip">Round trip</button><button type="button" role="tab" aria-selected="false" data-type="oneway" onclick="setTrip('oneway')" class="fs-tab" data-ar="ذهاب فقط" data-en="One way">One way</button><button type="button" role="tab" aria-selected="false" data-type="multi" onclick="setTrip('multi')" class="fs-tab" data-ar="وجهات متعددة" data-en="Multi-city">Multi-city</button></div>
  <form onsubmit="event.preventDefault();searchFlights()" class="fs-form">
   <div id="simpleFields" class="flex flex-col gap-3">
    <div class="fs-pair">
-    <div class="ac-wrap"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" class="in" placeholder="Dubai / DXB" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acO"><div id="acO" class="ac-list" role="listbox"></div></div>
-    <div class="ac-wrap"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" class="in" placeholder="London / LHR" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acD"><div id="acD" class="ac-list" role="listbox"></div></div>
+    <div class="ac-wrap al-field"><label class="lb" for="fOrigin" data-ar="من" data-en="From">From</label><input id="fOrigin" class="in" placeholder="Dubai / DXB" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acO"><div id="acO" class="ac-list" role="listbox"></div><svg class="al-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.07 9.64a1.5 1.5 0 0 0-1.84-1.06l-5.31 1.42-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.48a1.5 1.5 0 0 0 1.07-1.84z"/></svg><div id="fpo" class="al-pop"></div></div>
+    <div class="ac-wrap al-field"><label class="lb" for="fDest" data-ar="إلى" data-en="To">To</label><input id="fDest" class="in" placeholder="London / LHR" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acD"><div id="acD" class="ac-list" role="listbox"></div><svg class="al-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 19h19v2h-19zM9.68 13.27l4.35 1.16 5.31 1.42a1.5 1.5 0 0 0 .77-2.89l-5.31-1.42-2.76-9.02-1.93-.51v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17z"/></svg><div id="fpd" class="al-pop"></div></div>
     <button type="button" id="swapBtn" class="fs-swap" onclick="window.swapAirports()" aria-label="Swap airports"><svg class="fs-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20V5M8 5 4 9M8 5l4 4"/><path d="M16 4v15M16 19l-4-4M16 19l4-4"/></svg></button>
    </div>
    <div class="fs-dates">
@@ -409,7 +445,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
     <div id="fRetWrap"><label class="lb" for="fRet" data-ar="تاريخ العودة" data-en="Return">Return</label><div class="dt-box"><input type="text" id="fRet" class="in" readonly inputmode="none" autocomplete="off" placeholder="YYYY-MM-DD" aria-haspopup="dialog" data-ph-ar="اختر التاريخ" data-ph-en="Select date"><span class="dt-show"></span></div></div>
    </div>
   </div>
-  <div id="multiFields" class="hidden flex flex-col gap-3"><div id="mcLegs" class="flex flex-col gap-3"></div><button type="button" id="addLegBtn" onclick="addLeg()" class="fs-add"><i class="fa-solid fa-plus"></i><span data-ar="إضافة رحلة" data-en="Add flight">Add flight</span></button></div>
+  <div id="multiFields" class="hidden flex flex-col gap-3"><div id="mcLegs" class="flex flex-col gap-3"></div><p id="mcNote" class="al-note hidden"></p><button type="button" id="addLegBtn" onclick="addLeg()" class="fs-add"><i class="fa-solid fa-plus"></i><span data-ar="إضافة رحلة" data-en="Add flight">Add flight</span></button></div>
   <div class="fs-opts">
    <div id="paxWrap" class="pax-wrap fs-o">
     <button type="button" id="paxBtn" class="fs-chip" aria-haspopup="dialog" aria-expanded="false" aria-controls="paxPop" onclick="paxToggle()"><i class="fa-solid fa-user"></i><span id="paxSum">1 Passenger</span><i class="fa-solid fa-chevron-down pax-chev"></i></button>
@@ -463,10 +499,26 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <!-- HOTELS -->
 <div id="page-hotels" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-bed text-amber-400"></i><span data-ar="محرك بحث أماكن الإقامة وفنادق العالم" data-en="Hotels &amp; Accommodation Search">Hotels &amp; Accommodation Search</span></h3>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl text-center">
-  <div id="zenHotelsLoader" class="py-10"><i class="fa-solid fa-bed text-3xl text-amber-400 mb-3 animate-pulse"></i><p class="text-xs text-slate-400" data-ar="جاري تحميل أفضل عروض الفنادق..." data-en="Loading best hotel deals...">Loading best hotel deals...</p></div>
-  <div id="zenHotelsContainer"></div>
+ <div class="al-card shadow-2xl">
+  <form id="htForm" class="al-form" onsubmit="event.preventDefault();htSearch()" novalidate autocomplete="off">
+   <div class="ac-wrap"><label class="lb" for="htDest" data-ar="الوجهة" data-en="Destination">Destination</label><input id="htDest" class="in" type="text" dir="auto" maxlength="120"><div id="htPop" class="al-pop"></div></div>
+   <div><label class="lb" data-ar="تاريخ الوصول والمغادرة" data-en="Check-in and check-out">Check-in and check-out</label><button type="button" id="htDatesBtn" class="in al-btn" aria-expanded="false"><i class="fa-regular fa-calendar text-amber-400"></i><span id="htDatesTxt"></span></button></div>
+   <div id="htCal" class="al-panel"></div>
+   <div><label class="lb" data-ar="الغرف والنزلاء" data-en="Rooms and guests">Rooms and guests</label><button type="button" id="htGuestsBtn" class="in al-btn" aria-expanded="false"><i class="fa-solid fa-user text-amber-400"></i><span id="htGuestsTxt"></span></button></div>
+   <div id="htGuests" class="al-panel"></div>
+   <details class="al-panel open"><summary class="text-xs font-bold text-white cursor-pointer"><i class="fa-solid fa-sliders text-amber-400"></i> <span data-ar="تصفية النتائج" data-en="Filter results">Filter results</span></summary>
+    <div class="al-4 mt-3">
+     <div><label class="lb" for="htMin" data-ar="أقل سعر" data-en="Min price">Min price</label><input id="htMin" class="in" type="number" min="0" inputmode="numeric"></div>
+     <div><label class="lb" for="htMax" data-ar="أعلى سعر" data-en="Max price">Max price</label><input id="htMax" class="in" type="number" min="0" inputmode="numeric"></div>
+     <div><label class="lb" for="htStars" data-ar="تصنيف النجوم" data-en="Star rating">Star rating</label><select id="htStars" class="in"><option value="" data-ar="الكل" data-en="Any">Any</option><option value="2">2+ ★</option><option value="3">3+ ★</option><option value="4">4+ ★</option><option value="5">5 ★</option></select></div>
+     <div><label class="lb" for="htScore" data-ar="تقييم النزلاء" data-en="Guest score">Guest score</label><select id="htScore" class="in"><option value="" data-ar="الكل" data-en="Any">Any</option><option value="3">6+ / 10</option><option value="3.5">7+ / 10</option><option value="4">8+ / 10</option><option value="4.5">9+ / 10</option></select></div>
+    </div>
+   </details>
+   <p id="htMsg" class="al-msg" aria-live="polite"></p>
+   <button type="submit" class="al-gold"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث" data-en="Search">Search</span></button>
+  </form>
  </div>
+ <div id="htRes" class="al-frame"></div>
 </div>
 
 <!-- CARS -->
@@ -485,27 +537,31 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 
 <!-- TRANSFERS -->
 <div id="page-transfers" class="page-view">
- <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-van-shuttle" style="color:#fb923c"></i><span data-ar="توصيل من وإلى المطار" data-en="Airport Transfers">Airport Transfers</span></h3>
- <p class="tp-sub" data-ar="احجز سيارة توصيل خاصة من المطار إلى وجهتك مسبقاً" data-en="Pre-book a private transfer from the airport to your destination">Pre-book a private transfer from the airport to your destination</p>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl tr-card">
-  <form id="trForm" class="tr-form" onsubmit="event.preventDefault();trContinue()" novalidate autocomplete="off">
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-van-shuttle text-amber-400"></i><span data-ar="توصيل من وإلى المطار" data-en="Airport Transfers">Airport Transfers</span></h3>
+ <p class="tp-sub" data-ar="من المطار إلى الفندق ومن الفندق إلى المطار" data-en="From the airport to your hotel and back">From the airport to your hotel and back</p>
+ <div class="al-card shadow-2xl">
+  <form id="trForm" class="al-form" onsubmit="event.preventDefault();trContinue()" novalidate autocomplete="off">
+   <p id="trDir" class="text-xs font-bold text-amber-400"></p>
    <div class="tr-pair">
-    <div class="ac-wrap"><label class="lb" for="trFrom" data-ar="من" data-en="From">From</label><input id="trFrom" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrF"><div id="acTrF" class="ac-list" role="listbox"></div></div>
-    <button type="button" id="trSwapBtn" class="tr-swap" onclick="window.trSwap()" aria-label="Swap"><i class="fa-solid fa-arrows-up-down"></i></button>
-    <div class="ac-wrap"><label class="lb" for="trTo" data-ar="إلى" data-en="To">To</label><input id="trTo" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrT"><div id="acTrT" class="ac-list" role="listbox"></div></div>
+    <div class="ac-wrap"><label class="lb" for="trFrom" data-ar="من" data-en="From">From</label><input id="trFrom" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrF"><div id="acTrF" class="ac-list" role="listbox"></div></div>
+    <button type="button" id="trSwapBtn" class="tr-swap" onclick="trSwap()" aria-label="Swap direction"><i class="fa-solid fa-right-left"></i></button>
+    <div class="ac-wrap"><label class="lb" for="trTo" data-ar="إلى" data-en="To">To</label><input id="trTo" class="in" type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acTrT"><div id="acTrT" class="ac-list" role="listbox"></div></div>
    </div>
-   <div class="tr-row">
-    <div><label class="lb" for="trDate" data-ar="التاريخ" data-en="Date">Date</label><input id="trDate" class="in" type="date"></div>
-    <div><label class="lb" data-ar="المسافرون" data-en="Passengers">Passengers</label><div class="tr-pax"><button type="button" class="pax-b" id="trPm" onclick="trPax(-1)" aria-label="-">−</button><span id="trPn" aria-live="polite">2</span><button type="button" class="pax-b pax-p" id="trPp" onclick="trPax(1)" aria-label="+">+</button></div></div>
+   <div class="al-4">
+    <div><label class="lb" for="trDate" data-ar="تاريخ الاستلام" data-en="Pick-up date">Pick-up date</label><input id="trDate" class="in" type="date"></div>
+    <div><label class="lb" for="trTime" data-ar="وقت الاستلام" data-en="Pick-up time">Pick-up time</label><input id="trTime" class="in" type="time" value="12:00"></div>
+    <div><label class="lb" for="trRDate" data-ar="تاريخ العودة (اختياري)" data-en="Return date (optional)">Return date (optional)</label><input id="trRDate" class="in" type="date"></div>
+    <div><label class="lb" for="trRTime" data-ar="وقت العودة (اختياري)" data-en="Return time (optional)">Return time (optional)</label><input id="trRTime" class="in" type="time"></div>
    </div>
-   <p id="trMsg" class="tr-msg" aria-live="polite"></p>
-   <button type="submit" class="bt tr-go"><span data-ar="متابعة" data-en="Continue">Continue</span> <i class="fa-solid fa-arrow-right flip"></i></button>
+   <div><label class="lb" for="trClass" data-ar="فئة السيارة" data-en="Car class">Car class</label><select id="trClass" class="in"><option>Sedan</option><option>Premium sedan</option><option>SUV</option><option>Minivan</option></select></div>
+   <p id="trMsg" class="al-msg" aria-live="polite"></p>
+   <button type="submit" class="bt"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث" data-en="Search">Search</span></button>
   </form>
  </div>
- <div id="trRes" class="tr-res" style="display:none">
-  <div class="tr-sum"><div id="trSum"></div></div>
-  <div class="c rounded-3xl p-3 md:p-4 shadow-2xl"><div id="tp-transfers" class="tp-box tp-light" data-tp-widget="transfers"></div></div>
-  <div class="tr-alt"><span data-ar="لا تظهر خيارات السيارات؟" data-en="Car options not showing?">Car options not showing?</span><a id="trAlt" class="bt" target="_blank" rel="noopener sponsored" href="https://tp.media/r?marker=758619&amp;trs=564484&amp;p=647&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen"><span data-ar="افتح النتائج في نافذة جديدة" data-en="Open results in a new window">Open results in a new window</span></a></div>
+ <div id="trRes" class="al-frame">
+  <div class="al-note mb-3"><b id="trSum" dir="auto"></b><br><span data-ar="تفاصيل البحث لا تنتقل تلقائياً إلى محرك الشريك؛ أعد إدخالها داخل الإطار أدناه لعرض الأسعار." data-en="Your details are not passed to the partner engine automatically; enter them again in the frame below to see prices.">Your details are not passed to the partner engine automatically; enter them again in the frame below to see prices.</span></div>
+  <div id="trFrame"></div>
+  <a id="trAlt" class="al-alt" target="_blank" rel="noopener sponsored" data-ar="لا يظهر المحرك؟ افتحه في نافذة جديدة" data-en="Engine not showing? Open it in a new window">Engine not showing? Open it in a new window</a>
  </div>
 </div>
 
@@ -745,20 +801,6 @@ function lazyWidgets(id){
   d.innerHTML='';addScript(src,d);
  });
 }
-/* فنادق: سكريبت الودجت لكل لغة. ZenHotels يثبّت لغة/عملة الودجت داخل معرّف السكريبت من لوحة الشريك، لذلك لكل لغة (وعملة اختيارياً بصيغة ar:aed) سكريبت خاص.
-   أضف هنا سكريبتات ar/tr عند إنشائها من لوحة الشريك؛ وإلى ذلك الحين تُستخدم النسخة الإنجليزية. */
-const ZEN_SRC={en:'https://cpa.zenhotels.com/static/widget/scripts/a8aeb00be396bca1bc84675bf6f7d73f.js'};
-function zenSrc(){return ZEN_SRC[currentLang+':'+curCode()]||ZEN_SRC[currentLang]||ZEN_SRC.en}
-function loadZen(force){
- const box=$('zenHotelsContainer');if(!box)return;
- const src=zenSrc(),key=src+'|'+currentLang+'|'+curCode();
- if(!force&&_ld.zen===key)return;_ld.zen=key;
- tpCleanup();box.innerHTML='';
- const ld=$('zenHotelsLoader');if(ld)ld.style.display='';
- const s=document.createElement('script');s.src=src;s.async=true;
- const hide=()=>{const l=$('zenHotelsLoader');if(l)l.style.display='none'};s.onload=hide;setTimeout(hide,8000);box.appendChild(s);
-}
-function zenReset(){const box=$('zenHotelsContainer');if(box)box.innerHTML='';_ld.zen='';const l=$('zenHotelsLoader');if(l)l.style.display=''}
 /* ===== عزل الودجتات: ما تحقنه الودجتات خارج حاوياتها (قوائم الوقت/التاريخ و popups و classes على html/body) يُزال عند مغادرة القسم ===== */
 const _bodyBase=new Set();let _bodyCls='',_htmlCls='';
 function tpBaseline(){document.body.childNodes.forEach(n=>_bodyBase.add(n));_bodyCls=document.body.className;_htmlCls=document.documentElement.className}
@@ -789,7 +831,7 @@ function switchLanguage(lang){
  const ls=$('langSel');if(ls)ls.value=lang;
  document.querySelectorAll('[data-ar]').forEach(el=>{let t=el.getAttribute('data-'+(lang==='tr'?'en':lang));if(lang==='tr'&&t)t=TRD[t]||t;if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');
- authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();if($('page-hotels').classList.contains('active-page'))loadZen();paxUI();clsUI();dtShow();curUI();trI18n();realLinks();
+ authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();p1Refresh();paxUI();clsUI();dtShow();curUI();trI18n();realLinks();
  if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
@@ -806,9 +848,8 @@ const _WPAGES=['hotels','cars','transfers','tours','esim','flights','deals'];
 function navigateTo(id,add=true,scrollTop=true){
  const t=$('page-'+id);if(!t)return;
  const prev=document.querySelector('.page-view.active-page'),prevId=prev?prev.id.replace('page-',''):'';
- if(prevId&&prevId!==id&&_WPAGES.includes(prevId)){if(prevId==='hotels')zenReset();tpCleanupSoon()}
+ if(prevId&&prevId!==id&&_WPAGES.includes(prevId)){tpCleanupSoon()}
  if(id==='flights')loadTP();
- if(id==='hotels')loadZen();
  if(id==='explore')renderExplore();
  if(id==='pro-search'&&lastFlights)renderPro();
  if(id==='cars')loadCars();
@@ -1451,7 +1492,7 @@ function renderLegs(){
   ['lo','ld'].forEach(k=>{const el=$(k+i);['input','change'].forEach(ev=>el.addEventListener(ev,()=>legChanged(i,k)))});
   const t=$('lg'+i);t.addEventListener('click',()=>calOpen('lg'+i));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();calOpen('lg'+i)}});
  });
- $('addLegBtn').classList.toggle('hidden',_legs.length>=5);
+ $('addLegBtn').classList.toggle('hidden',_legs.length>=5);mcNotice();
  dtShow();
 }
 function legChanged(i,k){
@@ -1536,14 +1577,15 @@ async function searchFlights(){
  const msg=$('fMsg'),cls=$('fCls').value,base={cls,a:_pax.a,c:_pax.c,i:_pax.i,type:_type,direct:$('fDirect').checked};
  if(_type==='multi'){
   legsSync();
-  const legs=_legs.map(l=>({o:iata(l.o),d:iata(l.d),dep:l.dep}));
+  const near=c=>c?nearCode({code:c,name:c}).code:c;
+  const legs=_legs.map(l=>({o:near(iata(l.o)),d:near(iata(l.d)),dep:l.dep}));
   if(legs.some(l=>!l.o||!l.d||!l.dep))return msg.textContent=T('أكمل مدن وتواريخ كل الرحلات (اختر المدينة من القائمة أو اكتب رمز المطار).','Complete the cities and dates of every flight (pick from the list or type the airport code).');
   if(legs.some((l,k)=>k&&l.dep<legs[k-1].dep))return msg.textContent=T('يجب أن تكون التواريخ مرتبة.','Dates must be in order.');
   _q={...base,legs};
   /* يُفتح داخل الموقع في results.html مثل الذهاب والعودة تماماً (بنفس الفئة والركاب والعملة واللغة) */
   return void(window.location.href=resultsUrl({legs,a:_pax.a,c:_pax.c,i:_pax.i,cls,direct:base.direct,cur:curCode()}));
  }
- const so=pickCode($('fOrigin'),'o'),sd=pickCode($('fDest'),'d'),dep=$('fDep').value,ret=_type==='round'?$('fRet').value:'';
+ const so=nearCode(pickCode($('fOrigin'),'o')),sd=nearCode(pickCode($('fDest'),'d')),dep=$('fDep').value,ret=_type==='round'?$('fRet').value:'';
  if(!so||!sd)return msg.textContent=T('اختر مدينة المغادرة والوصول من القائمة أو اكتب رمز المطار (3 أحرف).','Pick departure and arrival cities from the list, or type a 3-letter airport code.');
  if(so.code===sd.code)return msg.textContent=T('مدينة المغادرة والوصول متطابقتان.','Departure and arrival are the same.');
  if(!dep)return msg.textContent=T('اختر تاريخ الذهاب','Choose a departure date');
@@ -1615,7 +1657,7 @@ function setCurrency(c,init){
  try{localStorage.setItem('alh_cur',c)}catch{}
  $('fCur').value=c;$('settingsCurrency').value=c.toUpperCase();lastCur=c;curUI();
  if(init){wlConfig();return}
- calRefresh();wlRefresh();dealsRefresh();if($('page-hotels')&&$('page-hotels').classList.contains('active-page'))loadZen();
+ calRefresh();wlRefresh();dealsRefresh();p1Refresh();trI18n();
 }
 
 /* ========== سجل عمليات البحث الأخيرة ========== */
@@ -1899,7 +1941,7 @@ const TR_AP=[
  ['MCT','مطار مسقط الدولي','Muscat International Airport','مسقط','Muscat','عُمان','Oman'],
  ['AMM','مطار الملكة علياء الدولي','Queen Alia International Airport','عمّان','Amman','الأردن','Jordan']
 ];
-var _trSel={f:null,t:null},_trPax=2,_trCache=new Map();
+var _trSel={f:null,t:null},_trCache=new Map();
 const trNorm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
 function trAp(r){
  const ar=currentLang==='ar',name=r[ar?1:2],city=r[ar?3:4],country=r[ar?5:6];
@@ -1951,7 +1993,7 @@ function trAcAttach(inp,list,key){
  let items=[],act=-1,tok=0,tm=0,ctl=null,head='';
  const hide=()=>{list.classList.remove('open');inp.setAttribute('aria-expanded','false');act=-1};
  const paint=note=>{
-  if(!items.length&&!note){hide();return}
+  if((!items.length&&!note)||document.activeElement!==inp){hide();return}
   list.innerHTML=(head?`<div class="tr-hd">${esc(head)}</div>`:'')+(note?`<div class="ac-empty">${esc(note)}</div>`:'')+items.map((x,i)=>`<div class="ac-item${i===act?' act':''}" role="option" data-i="${i}" aria-selected="${i===act}"><span class="ac-ic"><i class="fa-solid ${TR_ICON[x.kind]||TR_ICON.place}"></i></span><span class="ac-main"><span class="ac-t">${esc(x.title)}</span><span class="ac-s">${esc(x.sub)}</span></span>${x.code?`<span class="ac-code">${esc(x.code)}</span>`:''}</div>`).join('');
   list.classList.add('open');inp.setAttribute('aria-expanded','true');
  };
@@ -1975,43 +2017,9 @@ function trAcAttach(inp,list,key){
   else if(e.key==='Enter'&&open&&act>=0){e.preventDefault();pick(act)}
   else if(e.key==='Escape'||e.key==='Tab')hide();
  });
+ inp.addEventListener('blur',()=>setTimeout(hide,150));
  list.addEventListener('mousedown',e=>{const it=e.target.closest('.ac-item');if(it){e.preventDefault();pick(+it.dataset.i)}});
  document.addEventListener('click',e=>{if(!inp.parentNode.contains(e.target))hide()});
-}
-function trSwap(){
- const f=$('trFrom'),t=$('trTo'),v=f.value;f.value=t.value;t.value=v;
- const s=_trSel.f;_trSel.f=_trSel.t;_trSel.t=s;$('trMsg').textContent='';
-}
-function trPax(d){_trPax=Math.min(8,Math.max(1,_trPax+d));$('trPn').textContent=_trPax;$('trPm').disabled=_trPax<=1;$('trPp').disabled=_trPax>=8}
-function trUrl(){return 'https://tp.media/r?marker=758619&trs=564484&p=647&u='+encodeURIComponent('https://kiwitaxi.com/'+currentLang)}
-function trSummary(){
- const box=$('tp-transfers'),s=$('trSum');if(!box||!s)return;
- s.innerHTML='';const b=document.createElement('b');b.textContent=`${box.dataset.fromShow||box.dataset.from} ⇄ ${box.dataset.toShow||box.dataset.to}`;b.dir='auto';
- const d=$('trDate').value,meta=document.createElement('div');meta.style.cssText='font-size:.72rem;color:#94a3b8';
- meta.textContent=[d,`${_trPax} ${T(_trPax===1?'مسافر':'مسافرين','passenger'+(_trPax>1?'s':''))}`].filter(Boolean).join(' • ');
- s.appendChild(b);s.appendChild(meta);
-}
-function trI18n(){
- const f=$('trFrom'),t=$('trTo'),d=$('trDate');if(!f)return;
- f.placeholder=T('مطار، ميناء، أو عنوان','Airport, port or address');
- t.placeholder=T('مطار، فندق، أو عنوان','Airport, hotel or address');
- d.min=todayISO();d.lang=currentLang;
- const a=$('trAlt');if(a)a.href=trUrl();
- if($('trRes').style.display!=='none')trSummary();
-}
-function trContinue(){
- const f=$('trFrom').value.trim(),t=$('trTo').value.trim(),m=$('trMsg');
- if(!f||!t){m.textContent=T('أدخل نقطة الانطلاق والوجهة.','Enter the pick-up point and the destination.');return}
- if(trNorm(f)===trNorm(t)){m.textContent=T('نقطة الانطلاق والوجهة متطابقتان.','Pick-up and destination are the same.');return}
- m.textContent='';
- const sf=_trSel.f&&_trSel.f.show===f?_trSel.f.wv:f,st=_trSel.t&&_trSel.t.show===t?_trSel.t.wv:t;
- const box=$('tp-transfers');
- box.dataset.from=sf;box.dataset.to=st;box.dataset.fromShow=f;box.dataset.toShow=t;box.dataset.src=''; /* إجبار إعادة الحقن بالقيم الجديدة */
- $('trRes').style.display='block';$('trAlt').href=trUrl();trSummary();tpMount();
- $('trRes').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function trInit(){
- trAcAttach($('trFrom'),$('acTrF'),'f');trAcAttach($('trTo'),$('acTrT'),'t');trPax(0);trI18n();
 }
 /* ========== الودجتات الخارجية: العروض + eSIM + الجولات + السيارات ========== */
 /* كل ودجت يُبنى رابطه بلغة العملة والموقع الحاليتين؛ تُفرَّغ الحاوية قبل كل حقن حتى لا تتكرر النماذج */
@@ -2020,7 +2028,6 @@ function tpParams(type,box){
  const cur=curCode().toUpperCase(),lang=currentLang,base={trs:'564484',shmarker:'758619'};
  if(type==='deals')return{currency:cur,...base,locale:lang,limit:String(box.dataset.limit||4),powered_by:'false',form_background_color:'0D1527',promo_id:'4563',campaign_id:'111'};
  if(type==='esim')return{...base,locale:lang,powered_by:'false',color_button:'#f59e0b',color_focused:'#0ea5e9',secondary:'#0f172a',dark:'#ffffff',light:'#1e293b',special:'#334155',border_radius:'8',plain:'true',no_labels:'true',promo_id:'8588',campaign_id:'541'};
- if(type==='transfers')return{currency:cur,...base,locale:lang,from:box.dataset.from||'',to:box.dataset.to||'',powered_by:'false',transfers_limit:'10',disable_currency_selector:'true',hide_form_extras:'true',hide_external_links:'true',campaign_id:'1',promo_id:'3879'};
  if(type==='tours')return{currency:cur,...base,language:lang,locale:'260932',layout:'horizontal',cards:'4',powered_by:'false',campaign_id:'89',promo_id:'3947'};
  if(type==='cars')return{...base,locale:lang,powered_by:'false',campaign_id:'172',promo_id:'4850'};
  return null;
@@ -2061,7 +2068,7 @@ function tpMount(){
  let _un=false;
  document.querySelectorAll('[data-tp-widget],[data-deals-widget]').forEach(box=>{
   const pg=box.closest('.page-view');
-  const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen)&&(box.dataset.tpWidget!=='transfers'||!!box.dataset.from);
+  const on=pg&&pg.classList.contains('active-page')&&(box.dataset.dealsWidget!=='lazy'||_dealsSeen);
   if(!on){if(box.dataset.src){if(box._mo){box._mo.disconnect();box._mo=null}clearTimeout(box._to);box.dataset.src='';box.innerHTML='';_un=true}return}
   tpMountOne(box);
  });
@@ -2087,6 +2094,199 @@ document.addEventListener('DOMContentLoaded',()=>{
  bootFromUrl();
  try{const g=new URLSearchParams(location.search).get('go');if(['flights','hotels','cars','esim','transfers','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
 });
+</script>
+
+<script>
+/* ===================== Phase 1 ===================== */
+Object.assign(TRD,{"Round trip":"Gidiş-dönüş","Where from?":"Nereden kalkacaksınız?","Where to?":"Nereye gideceksiniz?","Destination":"Gidilecek yer","Check-in and check-out":"Giriş ve çıkış","Rooms and guests":"Oda ve misafirler","Filter results":"Sonuçları filtrele","Min price":"En düşük fiyat","Max price":"En yüksek fiyat","Star rating":"Yıldız sayısı","Guest score":"Misafir puanı","Any":"Tümü","Search":"Ara","From":"Nereden","To":"Nereye","From the airport to your hotel and back":"Havalimanından otele ve geri","Pick-up date":"Alış tarihi","Pick-up time":"Alış saati","Return date (optional)":"Dönüş tarihi (isteğe bağlı)","Return time (optional)":"Dönüş saati (isteğe bağlı)","Car class":"Araç sınıfı","Your details are not passed to the partner engine automatically; enter them again in the frame below to see prices.":"Bilgileriniz iş ortağı motoruna otomatik aktarılmaz; fiyatları görmek için aşağıdaki çerçeveye tekrar girin.","Engine not showing? Open it in a new window":"Motor görünmüyor mu? Yeni pencerede açın"});
+const L3=(ar,en,tr)=>currentLang==='ar'?ar:currentLang==='tr'?tr:en;
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* code,lat,lon,en,ar,tr */
+const CITIES=[['DXB',25.25,55.36,'Dubai','دبي','Dubai'],['AUH',24.43,54.65,'Abu Dhabi','أبوظبي','Abu Dabi'],['SHJ',25.33,55.52,'Sharjah','الشارقة','Şarja'],['RKT',25.61,55.94,'Ras Al Khaimah','رأس الخيمة','Resülhayme'],['RUH',24.96,46.70,'Riyadh','الرياض','Riyad'],['JED',21.68,39.16,'Jeddah','جدة','Cidde'],['DMM',26.47,49.80,'Dammam','الدمام','Dammam'],['DOH',25.27,51.61,'Doha','الدوحة','Doha'],['KWI',29.23,47.97,'Kuwait City','الكويت','Kuveyt'],['BAH',26.27,50.63,'Manama','المنامة','Manama'],['MCT',23.59,58.28,'Muscat','مسقط','Maskat'],['AMM',31.72,35.99,'Amman','عمّان','Amman'],['BEY',33.82,35.49,'Beirut','بيروت','Beyrut'],['CAI',30.12,31.41,'Cairo','القاهرة','Kahire'],['CMN',33.37,-7.59,'Casablanca','الدار البيضاء','Kazablanka'],['IST',41.26,28.74,'Istanbul','إسطنبول','İstanbul'],['AYT',36.90,30.80,'Antalya','أنطاليا','Antalya'],['ESB',40.13,32.99,'Ankara','أنقرة','Ankara'],['LON',51.47,-0.45,'London','لندن','Londra'],['PAR',49.01,2.55,'Paris','باريس','Paris'],['FRA',50.04,8.56,'Frankfurt','فرانكفورت','Frankfurt'],['AMS',52.31,4.76,'Amsterdam','أمستردام','Amsterdam'],['ROM',41.80,12.25,'Rome','روما','Roma'],['MAD',40.47,-3.56,'Madrid','مدريد','Madrid'],['BKK',13.69,100.75,'Bangkok','بانكوك','Bangkok'],['KUL',2.75,101.71,'Kuala Lumpur','كوالالمبور','Kuala Lumpur'],['DEL',28.56,77.10,'Delhi','دلهي','Delhi'],['BOM',19.09,72.87,'Mumbai','مومباي','Mumbai'],['KHI',24.91,67.16,'Karachi','كراتشي','Karaçi'],['NYC',40.64,-73.78,'New York','نيويورك','New York']];
+const cName=c=>c[currentLang==='ar'?4:currentLang==='tr'?5:3];
+const TOP=['DXB','IST','CAI','LON','BKK','JED'].map(k=>CITIES.find(c=>c[0]===k));
+/* مطارات تشترك في رمز مدينة واحد (مفتاح "تضمين المطارات القريبة") */
+const CITY_CODE={LHR:'LON',LGW:'LON',STN:'LON',LTN:'LON',LCY:'LON',CDG:'PAR',ORY:'PAR',BVA:'PAR',SAW:'IST',ISL:'IST',JFK:'NYC',EWR:'NYC',LGA:'NYC',DWC:'DXB',FCO:'ROM',CIA:'ROM',MXP:'MIL',LIN:'MIL',BGY:'MIL',NRT:'TYO',HND:'TYO',SVO:'MOW',DME:'MOW',VKO:'MOW'};
+const nearOn=()=>!!lsGet('alh_nearby',false);
+const nearCode=s=>{if(!s||!nearOn())return s;const c=CITY_CODE[s.code];if(!c)return s;const x=CITIES.find(y=>y[0]===c);return{...s,code:c,name:x?cName(x):s.name}};
+const getPos=()=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{timeout:10000,maximumAge:600000}):no(new Error('nogeo')));
+const nearest=p=>CITIES.reduce((a,c)=>{const d=(c[1]-p.latitude)**2+((c[2]-p.longitude)*Math.cos(p.latitude*Math.PI/180))**2;return d<a[0]?[d,c]:a},[1e9,null])[1];
+const geoFail=()=>L3('تعذّر تحديد موقعك. اسمح بالوصول للموقع أو اكتب الاسم يدوياً.','Could not get your location. Allow location access or type it instead.','Konumunuz alınamadı. Konum izni verin veya elle yazın.');
+const row=(a,icon,label,extra='')=>`<button type="button" class="al-row" ${a}><i class="fa-solid ${icon}"></i><span>${esc(label)}</span>${extra?`<small>${esc(extra)}</small>`:''}</button>`;
+const head=t=>`<div class="al-h">${esc(t)}</div>`;
+
+/* ---------- الطيران: نافذة المغادرة والوجهة ---------- */
+function fpSet(key,code,name){
+ const inp=$(key==='o'?'fOrigin':'fDest');inp.value=`${name} (${code})`;_sel[key]={code,name,text:inp.value};
+ $('fp'+key).classList.remove('open');calPrefetch();
+}
+function fpRender(key){
+ const seen=new Set(),rec=[];
+ recentGet().forEach(r=>{const[c,n]=key==='o'?[r.o,r.oName]:[r.d,r.dName];if(!seen.has(c)){seen.add(c);rec.push([c,n||c])}});
+ $('fp'+key).innerHTML=`<label class="al-row"><i class="fa-solid fa-circle-nodes"></i><span>${esc(L3('تضمين المطارات القريبة','Include nearby airports','Yakın havalimanlarını dahil et'))}</span><small><input type="checkbox" data-near ${nearOn()?'checked':''}></small></label>`
+ +row('data-geo','fa-location-crosshairs',L3('موقعي الحالي','My current location','Mevcut konumum'))
+ +(key==='d'?row('data-all','fa-earth-americas',L3('جميع الوجهات','All destinations','Tüm varış noktaları')):'')
+ +row('data-multi','fa-route',L3('عدة مدن','Multiple cities','Çoklu şehir'))
+ +(rec.length?head(L3('الوجهات الأخيرة','Recent places','Son aramalar'))+rec.slice(0,4).map(r=>row(`data-code="${esc(r[0])}" data-name="${esc(r[1])}"`,'fa-clock-rotate-left',r[1],r[0])).join(''):'')
+ +head(L3('الوجهات الأكثر بحثاً','Most searched','En çok arananlar'))+TOP.map(c=>row(`data-code="${c[0]}" data-name="${esc(cName(c))}"`,'fa-location-dot',cName(c),c[0])).join('')
+ +'<p class="al-msg"></p>';
+}
+function fpAttach(key){
+ const inp=$(key==='o'?'fOrigin':'fDest'),pop=$('fp'+key);
+ const open=()=>{if(inp.value&&!_sel[key])return;fpRender(key);pop.classList.add('open')};
+ inp.addEventListener('focus',open);inp.addEventListener('click',open);
+ inp.addEventListener('input',()=>inp.value.trim()?pop.classList.remove('open'):open());
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')pop.classList.remove('open')});
+ document.addEventListener('pointerdown',e=>{if(!inp.parentNode.contains(e.target))pop.classList.remove('open')});
+ pop.addEventListener('change',e=>{if(e.target.matches('[data-near]'))lsSet('alh_nearby',e.target.checked)});
+ pop.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.code)return fpSet(key,b.dataset.code,b.dataset.name);
+  if('all'in b.dataset){pop.classList.remove('open');return navigateTo('explore')}
+  if('multi'in b.dataset){pop.classList.remove('open');_legs[0]={..._legs[0],o:$('fOrigin').value,d:$('fDest').value};$('mcLegs').innerHTML='';renderLegs();return setTrip('multi')}
+  if('geo'in b.dataset){try{const c=nearest(await getPos());fpSet(key,c[0],cName(c))}catch{const m=pop.querySelector('.al-msg');if(m)m.textContent=geoFail()}}
+ });
+}
+function mcNotice(){
+ const n=$('mcNote');if(!n)return;
+ n.classList.toggle('hidden',_legs.length<3);
+ n.textContent=L3('اخترت 3 وجهات أو أكثر. إذا لم يعرض محرك الشريك كل الرحلات معاً، ستجد في صفحة النتائج زراً لكل رحلة للبحث عنها على حدة داخل الموقع.','You chose 3 or more flights. If the partner engine cannot show them together, the results page has a button to search each flight separately on this site.','3 veya daha fazla uçuş seçtiniz. İş ortağı motoru hepsini birlikte gösteremezse, sonuç sayfasında her uçuşu ayrı ayrı arayabileceğiniz düğmeler bulunur.');
+}
+
+/* ---------- الفنادق (Stay22) ---------- */
+const HT={in:'',out:'',a:2,c:0,r:1,m:null,last:''};
+const addDays=(iso,n)=>calAddDays(iso,n);
+const nights=()=>HT.in&&HT.out?Math.round((Date.parse(HT.out)-Date.parse(HT.in))/864e5):0;
+const nightsTxt=n=>L3(`${n} ليالٍ`,`${n} night${n===1?'':'s'}`,`${n} gece`);
+const loc=()=>currentLang==='ar'?'ar-EG-u-nu-latn':currentLang==='tr'?'tr-TR':'en-GB';
+const dShort=iso=>new Intl.DateTimeFormat(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso+'T00:00Z'));
+function stay22Url(o){
+ const u=new URL('https://www.stay22.com/embed/gm');
+ const q={aid:'alhayattravel',address:o.address,checkin:o.checkin,checkout:o.checkout,adults:o.adults,children:o.children,rooms:o.rooms,currency:curCode().toUpperCase(),ljs:currentLang,maincolor:'d4af37',min:o.min,max:o.max,minstarrating:o.stars,minguestrating:o.score};
+ for(const k in q)if(q[k]!==''&&q[k]!=null)u.searchParams.set(k,q[k]);
+ return u.toString();
+}
+function frame(box,src,h,title){box.innerHTML='';const f=document.createElement('iframe');f.src=src;f.style.height=h+'px';f.title=title;f.allow='geolocation';f.loading='lazy';box.appendChild(f);box.style.display='block'}
+function htTexts(){
+ $('htDest').placeholder=L3('أدخل وجهة أو مكان إقامة','Enter a destination or property','Bir yer veya konaklama tesisi girin');
+ $('htDatesTxt').textContent=nights()?`${dShort(HT.in)} — ${dShort(HT.out)} · ${nightsTxt(nights())}`:L3('اختر التواريخ','Select dates','Tarih seçin');
+ $('htGuestsTxt').textContent=L3(`${HT.a} بالغ · ${HT.c} طفل · ${HT.r} غرفة`,`${HT.a} adults · ${HT.c} children · ${HT.r} room(s)`,`${HT.a} yetişkin · ${HT.c} çocuk · ${HT.r} oda`);
+}
+function htPanel(id,btn,on){$(id).classList.toggle('open',on);$(btn).setAttribute('aria-expanded',on)}
+function htCal(){
+ const t=todayISO(),[y,m]=HT.m,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ let h=`<div class="al-cal-h"><button type="button" data-nav="-1" aria-label="previous" ${isoD(y,m,1)<=t?'disabled':''}>${currentLang==='ar'?'›':'‹'}</button><span>${esc(new Intl.DateTimeFormat(loc(),{month:'long',year:'numeric'}).format(new Date(y,m,1)))}</span><button type="button" data-nav="1" aria-label="next">${currentLang==='ar'?'‹':'›'}</button></div><div class="al-cal">`;
+ for(let i=0;i<7;i++)h+=`<span>${esc(new Intl.DateTimeFormat(loc(),{weekday:currentLang==='ar'?'narrow':'short'}).format(new Date(2023,0,1+i)))}</span>`;
+ h+='<i></i>'.repeat(first);
+ for(let d=1;d<=days;d++){const s=isoD(y,m,d);h+=`<button type="button" data-day="${s}" ${s<t?'disabled':''} class="${s===HT.in||s===HT.out?'sel':HT.in&&HT.out&&s>HT.in&&s<HT.out?'rng':''}">${d}</button>`}
+ $('htCal').innerHTML=h+`</div><p class="al-msg">${nights()?esc(nightsTxt(nights())):esc(HT.in?L3('اختر تاريخ المغادرة','Choose check-out','Çıkış tarihini seçin'):L3('اختر تاريخ الوصول','Choose check-in','Giriş tarihini seçin'))}</p><button type="button" class="al-gold" data-ok ${nights()?'':'disabled style="opacity:.5"'}>${L3('متابعة','Continue','Devam')}</button>`;
+}
+function htGuests(){
+ const line=(k,label,min,max)=>`<div class="al-ctl"><span>${label}</span><div><button type="button" data-k="${k}" data-d="-1" ${HT[k]<=min?'disabled':''} aria-label="- ${label}">−</button><b>${HT[k]}</b><button type="button" data-k="${k}" data-d="1" ${HT[k]>=max?'disabled':''} aria-label="+ ${label}">+</button></div></div>`;
+ $('htGuests').innerHTML=line('a',L3('البالغون','Adults','Yetişkin'),HT.r,16)+line('c',L3('الأطفال','Children','Çocuk'),0,8)+line('r',L3('الغرف','Rooms','Oda'),1,Math.min(8,HT.a))+`<p class="al-msg">${L3('يلزم بالغ واحد على الأقل لكل غرفة.','At least one adult is required per room.','Her odada en az bir yetişkin olmalıdır.')}</p><button type="button" class="al-gold" data-ok>${L3('تم','Done','Tamam')}</button>`;
+}
+function htPop(){
+ const rec=lsGet('alh_hotel_recent',[]).filter(x=>typeof x==='string');
+ $('htPop').innerHTML=row('data-geo','fa-location-crosshairs',L3('موقعي الحالي','My current location','Mevcut konumum'))
+ +(rec.length?head(L3('عمليات البحث الأخيرة','Recent searches','Son aramalar'))+rec.map(x=>row(`data-v="${esc(x)}"`,'fa-clock-rotate-left',x)).join(''):'')
+ +head(L3('الوجهات الأكثر شعبية','Popular destinations','Popüler yerler'))+TOP.map(c=>row(`data-v="${esc(cName(c))}"`,'fa-location-dot',cName(c))).join('')+'<p class="al-msg"></p>';
+ $('htPop').classList.add('open');
+}
+async function htGeo(){
+ const m=$('htPop').querySelector('.al-msg');m.textContent=L3('جاري تحديد موقعك...','Locating you...','Konumunuz bulunuyor...');
+ try{
+  const p=await getPos();let name='';
+  try{const j=await(await fetch(`https://photon.komoot.io/reverse?lat=${p.latitude}&lon=${p.longitude}&lang=en`)).json(),x=(j.features||[])[0]?.properties||{};name=[x.city||x.district||x.county||x.state,x.country].filter(Boolean).join(', ')}catch{}
+  $('htDest').value=name||cName(nearest(p));$('htPop').classList.remove('open');
+ }catch{m.textContent=geoFail()}
+}
+function htSearch(){
+ const d=$('htDest').value.trim(),msg=$('htMsg'),mn=$('htMin').value,mx=$('htMax').value;
+ if(!d){msg.textContent=L3('أدخل الوجهة أولاً.','Enter a destination first.','Önce bir yer girin.');$('htDest').focus();return}
+ if(!nights()){msg.textContent=L3('اختر تاريخ الوصول والمغادرة.','Choose check-in and check-out dates.','Giriş ve çıkış tarihlerini seçin.');return}
+ if(mn&&mx&&+mn>+mx){msg.textContent=L3('أقل سعر أكبر من أعلى سعر.','Min price is above max price.','En düşük fiyat en yüksekten büyük.');return}
+ msg.textContent='';['htPop','htCal','htGuests'].forEach(i=>$(i).classList.remove('open'));
+ lsSet('alh_hotel_recent',[d,...lsGet('alh_hotel_recent',[]).filter(x=>x!==d)].slice(0,5));
+ HT.last=d;htShow();$('htRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function htShow(){
+ const src=stay22Url({address:HT.last,checkin:HT.in,checkout:HT.out,adults:HT.a,children:HT.c,rooms:HT.r,min:$('htMin').value,max:$('htMax').value,stars:$('htStars').value,score:$('htScore').value});
+ const f=$('htRes').querySelector('iframe');if(f&&f.src===src)return;
+ frame($('htRes'),src,700,'Stay22 hotels');
+}
+function htInit(){
+ const t=new Date();HT.m=[t.getFullYear(),t.getMonth()];
+ const inp=$('htDest');
+ inp.addEventListener('focus',htPop);inp.addEventListener('click',htPop);
+ inp.addEventListener('input',()=>inp.value.trim()?$('htPop').classList.remove('open'):htPop());
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab'||e.key==='Enter')$('htPop').classList.remove('open')});
+ document.addEventListener('pointerdown',e=>{if(!inp.parentNode.contains(e.target))$('htPop').classList.remove('open')});
+ $('htPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('geo'in b.dataset)return htGeo();inp.value=b.dataset.v;$('htPop').classList.remove('open')});
+ $('htDatesBtn').onclick=()=>{const on=!$('htCal').classList.contains('open');if(on)htCal();htPanel('htCal','htDatesBtn',on)};
+ $('htGuestsBtn').onclick=()=>{const on=!$('htGuests').classList.contains('open');if(on)htGuests();htPanel('htGuests','htGuestsBtn',on)};
+ $('htCal').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.nav){const d=new Date(HT.m[0],HT.m[1]+ +b.dataset.nav,1);HT.m=[d.getFullYear(),d.getMonth()]}
+  else if(b.dataset.day){const s=b.dataset.day;if(!HT.in||HT.out||s<=HT.in){HT.in=s;HT.out=''}else HT.out=s}
+  else if('ok'in b.dataset)return htPanel('htCal','htDatesBtn',false);
+  htCal();htTexts();
+ });
+ $('htGuests').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if('ok'in b.dataset)return htPanel('htGuests','htGuestsBtn',false);
+  HT[b.dataset.k]+=+b.dataset.d;htGuests();htTexts();
+ });
+ htTexts();
+}
+
+/* ---------- التوصيل من/إلى المطار (GetRentacar) ---------- */
+let _trToAirport=false,_trShown=false;
+const GRC_PATH={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
+const grcUrl=()=>`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency=${curCode().toUpperCase()}`;
+function trDirTxt(){$('trDir').textContent=_trToAirport?L3('من الفندق إلى المطار','Hotel to airport','Otelden havalimanına'):L3('من المطار إلى الفندق','Airport to hotel','Havalimanından otele')}
+function trI18n(){
+ const f=$('trFrom'),t=$('trTo');if(!f)return;
+ const ap=L3('المطار','Airport','Havalimanı'),ht=L3('اسم الفندق أو المنطقة','Hotel name or area','Otel adı veya bölge');
+ f.placeholder=_trToAirport?ht:ap;t.placeholder=_trToAirport?ap:ht;
+ ['trDate','trRDate'].forEach(i=>{$(i).min=todayISO();$(i).lang=currentLang});
+ trDirTxt();if(_trShown)trShow();
+}
+function trSwap(){
+ const f=$('trFrom'),t=$('trTo');[f.value,t.value]=[t.value,f.value];
+ _trToAirport=!_trToAirport;$('trMsg').textContent='';trI18n();
+}
+function trShow(){
+ const c=$('trClass').value,when=(d,t)=>d?`${d} ${t}`.trim():'';
+ $('trSum').textContent=[`${$('trFrom').value.trim()} → ${$('trTo').value.trim()}`,when($('trDate').value,$('trTime').value),$('trRDate').value?'↩ '+when($('trRDate').value,$('trRTime').value):'',c].filter(Boolean).join(' • ');
+ const src=grcUrl();$('trAlt').href=src;$('trRes').style.display='block';
+ const f=$('trFrame').querySelector('iframe');if(!f||f.src!==src)frame($('trFrame'),src,620,'GetRentacar');
+}
+function trContinue(){
+ const f=$('trFrom').value.trim(),t=$('trTo').value.trim(),m=$('trMsg'),d=$('trDate').value,r=$('trRDate').value;
+ if(!f||!t){m.textContent=L3('أدخل نقطة الانطلاق والوجهة.','Enter the pick-up point and the destination.','Alış ve varış noktasını girin.');return}
+ if(trNorm(f)===trNorm(t)){m.textContent=L3('نقطة الانطلاق والوجهة متطابقتان.','Pick-up and destination are the same.','Alış ve varış noktası aynı.');return}
+ if(!d||d<todayISO()){m.textContent=L3('اختر تاريخ الاستلام.','Choose a pick-up date.','Alış tarihini seçin.');return}
+ if(r&&(r<d||(r===d&&$('trRTime').value&&$('trRTime').value<=$('trTime').value))){m.textContent=L3('موعد العودة يجب أن يكون بعد الاستلام.','Return must be after pick-up.','Dönüş, alıştan sonra olmalı.');return}
+ m.textContent='';_trShown=true;trShow();$('trRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function trInit(){trAcAttach($('trFrom'),$('acTrF'),'f');trAcAttach($('trTo'),$('acTrT'),'t');trI18n()}
+
+/* ---------- مزامنة اللغة والعملة ---------- */
+function p1Labels(){
+ const set=(i,l,p)=>{const e=$(i);e.placeholder=p;document.querySelector(`label[for="${i}"]`).textContent=l};
+ set('fOrigin',L3('ما هي نقطة المغادرة؟','Where from?','Nereden kalkacaksınız?'),L3('من البلد أو المدينة أو المطار','Country, city or airport','Ülke, şehir veya havalimanı'));
+ set('fDest',L3('ما هي وجهة السفر؟','Where to?','Nereye gideceksiniz?'),L3('إلى البلد أو المدينة أو المطار','Country, city or airport','Ülke, şehir veya havalimanı'));
+ ['o','d'].forEach(k=>$('fp'+k).classList.remove('open'));mcNotice();
+}
+function p1Refresh(){
+ p1Labels();htTexts();
+ if($('htCal').classList.contains('open'))htCal();
+ if($('htGuests').classList.contains('open'))htGuests();
+ $('htPop').classList.remove('open');
+ if(HT.last)htShow();
+}
+document.addEventListener('DOMContentLoaded',()=>{fpAttach('o');fpAttach('d');htInit();p1Labels()});
 </script>
 
 <script type="module">
