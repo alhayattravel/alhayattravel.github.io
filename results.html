@@ -36,6 +36,19 @@
  var mk=c==='usd'?'us':'';
  p.set('currency',c.toUpperCase());p.set('locale',l);p.set('language',l);
  if(mk)p.set('market',mk);else p.delete('market');
+ /* رحلات متعددة: الويدجت لا يدعمها، فيستلم مقطعاً واحداً فقط كرحلة ذهاب. المقاطع كلها تُحفظ بعد # حيث لا يقرؤها */
+ var h=new URLSearchParams(location.hash.slice(1)),LEGS=null,LEG=0,hash='';
+ (function(){
+  var v=p.get('legs')||h.get('legs');if(!v)return;
+  var a=v.split(',');if(a.length<2||a.length>5)return;
+  var o=[];for(var i=0;i<a.length;i++){var m=/^([A-Za-z]{3}):([A-Za-z]{3}):(\d{4}-\d{2}-\d{2})$/.exec(a[i]);if(!m)return;o.push({o:m[1].toUpperCase(),d:m[2].toUpperCase(),dep:m[3]})}
+  LEGS=o;LEG=Math.min(o.length,Math.max(1,parseInt(h.get('leg'),10)||1))-1;
+  var x=o[LEG];
+  ['legs','trip','return_date','flightSearch'].forEach(function(k){p.delete(k)});
+  p.set('origin_iata',x.o);p.set('origin_name',x.o);p.set('destination_iata',x.d);p.set('destination_name',x.d);p.set('depart_date',x.dep);
+  p.set('shmarker','758619');p.set('trs','564484');p.set('with_request','true');
+  hash='#legs='+a.join(',')+'&leg='+(LEG+1);
+ })();
  if(/^[A-Za-z]{3}$/.test(p.get('origin_iata')||'')&&!p.get('with_request'))p.set('with_request','true');
  /* الصيغة الرسمية: ORIGIN+ddMM+DEST[+ddMM]+حرف الفئة (c/w/f أو لا شيء للسياحية)+بالغون[أطفال][رضّع] */
  if(!p.get('flightSearch')){try{
@@ -49,14 +62,14 @@
    p.set('flightSearch',fo+fm(fp)+fd+(D8.test(fr)?fm(fr):'')+fc+fn);
   }
  }catch(e){}}
- try{history.replaceState(null,'',location.pathname+'?'+p.toString())}catch(e){}
+ try{history.replaceState(null,'',location.pathname+'?'+p.toString()+hash)}catch(e){}
  var CU=c.toUpperCase();
  window.TPWL_BACKEND_CONFIGURATION={currency:CU,defaultCurrency:CU,locale:l,language:l,defaultLocale:l};
  if(mk)window.TPWL_BACKEND_CONFIGURATION.market=mk;
  /* TPWL_CONFIGURATION هو الاسم الموثّق رسمياً من Travelpayouts لهذا النوع من الودجت؛ نضبطه أيضاً احتياطاً دون حذف القديم */
  window.TPWL_CONFIGURATION={...(window.TPWL_CONFIGURATION||{}),currency:CU,locale:l,language:l};
  if(mk)window.TPWL_CONFIGURATION.market=mk;
- window.__alh={l:l,c:c,mk:mk};
+ window.__alh={l:l,c:c,mk:mk,legs:LEGS,leg:LEG};
  /* مزامنة أي عملة مخزنة من سكريبت العلامة البيضاء مع العملة المختارة قبل تحميله */
  function fit(o,v){return v===v.toLowerCase()?CU.toLowerCase():CU}
  function sync(st){try{
@@ -124,8 +137,13 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .rs-box{margin-top:1.5rem;background:#0a1128;border:1px solid rgba(212,175,55,.45);border-radius:1rem;padding:1rem}
 .rs-box h2{margin:0 0 .75rem;font-size:1rem;font-weight:800;color:#d4af37;line-height:1.6}
 .rs-box iframe{display:block;width:100%;height:600px;border:0;border-radius:.75rem;background:#fff}
-.rs-legs{display:flex;flex-wrap:wrap;gap:.5rem}
-.rs-legs a{background:#d4af37;color:#0a1128;font-weight:800;font-size:.75rem;padding:.55rem .9rem;border-radius:.75rem;text-decoration:none}
+.rs-legs{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.rs-leg{display:grid;gap:.2rem;text-align:start;background:#111a36;color:#fff;border:1px solid rgba(212,175,55,.45);border-radius:.75rem;padding:.65rem .85rem;font-family:inherit;cursor:pointer}
+.rs-leg b{font-size:.7rem;color:#d4af37}
+.rs-leg span{font-size:.82rem;font-weight:700;line-height:1.6}
+.rs-leg small{font-size:.68rem;color:#94a3b8;justify-self:start}
+.rs-leg.on{background:#d4af37;color:#0a1128;border-color:#d4af37}
+.rs-leg.on b,.rs-leg.on small{color:#0a1128}
 .rs-box p{font-size:.75rem;color:#cbd5e1;line-height:1.7;margin:0 0 .75rem}
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}[dir=rtl] *{letter-spacing:0!important}:is(h1,h2,h3,p,li,label){overflow-wrap:anywhere}.bg-clip-text{padding-inline:.15em}</style>
@@ -222,16 +240,23 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var P=new URLSearchParams(location.search);
  var O=(P.get('origin_iata')||'').toUpperCase(),D=(P.get('destination_iata')||'').toUpperCase();
  var valid=/^[A-Z]{3}$/.test(O)&&/^[A-Z]{3}$/.test(D);
- /* رحلات متعددة: legs=ORG:DST:YYYY-MM-DD,... (2 إلى 5 مقاطع، بصيغة مُتحقَّق منها) */
- var LG=(function(){var v=P.get('legs');if(!v)return null;var a=v.split(',');if(a.length<2||a.length>5)return null;var o=[];for(var i=0;i<a.length;i++){var m=/^([A-Za-z]{3}):([A-Za-z]{3}):(\d{4}-\d{2}-\d{2})$/.exec(a[i]);if(!m)return null;o.push({o:m[1].toUpperCase(),d:m[2].toUpperCase(),dep:m[3]})}return o})();
+ /* رحلات متعددة: المقاطع والمقطع النشط جُهّزت في رأس الصفحة */
+ var LG=window.__alh.legs,LEG=window.__alh.leg;
  var LGtxt=LG?[LG[0].o].concat(LG.map(function(l){return l.d})).join(' → '):'';
+ var legsStr=LG?LG.map(function(l){return l.o+':'+l.d+':'+l.dep}).join(','):'';
+ /* رابط البحث كاملاً (مع كل المقاطع) للمفضلة وزر التعديل */
+ function fullSearch(){
+  if(!LG)return location.search;
+  var q=new URLSearchParams(location.search);q.delete('flightSearch');q.set('trip','multi');q.set('legs',legsStr);
+  return '?'+q.toString();
+ }
 
  function go(patch){
   var q=new URLSearchParams(location.search);
   Object.keys(patch).forEach(function(k){q.set(k,patch[k])});
   var cur=(q.get('currency')||'').toLowerCase();
   if(cur==='usd')q.set('market','us');else q.delete('market'); /* مزامنة market مع العملة الفعلية بعد أي تغيير */
-  location.href=location.pathname+'?'+q.toString();
+  location.href=location.pathname+'?'+q.toString()+(LG?'#legs='+legsStr+'&leg='+(LEG+1):'');
  }
 
  /* ترجمة النصوص */
@@ -278,12 +303,12 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  var cn=CN_LBL[cabinKey];
  $('rsRoute').textContent=LG?T('رحلات متعددة: ','Multi-city: ')+LGtxt:on+' ('+O+') '+(ret?'⇄':'→')+' '+dn+' ('+D+')';
  var px=[a1+' '+T('بالغ','adult(s)'),c1?c1+' '+T('طفل','child(ren)'):'',i1?i1+' '+T('رضيع','infant(s)'):''].filter(Boolean).join(', ');
- $('rsMeta').textContent=(LG?LG.map(function(l){return l.dep}).join(' · '):dep+(ret?' → '+ret:''))+' • '+px+' • '+cn+' • '+C.toUpperCase();
+ $('rsMeta').textContent=(LG?LG[0].dep+' → '+LG[LG.length-1].dep:dep+(ret?' → '+ret:''))+' • '+px+' • '+cn+' • '+C.toUpperCase();
  $('rsMeta').dir='auto';
 
  /* المفضلة: حفظ/إزالة هذا البحث (الأسعار تُحدَّث عند فتحه) */
  (function(){
-  var K='alh_favorites',key=location.search;
+  var K='alh_favorites',key=fullSearch();
   function load(){try{var a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
   function idx(a){for(var i=0;i<a.length;i++)if(a[i]&&a[i].url===key)return i;return -1}
   function ui(on){var b=$('rsFav');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');$('rsFavI').className=(on?'fa-solid':'fa-regular')+' fa-heart';$('rsFavT').textContent=on?T('محفوظة في المفضلة','Saved'):T('أضف للمفضلة','Save')}
@@ -306,23 +331,40 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  }catch(err){}})();
 
  /* زر تعديل البحث: يعيد الزائر للرئيسية بحقول معبأة */
- var e=new URLSearchParams(location.search);e.set('edit','1');e.delete('with_request');
+ var e=new URLSearchParams(fullSearch());e.set('edit','1');e.delete('with_request');
  $('rsEdit').href='index.html?'+e.toString()+'#search-engine';
 
- /* رحلات متعددة: زر بحث مستقل لكل رحلة داخل الموقع (بنفس التتبع والعملة واللغة) */
+ /* شريط مقاطع الرحلة المتعددة */
  if(LG)(function(){
-  var box=$('rsLegs'),TCL={economy:'Y',premium:'W',business:'C',first:'F'},FL={economy:'',premium:'w',business:'c',first:'f'};
-  var p=document.createElement('p');
-  p.textContent=L==='ar'?'تنبيه: قد يعرض محرك الشريك وجهة واحدة فقط من الرحلات المتعددة. ابحث عن كل رحلة على حدة من هنا:':L==='tr'?'Uyarı: İş ortağı motoru çoklu uçuşlardan yalnızca birini gösterebilir. Her uçuşu buradan ayrı ayrı arayın:':'Note: the partner engine may show only one of your flights. Search each flight separately here:';
+  var box=$('rsLegs');
+  var note=document.createElement('p');
+  note.textContent=T('رحلتك متعددة الوجهات: تُعرض كل رحلة على حدة كرحلة ذهاب، وتُحجز بشكل منفصل. اختر الرحلة:','Multi-city trip: each flight is shown separately as a one-way and booked on its own. Choose a flight:');
+  if(L==='tr')note.textContent='Çoklu şehir seyahati: her uçuş tek yön olarak ayrı gösterilir ve ayrı rezerve edilir. Uçuş seçin:';
   var w=document.createElement('div');w.className='rs-legs';
+  var names={};
+  function label(c){return names[c]?names[c]+' ('+c+')':c}
   LG.forEach(function(l,i){
-   var q=new URLSearchParams({origin_iata:l.o,destination_iata:l.d,depart_date:l.dep,adults:a1,children:c1,infants:i1,trip_class:TCL[cabinKey],cabin_ui:cabinKey,currency:C.toUpperCase(),locale:L,language:L,with_request:'true'});
-   var n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
-   q.set('flightSearch',l.o+l.dep.slice(8,10)+l.dep.slice(5,7)+l.d+FL[cabinKey]+n);
-   if(C==='usd')q.set('market','us');
-   var a=document.createElement('a');a.href='results.html?'+q.toString();a.textContent=(i+1)+'. '+l.o+' → '+l.d+' · '+l.dep;a.dir='ltr';w.appendChild(a);
+   var b=document.createElement('button');b.type='button';b.className='rs-leg'+(i===LEG?' on':'');
+   if(i===LEG)b.setAttribute('aria-current','true');
+   var t=document.createElement('b'),r=document.createElement('span'),d=document.createElement('small');
+   t.textContent=(L==='ar'?'الرحلة ':L==='tr'?'Uçuş ':'Flight ')+(i+1);d.textContent=l.dep;d.dir='ltr';
+   b.appendChild(t);b.appendChild(r);b.appendChild(d);
+   b.onclick=function(){
+    if(i===LEG)return;
+    var q=new URLSearchParams(location.search);q.delete('flightSearch');q.set('seg',i+1); /* تغيير الرابط يعيد تشغيل الويدجت على المقطع المختار */
+    location.href=location.pathname+'?'+q.toString()+'#legs='+legsStr+'&leg='+(i+1);
+   };
+   w.appendChild(b);
   });
-  box.appendChild(p);box.appendChild(w);box.style.display='block';
+  function paint(){LG.forEach(function(l,i){w.children[i].children[1].textContent=label(l.o)+(L==='ar'?' ← ':' → ')+label(l.d)})}
+  box.appendChild(note);box.appendChild(w);box.style.display='block';paint();
+  var codes={};LG.forEach(function(l){codes[l.o]=1;codes[l.d]=1});
+  Object.keys(codes).forEach(function(c){
+   fetch('https://alhayat-api.alhayattravel395.workers.dev/places?term='+c+'&locale='+(L==='ar'?'ar':'en')).then(function(r){return r.json()}).then(function(a){
+    var x=(a||[]).filter(function(y){return String(y.code).toUpperCase()===c})[0];
+    var n=x&&(x.type==='city'?x.name:x.city_name);if(n){names[c]=n;paint()}
+   }).catch(function(){});
+  });
  })();
 
  /* فنادق Stay22 في مدينة الوصول */
@@ -330,8 +372,8 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   var iso=/^\d{4}-\d{2}-\d{2}$/;
   function plus(d,n){var t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
   var code=D,cin=dep,cout=ret,name=dn;
-  if(LG){ /* آخر وجهة ليست مدينة الانطلاق */
-   var k=LG.length-1;while(k>0&&LG[k].d===LG[0].o)k--;
+  if(LG){ /* وجهة المقطع النشط؛ وإن كانت العودة لمدينة الانطلاق فآخر وجهة قبلها */
+   var k=LG[LEG].d===LG[0].o?LG.length-1:LEG;while(k>0&&LG[k].d===LG[0].o)k--;
    code=LG[k].d;cin=LG[k].dep;cout=LG[k+1]?LG[k+1].dep:'';name=code;
   }
   if(!iso.test(cin))return;
@@ -390,7 +432,6 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
  function wlCode(letter){
   var dm=function(x){return x.slice(8,10)+x.slice(5,7)};
   var n=String(a1);if(c1||i1)n+=c1;if(i1)n+=i1;
-  if(LG){var c=LG[0].o+dm(LG[0].dep)+LG[0].d;for(var k=1;k<LG.length;k++)c+=(LG[k].o===LG[k-1].d?'':LG[k].o)+dm(LG[k].dep)+LG[k].d;return c+letter+n}
   return O+dm(dep)+D+(ret?dm(ret):'')+letter+n;
  }
  ht=setTimeout(function(){
