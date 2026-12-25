@@ -197,6 +197,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   <div id="tpwl-modals"></div>
  </section>
  <section id="rsHotels" class="rs-box" style="display:none"><h2 id="rsHotelsT"></h2><div id="rsHotelsF"></div></section>
+ <section id="rsCars" class="rs-box" style="display:none"><h2 id="rsCarsT"></h2><p id="rsCarsP"></p><div id="rsCarsF"></div></section>
 </main>
 
 <footer class="rs-foot">
@@ -388,6 +389,12 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');if(L==='en'||L==='tr')q.set('ljs',L);f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
+   /* تأجير السيارات في مدينة الوصول (قسم 3: طيران ← فنادق ← سيارة) */
+   var GP={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
+   $('rsCarsT').textContent=L==='ar'?'استأجر سيارتك في '+shown+' بأفضل سعر':L==='tr'?shown+' şehrinde en iyi fiyatla araç kiralayın':'Rent your car in '+shown+' at the best price';
+   $('rsCarsP').textContent=(L==='ar'?'الاستلام: ':L==='tr'?'Teslim alma: ':'Pick-up: ')+shown+' · '+cin+' → '+cout;
+   var cf=document.createElement('iframe');cf.src='https://getrentacar.com/'+(GP[L]||GP.en)+'/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency='+C.toUpperCase();cf.title='Car rental';cf.loading='lazy';cf.style.height='620px';
+   $('rsCarsF').appendChild(cf);$('rsCars').style.display='block';
   });
  })();
 

@@ -30,7 +30,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <title>ALHAYAT TRAVEL (الحياة ترافل) – Compare Cheap Flights, Hotels &amp; Cars</title>
-<meta name="description" content="ALHAYAT TRAVEL is a free travel price-comparison site. Compare cheap flights from hundreds of airlines and agents, plus hotels, car rental and airport transfers, in Arabic, English and Turkish.">
+<meta name="description" content="ALHAYAT TRAVEL is a free travel price-comparison site. Compare cheap flights from hundreds of airlines and agents, plus hotels and car rental, in Arabic, English and Turkish.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script type="application/ld+json">
@@ -391,12 +391,11 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
    <div class="bx !p-3"><p class="text-xs text-slate-200 italic" data-ar="&quot;استثمر في رحلاتك، فالذكريات هي الكنز الوحيد الذي لا ينتهي.&quot;" data-en="&quot;Invest in your travels, memories are the only treasure that never ends.&quot;">"Invest in your travels, memories are the only treasure that never ends."</p></div>
   </div>
  </div>
- <div class="grid grid-cols-3 gap-2 md:gap-3 mb-6">
+ <div class="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3 mb-6">
   <button onclick="navigateToTab('flights',0)" id="mainTabBtn0" class="tab-btn active flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-300 font-bold shadow-lg"><i class="fa-solid fa-plane text-xl md:text-2xl text-sky-400"></i><span class="text-xs md:text-sm" data-ar="رحلات" data-en="Flights">Flights</span></button>
   <button onclick="navigateToTab('hotels',1)" id="mainTabBtn1" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-bed text-xl md:text-2xl text-amber-400"></i><span class="text-xs md:text-sm" data-ar="أماكن إقامة" data-en="Hotels">Hotels</span></button>
-  <button onclick="navigateToTab('cars',2)" id="mainTabBtn2" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-car text-xl md:text-2xl text-emerald-400"></i><span class="text-xs md:text-sm" data-ar="السيارات" data-en="Cars">Cars</span></button>
+  <button onclick="navigateToTab('cars',2)" id="mainTabBtn2" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-car text-xl md:text-2xl text-emerald-400"></i><span class="text-xs md:text-sm" data-ar="تأجير السيارات" data-en="Car Rental">Car Rental</span></button>
   <button onclick="navigateToTab('esim',3)" id="mainTabBtn3" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-sim-card text-xl md:text-2xl" style="color:#a78bfa"></i><span class="text-xs md:text-sm" data-ar="شرائح إنترنت" data-en="eSIM">eSIM</span></button>
-  <button onclick="navigateToTab('transfers',4)" id="mainTabBtn4" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-van-shuttle text-xl md:text-2xl" style="color:#fb923c"></i><span class="text-xs md:text-sm" data-ar="توصيل مطار" data-en="Transfers">Transfers</span></button>
   <button onclick="navigateToTab('tours',5)" id="mainTabBtn5" class="tab-btn flex flex-col items-center gap-1.5 py-4 px-2 rounded-2xl bg-brand-card border border-slate-800 text-slate-400 font-bold shadow-lg"><i class="fa-solid fa-ticket text-xl md:text-2xl" style="color:#f472b6"></i><span class="text-xs md:text-sm" data-ar="جولات وتذاكر" data-en="Tours">Tours</span></button>
  </div>
  <section class="mb-8"><div class="flex items-center justify-between mb-3"><h3 class="text-sm md:text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-compass text-amber-400"></i><span data-ar="وجهات مميزة" data-en="Featured Destinations">Featured Destinations</span></h3><button onclick="navigateTo('explore')" class="text-xs text-sky-400 font-bold underline" data-ar="عرض الكل" data-en="See all">See all</button></div><div id="featuredStrip" class="strip flex gap-3 overflow-x-auto pb-2 snap-x"></div></section>
@@ -513,11 +512,14 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
  <div id="htRes" class="al-frame"></div>
 </div>
 
-<!-- CARS -->
+<!-- CARS (تأجير السيارات والمركبات — قسم واحد موحّد) -->
 <div id="page-cars" class="page-view">
- <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car" style="color:#34d399"></i><span data-ar="محرك بحث تأجير السيارات" data-en="Car Rental Search Engine">Car Rental Search Engine</span></h3>
- <p class="tp-sub" data-ar="قارن أسعار تأجير السيارات في آلاف الوجهات واحجز بأفضل سعر" data-en="Compare car rental prices in thousands of destinations and book at the best rate">Compare car rental prices in thousands of destinations and book at the best rate</p>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-cars" class="tp-box tp-light" data-tp-widget="cars"></div></div>
+ <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير السيارات والمركبات" data-en="Car &amp; Vehicle Rental">Car &amp; Vehicle Rental</span></h3>
+ <p class="tp-sub" data-ar="قارن عروض السيارات والدراجات النارية والمركبات في وجهتك" data-en="Compare cars, motorcycles and other vehicles at your destination">Compare cars, motorcycles and other vehicles at your destination</p>
+ <div class="grc-card shadow-2xl">
+  <div id="grcFrame"></div>
+  <a id="grcAlt" class="al-alt" target="_blank" rel="noopener sponsored" data-ar="لا يظهر المحرك؟ افتحه في نافذة جديدة" data-en="Engine not showing? Open it in a new window">Engine not showing? Open it in a new window</a>
+ </div>
 </div>
 
 <!-- ESIM -->
@@ -525,16 +527,6 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-sim-card" style="color:#a78bfa"></i><span data-ar="شرائح الإنترنت (eSIM) للسفر" data-en="Travel eSIM Data Plans">Travel eSIM Data Plans</span></h3>
  <p class="tp-sub" data-ar="تصفّح بإنترنت سريع في وجهتك دون شريحة محلية" data-en="Stay online at your destination without a local SIM">Stay online at your destination without a local SIM</p>
  <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-esim" class="tp-box" data-tp-widget="esim"></div></div>
-</div>
-
-<!-- TRANSFERS -->
-<div id="page-transfers" class="page-view">
- <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير سيارات ومركبات حول العالم" data-en="Car &amp; Vehicle Rentals Worldwide">Car &amp; Vehicle Rentals Worldwide</span></h3>
- <p class="tp-sub" data-ar="قارن عروض السيارات والدراجات النارية والمركبات في وجهتك" data-en="Compare cars, motorcycles and other vehicles at your destination">Compare cars, motorcycles and other vehicles at your destination</p>
- <div class="grc-card shadow-2xl">
-  <div id="grcFrame"></div>
-  <a id="grcAlt" class="al-alt" target="_blank" rel="noopener sponsored" data-ar="لا يظهر المحرك؟ افتحه في نافذة جديدة" data-en="Engine not showing? Open it in a new window">Engine not showing? Open it in a new window</a>
- </div>
 </div>
 
 <!-- TOURS -->
@@ -816,7 +808,7 @@ function realLinks(){
  document.querySelectorAll('a[data-lp]').forEach(a=>a.href=`/${L}/${a.dataset.lp}/`);
  document.querySelectorAll('a[data-fr]').forEach(a=>a.href=a.dataset.fr?`/${L}/flights/${a.dataset.fr}/`:`/${L}/flights/`);
 }
-const _WPAGES=['hotels','cars','transfers','tours','esim','flights','deals'];
+const _WPAGES=['hotels','cars','tours','esim','flights','deals'];
 function navigateTo(id,add=true,scrollTop=true){
  const t=$('page-'+id);if(!t)return;
  const prev=document.querySelector('.page-view.active-page'),prevId=prev?prev.id.replace('page-',''):'';
@@ -828,7 +820,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(id==='destinations')lazyWidgets(id);
  if(id==='drops'&&window.startOffers)startOffers();
  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active-page'));
- t.classList.add('active-page');tpMount();if(id==='transfers')grcMount();
+ t.classList.add('active-page');tpMount();if(id==='cars')grcMount();
  if(add&&historyStack[historyStack.length-1]!==id)historyStack.push(id);
  $('brandLogoContainer').style.display=id==='home'?'flex':'none';
  $('backButtonContainer').classList.toggle('hidden',id==='home');
@@ -838,7 +830,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(scrollTop)window.scrollTo({top:0}); /* يُعطَّل من fillSearch() حتى لا يتعارض مع التمرير السلس إلى مربع البحث */
 }
 function goBack(){if(historyStack.length>1){historyStack.pop();navigateTo(historyStack[historyStack.length-1],false)}else navigateTo('home',false)}
-function navigateToTab(page,i){for(let k=0;k<6;k++)$('mainTabBtn'+k).classList.toggle('active',k===i);navigateTo(page)}
+function navigateToTab(page,i){for(let k=0;k<6;k++){const e=$('mainTabBtn'+k);if(e)e.classList.toggle('active',k===i)};navigateTo(page)}
 function handleAccountNavClick(){currentUserGlobal?navigateTo('account-main'):openModal('loginModal')}
 function updateBottomIndicator(i){
  currentActiveNavIndex=i;
@@ -1969,7 +1961,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  {const sl=localStorage.getItem('alh_lang');if(sl==='ar'||sl==='tr')switchLanguage(sl);else authUI();}
  updateBottomIndicator(0);
  bootFromUrl();
- try{const g=new URLSearchParams(location.search).get('go');if(['flights','hotels','cars','esim','transfers','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
+ try{let g=new URLSearchParams(location.search).get('go');if(g==='transfers')g='cars';if(['flights','hotels','cars','esim','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
 });
 </script>
 
@@ -2122,7 +2114,7 @@ const GRC_PATH={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
 const grcUrl=()=>`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency=${curCode().toUpperCase()}`;
 /* يُحمَّل الإطار عند فتح القسم فقط، ويُعاد عند تغيّر اللغة أو العملة */
 function grcMount(){
- if(!$('page-transfers').classList.contains('active-page'))return;
+ if(!$('page-cars').classList.contains('active-page'))return;
  const src=grcUrl(),box=$('grcFrame'),f=box.querySelector('iframe');
  $('grcAlt').href=src;
  if(!f||f.src!==src)frame(box,src,620,'GetRentacar');
