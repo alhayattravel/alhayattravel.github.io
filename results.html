@@ -393,12 +393,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    var GP={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
    $('rsCarsT').textContent=L==='ar'?'استأجر سيارتك في '+shown+' بأفضل سعر':L==='tr'?shown+' şehrinde en iyi fiyatla araç kiralayın':'Rent your car in '+shown+' at the best price';
    $('rsCarsP').textContent=(L==='ar'?'الاستلام: ':L==='tr'?'Teslim alma: ':'Pick-up: ')+shown+' · '+cin+' → '+cout;
-   var gd=function(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return m?m[3]+'.'+m[2]+'.'+m[1]:''};
-   var cu=new URL('https://getrentacar.com/'+(GP[L]||GP.en)+'/widget');
-   cu.searchParams.set('widget_id','40');cu.searchParams.set('track_id','4163c9ea20d549248fe6c3d0b-758619');cu.searchParams.set('currency',C.toUpperCase());
-   /* المدينة وتواريخ الرحلة تُمرَّر مباشرة لإطار السيارات */
-   cu.searchParams.set('pickup[location]',addr);cu.searchParams.set('pickup[date]',gd(cin));cu.searchParams.set('return[date]',gd(cout));
-   var cf=document.createElement('iframe');cf.src=cu.toString();cf.title='Car rental';cf.loading='lazy';cf.style.height='720px';
+   var cf=document.createElement('iframe');cf.src='https://getrentacar.com/'+(GP[L]||GP.en)+'/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency='+C.toUpperCase();cf.title='Car rental';cf.loading='lazy';cf.style.height='620px';
    $('rsCarsF').appendChild(cf);$('rsCars').style.display='block';
   });
  })();
