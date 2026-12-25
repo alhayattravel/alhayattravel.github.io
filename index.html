@@ -516,10 +516,18 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-cars" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير السيارات والمركبات" data-en="Car &amp; Vehicle Rental">Car &amp; Vehicle Rental</span></h3>
  <p class="tp-sub" data-ar="قارن عروض السيارات والدراجات النارية والمركبات في وجهتك" data-en="Compare cars, motorcycles and other vehicles at your destination">Compare cars, motorcycles and other vehicles at your destination</p>
- <div class="grc-card shadow-2xl">
-  <div id="grcFrame"></div>
-  <a id="grcAlt" class="al-alt" target="_blank" rel="noopener sponsored" data-ar="لا يظهر المحرك؟ افتحه في نافذة جديدة" data-en="Engine not showing? Open it in a new window">Engine not showing? Open it in a new window</a>
+ <div class="al-card shadow-2xl">
+  <form id="crForm" class="al-form" onsubmit="event.preventDefault();crSearch()" novalidate autocomplete="off">
+   <div class="ac-wrap al-field"><label class="lb" for="crCity" data-ar="مدينة أو مطار الاستلام" data-en="Pick-up city or airport">Pick-up city or airport</label><input id="crCity" class="in" style="padding-inline-start:2.6rem" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCr"><div id="acCr" class="ac-list" role="listbox"></div><svg class="al-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+   <div class="al-2">
+    <div><label class="lb" for="crFrom" data-ar="تاريخ الاستلام" data-en="Pick-up date">Pick-up date</label><input id="crFrom" class="in" type="date"></div>
+    <div><label class="lb" for="crTo" data-ar="تاريخ التسليم" data-en="Return date">Return date</label><input id="crTo" class="in" type="date"></div>
+   </div>
+   <p id="crMsg" class="al-msg" aria-live="polite"></p>
+   <button type="submit" class="al-gold"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث عن سيارة" data-en="Search cars">Search cars</span></button>
+  </form>
  </div>
+ <div id="crRes" class="al-frame"></div>
 </div>
 
 <!-- ESIM -->
@@ -2111,14 +2119,40 @@ function htInit(){
 
 /* ---------- تأجير المركبات (GetRentacar) ---------- */
 const GRC_PATH={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
-const grcUrl=()=>`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency=${curCode().toUpperCase()}`;
-/* يُحمَّل الإطار عند فتح القسم فقط، ويُعاد عند تغيّر اللغة أو العملة */
-function grcMount(){
- if(!$('page-cars').classList.contains('active-page'))return;
- const src=grcUrl(),box=$('grcFrame'),f=box.querySelector('iframe');
- $('grcAlt').href=src;
- if(!f||f.src!==src)frame(box,src,620,'GetRentacar');
+const GRC_TRACK='4163c9ea20d549248fe6c3d0b-758619';
+const grcFmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}.${m[2]}.${m[1]}`:''};
+/* رابط إطار GetRentacar: اللغة والعملة دائماً، والمدينة والتواريخ عند توفرها (pickup[location] / pickup[date] / return[date] بصيغة DD.MM.YYYY) */
+function grcUrl(o){
+ const u=new URL(`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget`);
+ u.searchParams.set('widget_id','40');u.searchParams.set('track_id',GRC_TRACK);u.searchParams.set('currency',curCode().toUpperCase());
+ if(o&&o.city){u.searchParams.set('pickup[location]',o.city);u.searchParams.set('pickup[date]',grcFmt(o.from));u.searchParams.set('return[date]',grcFmt(o.to))}
+ return u.toString();
 }
+const CR={last:null};
+function crShow(){
+ if(!CR.last)return;
+ const src=grcUrl(CR.last),box=$('crRes'),f=box.querySelector('iframe');
+ if(f&&f.src===src)return;
+ frame(box,src,720,'Car rental');
+ const a=document.createElement('a');a.className='al-alt';a.target='_blank';a.rel='noopener sponsored';a.href=src;a.textContent=T('لا تظهر السيارات؟ افتح النتائج في نافذة جديدة','Cars not showing? Open the results in a new window');box.appendChild(a);
+}
+function crSearch(){
+ const m=$('crMsg'),inp=$('crCity'),sel=_sel.cr,city=(sel&&sel.name)||inp.value.replace(/\s*\([A-Za-z]{3}\)\s*$/,'').trim();
+ const from=$('crFrom').value,to=$('crTo').value,today=new Date().toISOString().slice(0,10);
+ m.textContent='';
+ if(city.length<2){m.textContent=T('اختر مدينة أو مطار الاستلام','Choose a pick-up city or airport');inp.focus();return}
+ if(!from||from<today){m.textContent=T('اختر تاريخ استلام صحيحًا','Choose a valid pick-up date');$('crFrom').focus();return}
+ if(!to||to<=from){m.textContent=T('تاريخ التسليم يجب أن يكون بعد الاستلام','The return date must be after pick-up');$('crTo').focus();return}
+ CR.last={city,from,to};crShow();$('crRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function crInit(){
+ const i=$('crCity');if(!i||i._ok)return;i._ok=1;
+ acAttach(i,$('acCr'),'cr');
+ const t=new Date().toISOString().slice(0,10);$('crFrom').min=t;$('crTo').min=t;
+ $('crFrom').addEventListener('change',()=>{const f=$('crFrom').value;if(f){$('crTo').min=f;if(!$('crTo').value||$('crTo').value<=f){const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('crTo').value=d.toISOString().slice(0,10)}}});
+}
+/* يُحمَّل الإطار بعد البحث فقط، ويُعاد عند تغيّر اللغة أو العملة */
+function grcMount(){crInit();if(!$('page-cars').classList.contains('active-page'))return;crShow()}
 
 /* ---------- مزامنة اللغة والعملة ---------- */
 function p1Labels(){
