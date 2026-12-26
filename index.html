@@ -291,6 +291,67 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .mc.ch{border-color:#22c55e}
 .mc em{position:absolute;inset-inline:0;bottom:0;background:#16a34a;color:#fff;font-style:normal;font-size:.66rem;font-weight:800;text-align:center;padding:.22rem 0}
 .mc:disabled{opacity:.35;cursor:not-allowed}
+
+/* ===== وجهات شهيرة + رحلات نهاية الأسبوع ===== */
+.pd,.wk{margin-bottom:1.5rem}
+.pd{background:#0a1128;border:1px solid rgba(212,175,55,.25);border-radius:1.25rem;padding:1rem}
+.pd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin-bottom:.9rem}
+.pd-title{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;font-weight:900;color:#fff;margin:0}
+.pd-title i{color:#d4af37}
+.pd-from{display:flex;align-items:center;gap:.35rem;margin-top:.3rem;font-size:.8rem;color:#94a3b8}
+.pd-sel{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-bottom:1.5px dashed #d4af37;color:#d4af37;font-weight:800;font-size:.85rem;padding:.1rem 1.1rem .1rem .1rem;cursor:pointer;max-width:11rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d4af37' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .1rem center}
+[dir=rtl] .pd-sel{padding:.1rem .1rem .1rem 1.1rem;background-position:left .1rem center}
+.pd-sel option{background:#0a1128;color:#fff}
+.pd-row{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem;scrollbar-width:none}
+.pd-row::-webkit-scrollbar{display:none}
+@media(min-width:768px){.pd-row{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}}
+.pd-card,.pd-sk{position:relative;flex:none;width:9.2rem;aspect-ratio:1/1;border-radius:1.1rem;overflow:hidden;scroll-snap-align:start;background:#111a36}
+@media(min-width:768px){.pd-card,.pd-sk{width:auto}}
+.pd-card{border:1px solid rgba(255,255,255,.08);padding:0;text-align:start;cursor:pointer;transition:transform .2s,border-color .2s}
+.pd-card:hover,.pd-card:focus-visible{transform:translateY(-3px);border-color:#d4af37;outline:0}
+.pd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd-card .pd-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,9,24,.92) 0%,rgba(5,9,24,.25) 55%,transparent 100%)}
+.pd-info{position:absolute;inset-inline:.65rem;bottom:.6rem;color:#fff}
+.pd-info b{display:block;font-size:.95rem;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-info small{display:block;font-size:.66rem;color:#cbd5e1;margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-pr{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:800;color:#0a1128;background:#d4af37;border-radius:999px;padding:.15rem .55rem;max-width:100%}
+.pd-pr i{font-size:.62rem}
+[dir=rtl] .pd-pr i{transform:scaleX(-1)}
+.pd-sk{border:1px solid rgba(255,255,255,.06);background:linear-gradient(110deg,#111a36 30%,#1b2750 50%,#111a36 70%);background-size:200% 100%;animation:pdsh 1.3s linear infinite}
+@keyframes pdsh{to{background-position:-200% 0}}
+.pd-empty{padding:1.2rem .5rem;font-size:.8rem;color:#94a3b8;text-align:center;width:100%}
+.pd-all{display:block;width:100%;margin-top:.9rem;padding:.8rem;border-radius:.9rem;border:1.5px solid #d4af37;color:#d4af37;background:rgba(212,175,55,.06);font-weight:800;font-size:.85rem;cursor:pointer}
+.pd-all:hover{background:#d4af37;color:#0a1128}
+.pdm{position:fixed;inset:0;z-index:8000;display:none;align-items:flex-end;justify-content:center;background:rgba(3,6,18,.78);backdrop-filter:blur(3px)}
+.pdm.open{display:flex}
+.pdm-box{width:100%;height:94%;display:flex;flex-direction:column;background:#0a1128;color:#fff;border-radius:1.25rem 1.25rem 0 0;border:1px solid #26335f;overflow:hidden}
+@media(min-width:768px){.pdm{align-items:center}.pdm-box{width:62rem;max-width:94vw;height:auto;max-height:88vh;border-radius:1.25rem}}
+.pdm-h{display:flex;align-items:center;gap:.6rem;padding:1rem}
+.pdm-h h3{flex:1;margin:0;font-size:1.05rem;font-weight:900}
+.pdm-x{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid #26335f;background:#0d1633;color:#cbd5e1}
+.pdm-g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;padding:0 1rem 1.2rem;-webkit-overflow-scrolling:touch}
+@media(min-width:640px){.pdm-g{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.pdm-g{grid-template-columns:repeat(6,1fr)}}
+.pdm-g .pd-card,.pdm-g .pd-sk{width:auto}
+.wk{background:linear-gradient(145deg,#0a1128 0%,#14204a 100%);border:1px solid rgba(212,175,55,.45);border-radius:1.25rem;padding:1rem;box-shadow:0 18px 40px -22px rgba(212,175,55,.45)}
+.wk-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.wk-ic{flex:none;width:2.6rem;height:2.6rem;border-radius:.8rem;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#d4af37;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.wk-head h3{margin:0;font-size:1.05rem;font-weight:900;color:#fff}
+.wk-head p{margin:.1rem 0 0;font-size:.75rem;color:#cbd5e1}
+.wk-card{display:flex;gap:.8rem;align-items:stretch;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:1rem;overflow:hidden}
+.wk-img{position:relative;flex:none;width:38%;min-height:9.5rem;background:#111a36}
+.wk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk-body{flex:1;min-width:0;padding:.8rem .8rem .8rem 0;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+[dir=rtl] .wk-body{padding:.8rem 0 .8rem .8rem}
+.wk-badge{align-self:flex-start;font-size:.64rem;font-weight:800;color:#0a1128;background:#d4af37;border-radius:999px;padding:.12rem .6rem}
+.wk-route{font-size:1.05rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-date{font-size:.72rem;color:#94a3b8}
+.wk-price{font-size:1.3rem;font-weight:900;color:#d4af37;line-height:1.2}
+.wk-act{display:flex;gap:.6rem;margin-top:.9rem}
+.wk-btn{flex:1;padding:.85rem;border-radius:.9rem;background:linear-gradient(135deg,#e8c95a,#d4af37);color:#0a1128;font-weight:900;font-size:.9rem;border:0;cursor:pointer;box-shadow:0 10px 24px -12px rgba(212,175,55,.8)}
+.wk-btn:hover{filter:brightness(1.06)}
+.wk-alt{flex:none;padding:.85rem 1rem;border-radius:.9rem;border:1.5px solid #d4af37;background:transparent;color:#d4af37;font-weight:800;font-size:.8rem;cursor:pointer}
+.wk-alt[hidden]{display:none}
 </style>
 <style>
 /* ===== Phase 1: flights / hotels / transfers ===== */
@@ -404,13 +465,20 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   <button onclick="navigateTo('destinations')" class="c hover:border-sky-500/50 p-4 rounded-2xl flex items-center gap-3 text-start"><div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-globe"></i></div><div><h4 class="text-sm font-bold text-white" data-ar="استكشف جميع الوجهات" data-en="Explore All Destinations">Explore All Destinations</h4><p class="text-[11px] text-slate-400 mt-0.5" data-ar="الوجهات الأكثر شعبية وبحثاً" data-en="Most popular and searched destinations">Most popular and searched destinations</p></div></button>
  </div>
  <div class="c rounded-2xl p-4 mb-6"><div class="flex items-center gap-2 mb-3 text-xs font-bold text-slate-300"><i class="fa-solid fa-clock-rotate-left text-sky-400"></i><span data-ar="تابع من حيث توقفت" data-en="Continue where you left off">Continue where you left off</span></div><div id="continueContainer" class="text-xs text-slate-300 text-center py-4 bg-slate-900/50 rounded-xl border border-slate-800"></div></div>
-<section id="dealsSec" class="c rounded-2xl p-4 mb-6" aria-labelledby="dealsTitle">
- <div class="dl-head"><div>
-  <h3 id="dealsTitle" class="dl-title"><i class="fa-solid fa-fire"></i><span data-ar="عروض الطيران المميزة" data-en="Featured Flight Deals">Featured Flight Deals</span></h3>
-  <p class="dl-sub" data-ar="أحدث عروض الرحلات المتاحة الآن" data-en="The latest flight offers available now">The latest flight offers available now</p>
+<section id="pdSec" class="pd" aria-labelledby="pdTitle">
+ <div class="pd-head"><div>
+  <h3 id="pdTitle" class="pd-title"><i class="fa-solid fa-earth-americas"></i><span id="pdTitleT"></span></h3>
+  <div class="pd-from"><label for="pdOrigin" id="pdFromT"></label> <select id="pdOrigin" class="pd-sel"></select></div>
  </div></div>
- <div id="dealsHome" class="dl-widget" data-deals-widget="lazy" data-limit="4"></div>
+ <div id="pdRow" class="pd-row" aria-live="polite"></div>
+ <button type="button" id="pdAll" class="pd-all"></button>
 </section>
+<section id="wkSec" class="wk" aria-labelledby="wkTitle" hidden>
+ <div class="wk-head"><span class="wk-ic"><i class="fa-solid fa-suitcase-rolling"></i></span><div><h3 id="wkTitle"></h3><p id="wkSub"></p></div></div>
+ <div id="wkCard"></div>
+ <div class="wk-act"><button type="button" id="wkGo" class="wk-btn"></button><button type="button" id="wkNext" class="wk-alt" hidden></button></div>
+</section>
+<div id="pdModal" class="pdm" role="dialog" aria-modal="true" aria-labelledby="pdmT"><div class="pdm-box"><div class="pdm-h"><h3 id="pdmT"></h3><button type="button" class="pdm-x" id="pdmX"><i class="fa-solid fa-xmark"></i></button></div><div id="pdmG" class="pdm-g"></div></div></div>
 <div class="c rounded-2xl p-5 mt-8" id="howItWorks"><h3 class="text-sm font-black text-white text-center mb-4" data-ar="كيف يعمل ALHAYAT TRAVEL" data-en="How ALHAYAT TRAVEL works">How ALHAYAT TRAVEL works</h3>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center">
 <div class="bx !p-4"><div class="w-10 h-10 mx-auto mb-2 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center"><i class="fa-solid fa-magnifying-glass"></i></div><b class="block text-white text-xs mb-1" data-ar="قارن" data-en="Compare">Compare</b><p class="text-[11px] text-slate-400 leading-5" data-ar="نعرض لك أسعار مئات شركات الطيران والوكلاء في مكان واحد" data-en="See prices from hundreds of airlines and travel agents in one place">See prices from hundreds of airlines and travel agents in one place</p></div>
@@ -516,10 +584,18 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-cars" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير السيارات والمركبات" data-en="Car &amp; Vehicle Rental">Car &amp; Vehicle Rental</span></h3>
  <p class="tp-sub" data-ar="قارن عروض السيارات والدراجات النارية والمركبات في وجهتك" data-en="Compare cars, motorcycles and other vehicles at your destination">Compare cars, motorcycles and other vehicles at your destination</p>
- <div class="grc-card shadow-2xl">
-  <div id="grcFrame"></div>
-  <a id="grcAlt" class="al-alt" target="_blank" rel="noopener sponsored" data-ar="لا يظهر المحرك؟ افتحه في نافذة جديدة" data-en="Engine not showing? Open it in a new window">Engine not showing? Open it in a new window</a>
+ <div class="al-card shadow-2xl">
+  <form id="crForm" class="al-form" onsubmit="event.preventDefault();crSearch()" novalidate autocomplete="off">
+   <div class="ac-wrap al-field"><label class="lb" for="crCity" data-ar="مدينة أو مطار الاستلام" data-en="Pick-up city or airport">Pick-up city or airport</label><input id="crCity" class="in" style="padding-inline-start:2.6rem" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCr"><div id="acCr" class="ac-list" role="listbox"></div><svg class="al-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+   <div class="al-2">
+    <div><label class="lb" for="crFrom" data-ar="تاريخ الاستلام" data-en="Pick-up date">Pick-up date</label><input id="crFrom" class="in" type="date"></div>
+    <div><label class="lb" for="crTo" data-ar="تاريخ التسليم" data-en="Return date">Return date</label><input id="crTo" class="in" type="date"></div>
+   </div>
+   <p id="crMsg" class="al-msg" aria-live="polite"></p>
+   <button type="submit" class="al-gold"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث عن سيارة" data-en="Search cars">Search cars</span></button>
+  </form>
  </div>
+ <div id="crRes" class="al-frame"></div>
 </div>
 
 <!-- ESIM -->
@@ -795,7 +871,7 @@ function switchLanguage(lang){
  const ls=$('langSel');if(ls)ls.value=lang;
  document.querySelectorAll('[data-ar]').forEach(el=>{let t=el.getAttribute('data-'+(lang==='tr'?'en':lang));if(lang==='tr'&&t)t=TRD[t]||t;if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');
- authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();paxUI();clsUI();dtShow();curUI();grcMount();realLinks();
+ authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();if(window.pdRefresh)pdRefresh();if(window.pdRefresh)pdRefresh();paxUI();clsUI();dtShow();curUI();grcMount();realLinks();
  if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
@@ -1383,6 +1459,175 @@ function clsToggle(force){
 function clsPick(v){$('fCls').value=v;clsUI();clsToggle(false)}
 document.addEventListener('click',e=>{const w=$('clsWrap');if(w&&!w.contains(e.target))clsToggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){clsToggle(false);curToggle(false)}});
+
+/* ===== وجهات شهيرة + رحلات نهاية الأسبوع (بيانات حية من الـ Worker: /calendar و /flights، بلا أي سعر ثابت) ===== */
+const PL3=(ar,en,tr)=>currentLang==='ar'?ar:currentLang==='tr'?tr:en;
+const PD_OR=[['DXB','دبي','Dubai','Dubai'],['AUH','أبوظبي','Abu Dhabi','Abu Dabi'],['SHJ','الشارقة','Sharjah','Şarika'],['RUH','الرياض','Riyadh','Riyad'],['JED','جدة','Jeddah','Cidde'],['CAI','القاهرة','Cairo','Kahire'],['IST','إسطنبول','Istanbul','İstanbul'],['KWI','الكويت','Kuwait City','Kuveyt'],['DOH','الدوحة','Doha','Doha'],['LON','لندن','London','Londra']];
+/* [code, wiki, مدينة ar/en/tr, دولة ar/en/tr] */
+const PD_DS=[
+['IST','Istanbul','إسطنبول','Istanbul','İstanbul','تركيا','Türkiye','Türkiye'],
+['AYT','Antalya','أنطاليا','Antalya','Antalya','تركيا','Türkiye','Türkiye'],
+['BKK','Bangkok','بانكوك','Bangkok','Bangkok','تايلاند','Thailand','Tayland'],
+['TBS','Tbilisi','تبليسي','Tbilisi','Tiflis','جورجيا','Georgia','Gürcistan'],
+['BAK','Baku','باكو','Baku','Bakü','أذربيجان','Azerbaijan','Azerbaycan'],
+['CAI','Cairo','القاهرة','Cairo','Kahire','مصر','Egypt','Mısır'],
+['BCN','Barcelona','برشلونة','Barcelona','Barselona','إسبانيا','Spain','İspanya'],
+['LON','London','لندن','London','Londra','بريطانيا','United Kingdom','Birleşik Krallık'],
+['KUL','Kuala_Lumpur','كوالالمبور','Kuala Lumpur','Kuala Lumpur','ماليزيا','Malaysia','Malezya'],
+['SSH','Sharm_El_Sheikh','شرم الشيخ','Sharm El Sheikh','Şarm El-Şeyh','مصر','Egypt','Mısır'],
+['ROM','Rome','روما','Rome','Roma','إيطاليا','Italy','İtalya'],
+['BER','Berlin','برلين','Berlin','Berlin','ألمانيا','Germany','Almanya'],
+['SJJ','Sarajevo','سراييفو','Sarajevo','Saraybosna','البوسنة','Bosnia','Bosna Hersek'],
+['CMN','Casablanca','الدار البيضاء','Casablanca','Kazablanka','المغرب','Morocco','Fas'],
+['DEL','Delhi','دلهي','Delhi','Delhi','الهند','India','Hindistan'],
+['MLE','Malé','ماليه','Malé','Malé','المالديف','Maldives','Maldivler'],
+['PAR','Paris','باريس','Paris','Paris','فرنسا','France','Fransa'],
+['ATH','Athens','أثينا','Athens','Atina','اليونان','Greece','Yunanistan'],
+['AMM','Amman','عمّان','Amman','Amman','الأردن','Jordan','Ürdün'],
+['TAS','Tashkent','طشقند','Tashkent','Taşkent','أوزبكستان','Uzbekistan','Özbekistan'],
+['MCT','Muscat,_Oman','مسقط','Muscat','Maskat','عُمان','Oman','Umman'],
+['JED','Jeddah','جدة','Jeddah','Cidde','السعودية','Saudi Arabia','Suudi Arabistan'],
+['RAK','Marrakesh','مراكش','Marrakech','Marakeş','المغرب','Morocco','Fas'],
+['DXB','Dubai','دبي','Dubai','Dubai','الإمارات','UAE','BAE']
+];
+const WK_POOL=['AYT','TBS','BAK','IST','CAI','SSH','AMM','MCT','TAS','JED','BAH','DOH','SJJ'];
+const WK_EXTRA={BAH:['Manama','المنامة','Manama','Manama','البحرين','Bahrain','Bahreyn'],DOH:['Doha','الدوحة','Doha','Doha','قطر','Qatar','Katar']};
+const PD={o:'DXB',seq:0,mem:new Map(),wk:[],wi:0};
+try{const v=localStorage.getItem('alh_pd_o');if(v&&PD_OR.some(x=>x[0]===v))PD.o=v}catch{}
+const pdLi=()=>currentLang==='ar'?0:currentLang==='tr'?2:1;
+const pdOr=c=>PD_OR.find(x=>x[0]===c)||[c,c,c,c];
+const pdOrName=c=>pdOr(c)[1+pdLi()];
+function pdDs(c){const d=PD_DS.find(x=>x[0]===c);if(d)return d;const e=WK_EXTRA[c];return e?[c,e[0],e[1],e[2],e[3],e[4],e[5],e[6]]:[c,c,c,c,c,'','','']}
+const pdCity=d=>d[2+pdLi()],pdCtry=d=>d[5+pdLi()];
+const pdIso=d=>d.toISOString().slice(0,10);
+const pdMoney=v=>new Intl.NumberFormat('en',{maximumFractionDigits:0}).format(Math.round(v));
+function pdFrom(price){
+ const cu=curCode().toUpperCase(),n=pdMoney(price);
+ return currentLang==='ar'?`ابتداءً من ${n} ${cu}`:currentLang==='tr'?`${n} ${cu}'den başlayan`:`from ${cu} ${n}`;
+}
+function pdSS(k,v){try{if(v===undefined){const r=JSON.parse(sessionStorage.getItem(k)||'null');return r&&Date.now()-r.t<18e5?r.v:undefined}sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v}))}catch{}}
+async function pdPool(items,n,fn){const out=new Array(items.length);let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;out[k]=await fn(items[k],k)}}));return out}
+/* أرخص يوم قادم لوجهة: يسأل /calendar للشهر الحالي ثم التالي؛ بلا بيانات = لا بطاقة */
+async function pdCheapest(o,d){
+ const cur=curCode(),key=`pd|${o}|${d}|${cur}`;
+ if(PD.mem.has(key))return PD.mem.get(key);
+ const c=pdSS(key);if(c!==undefined){PD.mem.set(key,c);return c}
+ const t=new Date(),today=pdIso(t),months=[0,1].map(k=>{const x=new Date(t.getFullYear(),t.getMonth()+k,1);return `${x.getFullYear()}-${pad2(x.getMonth()+1)}`});
+ let best=null,failed=true;
+ for(const ym of months){
+  try{
+   const r=await fetch(`${API}/calendar?origin=${o}&destination=${d}&month=${ym}&currency=${cur}&locale=${currentLang==='tr'?'en':currentLang}`);
+   if(!r.ok)continue;failed=false;
+   const m=calParse(await r.json());
+   Object.keys(m).sort().forEach(day=>{if(day>today&&(!best||m[day]<best.price))best={price:m[day],date:day}});
+   if(best)break;
+  }catch{}
+ }
+ if(!failed){PD.mem.set(key,best);pdSS(key,best)}
+ return best;
+}
+function pdCard(o,d,r){
+ const ct=pdCity(d);
+ return `<button type="button" class="pd-card" data-o="${o}" data-d="${d[0]}" data-dep="${r.date}"><img data-wiki="${d[1]}" data-sz="small" data-kw="${esc(d[3].toLowerCase().replace(/\s+/g,''))},city" data-i="${d[0].charCodeAt(0)}" data-w="400" data-h="400" alt="" style="opacity:0;transition:opacity .6s" onload="this.style.opacity=1"><span class="pd-ov"></span><span class="pd-info"><b>${esc(ct)}</b><small>${esc(pdCtry(d))}</small><span class="pd-pr"><i class="fa-solid fa-plane"></i>${esc(pdFrom(r.price))}</span></span></button>`;
+}
+function pdGo(o,d,dep,ret){
+ const dd=pdDs(d),on=pdOrName(o);
+ location.href=resultsUrl({o,d,oName:on,dName:pdCity(dd),dep,ret:ret||'',a:1,c:0,i:0,cls:'economy',cur:curCode()});
+}
+const pdSk=n=>Array.from({length:n},()=>'<span class="pd-sk"></span>').join('');
+async function pdRenderRow(){
+ const seq=++PD.seq,o=PD.o,row=$('pdRow');
+ row.innerHTML=pdSk(8);
+ const list=PD_DS.filter(d=>d[0]!==o).slice(0,12);
+ const res=await pdPool(list,6,d=>pdCheapest(o,d[0]));
+ if(seq!==PD.seq)return;
+ const cards=list.map((d,k)=>res[k]?pdCard(o,d,res[k]):'').filter(Boolean).slice(0,8);
+ row.innerHTML=cards.length?cards.join(''):`<p class="pd-empty">${esc(PL3('لا توجد أسعار متاحة الآن من هذه المدينة، جرّب مدينة أخرى.','No prices are available right now from this city. Try another city.','Şu anda bu şehirden fiyat yok. Başka bir şehir deneyin.'))}</p>`;
+ hydrate(row);
+}
+async function pdOpenAll(){
+ const m=$('pdModal'),g=$('pdmG'),o=PD.o,seq=PD.seq;
+ $('pdmT').textContent=PL3('جميع الوجهات','All destinations','Tüm varış noktaları')+' · '+PL3('من ','from ','')+pdOrName(o)+(currentLang==='tr'?' çıkışlı':'');
+ g.innerHTML=pdSk(12);m.classList.add('open');document.body.style.overflow='hidden';$('pdmX').focus();
+ const list=PD_DS.filter(d=>d[0]!==o);
+ const res=await pdPool(list,6,d=>pdCheapest(o,d[0]));
+ if(!m.classList.contains('open')||PD.o!==o)return;
+ const cards=list.map((d,k)=>res[k]?pdCard(o,d,res[k]):'').filter(Boolean);
+ g.innerHTML=cards.length?cards.join(''):`<p class="pd-empty">${esc(PL3('لا توجد أسعار متاحة الآن.','No prices available right now.','Şu anda fiyat yok.'))}</p>`;
+ hydrate(g);
+}
+function pdClose(){$('pdModal').classList.remove('open');document.body.style.overflow=''}
+/* أقرب جمعة ← أحد (بعد يومين على الأقل) */
+function wkDates(shift){
+ const t=new Date();t.setHours(12,0,0,0);
+ let f=new Date(t);f.setDate(f.getDate()+((5-f.getDay()+7)%7));
+ if((f-t)/864e5<2)f.setDate(f.getDate()+7);
+ f.setDate(f.getDate()+7*(shift||0));
+ const s=new Date(f);s.setDate(s.getDate()+2);return{dep:pdIso(f),ret:pdIso(s)};
+}
+async function wkFetch(o,d,dates){
+ const cur=curCode(),key=`wk|${o}|${d}|${dates.dep}|${cur}`;
+ if(PD.mem.has(key))return PD.mem.get(key);
+ const c=pdSS(key);if(c!==undefined){PD.mem.set(key,c);return c}
+ try{
+  const r=await fetch(`${API}/flights?origin=${o}&destination=${d}&departure_at=${dates.dep}&return_at=${dates.ret}&currency=${cur}&locale=${currentLang==='tr'?'en':currentLang}`);
+  if(!r.ok)return null;
+  const j=await r.json(),rows=Array.isArray(j)?j:Array.isArray(j&&j.data)?j.data:[];
+  const ps=rows.map(x=>+x.price).filter(x=>x>0),v=ps.length?{price:Math.min(...ps)}:null;
+  PD.mem.set(key,v);pdSS(key,v);return v;
+ }catch{return null}
+}
+async function wkLoad(){
+ const seq=PD.seq,o=PD.o,sec=$('wkSec');
+ const pool=WK_POOL.filter(d=>d!==o).slice(0,8);
+ let found=[],dates;
+ for(const shift of [0,1]){
+  dates=wkDates(shift);
+  const res=await pdPool(pool,4,d=>wkFetch(o,d,dates));
+  if(seq!==PD.seq)return;
+  found=pool.map((d,k)=>res[k]?{d,price:res[k].price}:null).filter(Boolean).sort((a,b)=>a.price-b.price);
+  if(found.length)break;
+ }
+ if(!found.length){sec.hidden=true;PD.wk=[];return}
+ PD.wk=found.map(x=>({...x,...dates}));PD.wi=0;sec.hidden=false;wkPaint();
+}
+function wkPaint(){
+ const x=PD.wk[PD.wi];if(!x)return;
+ const d=pdDs(x.d),o=PD.o,loc=currentLang==='ar'?'ar-AE':currentLang==='tr'?'tr-TR':'en-GB',fmt=s=>new Intl.DateTimeFormat(loc,{weekday:'short',day:'numeric',month:'short'}).format(new Date(s+'T12:00:00'));
+ const route=currentLang==='ar'?`${pdCity(d)} — ${pdOrName(o)}`:`${pdOrName(o)} — ${pdCity(d)}`;
+ $('wkCard').innerHTML=`<div class="wk-card"><div class="wk-img"><img data-wiki="${d[1]}" data-sz="small" data-kw="${esc(d[3].toLowerCase().replace(/\s+/g,''))},city" data-i="${d[0].charCodeAt(1)}" data-w="400" data-h="400" alt="" style="opacity:0;transition:opacity .6s" onload="this.style.opacity=1"></div><div class="wk-body"><span class="wk-badge">${esc(PL3('عطلات نهاية الأسبوع','Weekend getaways','Hafta sonu kaçamakları'))}</span><div class="wk-route" dir="auto">${esc(route)}</div><div class="wk-date">${esc(fmt(x.dep))} – ${esc(fmt(x.ret))}</div><div class="wk-price">${esc(pdFrom(x.price))}</div></div></div>`;
+ hydrate($('wkCard'));
+ $('wkNext').hidden=PD.wk.length<2;
+}
+function pdText(){
+ $('pdTitleT').textContent=PL3('وجهات سياحية شهيرة','Popular Destinations','Popüler Tatil Yerleri');
+ $('pdFromT').textContent=PL3('من','From','Kalkış:');
+ $('pdAll').textContent=PL3('جميع الوجهات','All destinations','Tüm varış noktaları');
+ $('wkTitle').textContent=PL3('رحلات لمدة يومين','Two-day getaways','İki günlük kaçamaklar');
+ $('wkSub').textContent=PL3('حان وقت إجازة قصيرة','Time for a short break','Kısa bir tatil zamanı');
+ $('wkGo').textContent=PL3('اكتشف العرض','Discover the deal','Fırsatı keşfet');
+ $('wkNext').textContent=PL3('عرض آخر','Another deal','Başka fırsat');
+ $('pdmX').setAttribute('aria-label',PL3('إغلاق','Close','Kapat'));
+ const sel=$('pdOrigin');sel.innerHTML=PD_OR.map(x=>`<option value="${x[0]}"${x[0]===PD.o?' selected':''}>${esc(x[1+pdLi()])} (${x[0]})</option>`).join('');
+}
+function pdReload(){if(!$('pdSec'))return;pdText();pdRenderRow();wkLoad();if($('pdModal').classList.contains('open'))pdOpenAll()}
+(function(){
+ if(!$('pdSec'))return;
+ pdText();
+ $('pdOrigin').addEventListener('change',e=>{PD.o=e.target.value;try{localStorage.setItem('alh_pd_o',PD.o)}catch{};pdReload()});
+ $('pdAll').addEventListener('click',pdOpenAll);
+ $('pdmX').addEventListener('click',pdClose);
+ $('pdModal').addEventListener('mousedown',e=>{if(e.target===$('pdModal'))pdClose()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')pdClose()});
+ const go=e=>{const b=e.target.closest('.pd-card');if(b){pdClose();pdGo(b.dataset.o,b.dataset.d,b.dataset.dep)}};
+ $('pdRow').addEventListener('click',go);$('pdmG').addEventListener('click',go);
+ $('wkGo').addEventListener('click',()=>{const x=PD.wk[PD.wi];if(x)pdGo(PD.o,x.d,x.dep,x.ret)});
+ $('wkNext').addEventListener('click',()=>{if(PD.wk.length>1){PD.wi=(PD.wi+1)%PD.wk.length;wkPaint()}});
+ /* التحميل عند ظهور القسم فقط، لتخفيف الطلبات عند فتح الصفحة */
+ let started=false;const start=()=>{if(started)return;started=true;pdRenderRow();wkLoad()};
+ if('IntersectionObserver' in window){new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();start()}},{rootMargin:'400px'}).observe($('pdSec'))}else start();
+ window.pdRefresh=()=>{if(started)pdReload();else pdText()};
+})();
 /* ===== تبديل المطارين (النص + رمز IATA المخزّن) ===== */
 window.swapAirports=function(){
  const o=$('fOrigin'),d=$('fDest'),v=o.value;o.value=d.value;d.value=v;
@@ -1627,7 +1872,7 @@ function setCurrency(c,init){
  try{localStorage.setItem('alh_cur',c)}catch{}
  $('fCur').value=c;$('settingsCurrency').value=c.toUpperCase();lastCur=c;curUI();
  if(init){wlConfig();return}
- calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();
+ calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();if(window.pdRefresh)pdRefresh();
 }
 
 /* ========== سجل عمليات البحث الأخيرة ========== */
@@ -2111,14 +2356,40 @@ function htInit(){
 
 /* ---------- تأجير المركبات (GetRentacar) ---------- */
 const GRC_PATH={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
-const grcUrl=()=>`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget?widget_id=40&track_id=4163c9ea20d549248fe6c3d0b-758619&currency=${curCode().toUpperCase()}`;
-/* يُحمَّل الإطار عند فتح القسم فقط، ويُعاد عند تغيّر اللغة أو العملة */
-function grcMount(){
- if(!$('page-cars').classList.contains('active-page'))return;
- const src=grcUrl(),box=$('grcFrame'),f=box.querySelector('iframe');
- $('grcAlt').href=src;
- if(!f||f.src!==src)frame(box,src,620,'GetRentacar');
+const GRC_TRACK='4163c9ea20d549248fe6c3d0b-758619';
+const grcFmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}.${m[2]}.${m[1]}`:''};
+/* رابط إطار GetRentacar: اللغة والعملة دائماً، والمدينة والتواريخ عند توفرها (pickup[location] / pickup[date] / return[date] بصيغة DD.MM.YYYY) */
+function grcUrl(o){
+ const u=new URL(`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget`);
+ u.searchParams.set('widget_id','40');u.searchParams.set('track_id',GRC_TRACK);u.searchParams.set('currency',curCode().toUpperCase());
+ if(o&&o.city){u.searchParams.set('pickup[location]',o.city);u.searchParams.set('pickup[date]',grcFmt(o.from));u.searchParams.set('return[date]',grcFmt(o.to))}
+ return u.toString();
 }
+const CR={last:null};
+function crShow(){
+ if(!CR.last)return;
+ const src=grcUrl(CR.last),box=$('crRes'),f=box.querySelector('iframe');
+ if(f&&f.src===src)return;
+ frame(box,src,720,'Car rental');
+ const a=document.createElement('a');a.className='al-alt';a.target='_blank';a.rel='noopener sponsored';a.href=src;a.textContent=T('لا تظهر السيارات؟ افتح النتائج في نافذة جديدة','Cars not showing? Open the results in a new window');box.appendChild(a);
+}
+function crSearch(){
+ const m=$('crMsg'),inp=$('crCity'),sel=_sel.cr,city=(sel&&sel.name)||inp.value.replace(/\s*\([A-Za-z]{3}\)\s*$/,'').trim();
+ const from=$('crFrom').value,to=$('crTo').value,today=new Date().toISOString().slice(0,10);
+ m.textContent='';
+ if(city.length<2){m.textContent=T('اختر مدينة أو مطار الاستلام','Choose a pick-up city or airport');inp.focus();return}
+ if(!from||from<today){m.textContent=T('اختر تاريخ استلام صحيحًا','Choose a valid pick-up date');$('crFrom').focus();return}
+ if(!to||to<=from){m.textContent=T('تاريخ التسليم يجب أن يكون بعد الاستلام','The return date must be after pick-up');$('crTo').focus();return}
+ CR.last={city,from,to};crShow();$('crRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function crInit(){
+ const i=$('crCity');if(!i||i._ok)return;i._ok=1;
+ acAttach(i,$('acCr'),'cr');
+ const t=new Date().toISOString().slice(0,10);$('crFrom').min=t;$('crTo').min=t;
+ $('crFrom').addEventListener('change',()=>{const f=$('crFrom').value;if(f){$('crTo').min=f;if(!$('crTo').value||$('crTo').value<=f){const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('crTo').value=d.toISOString().slice(0,10)}}});
+}
+/* يُحمَّل الإطار بعد البحث فقط، ويُعاد عند تغيّر اللغة أو العملة */
+function grcMount(){crInit();if(!$('page-cars').classList.contains('active-page'))return;crShow()}
 
 /* ---------- مزامنة اللغة والعملة ---------- */
 function p1Labels(){
