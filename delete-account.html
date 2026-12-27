@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete account | ALHAYAT TRAVEL</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,Segoe UI,Arial,sans-serif;background:#0a1128;color:#e8ecf5;min-height:100vh;display:flex;justify-content:center;padding:20px}
+.w{width:100%;max-width:460px}.c{background:#111a3a;border:1px solid #d4af3733;border-radius:20px;padding:24px;margin-top:16px}
+h1{color:#d4af37;font-size:22px;margin:6px 0 10px}p,li{font-size:14px;line-height:1.8;color:#c5cce0}ul{padding-inline-start:20px;margin:8px 0}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #2a3560;background:#0a1128;color:#fff;font-size:15px;margin:6px 0}
+button{width:100%;padding:13px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+.g{background:#d4af37;color:#0a1128}.o{background:transparent;border:1px solid #d4af37;color:#d4af37}.r{background:#e11d48;color:#fff}
+#m{font-size:13px;margin-top:10px;min-height:18px}.err{color:#fb7185}.ok{color:#4ade80}.hd{display:none}
+.lg{display:flex;gap:8px;justify-content:center;margin-top:8px}.lg a{color:#d4af37;font-size:13px;text-decoration:none;border:1px solid #d4af3755;border-radius:8px;padding:4px 10px;cursor:pointer}
+a.b{color:#d4af37}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="lg"><a data-l="ar">العربية</a><a data-l="en">English</a><a data-l="tr">Türkçe</a></div>
+<div class="c">
+<h1 id="t"></h1>
+<p id="i"></p><ul id="u"></ul>
+<div id="s1">
+<input id="e" type="email" autocomplete="email">
+<input id="p" type="password" autocomplete="current-password">
+<button class="g" id="bi"></button>
+<button class="o" id="bg"></button>
+</div>
+<div id="s2" class="hd">
+<p id="who"></p>
+<p id="w2" style="color:#fb7185;font-weight:700"></p>
+<button class="r" id="bd"></button>
+<button class="o" id="bc"></button>
+</div>
+<div id="m"></div>
+<p id="h" style="margin-top:16px"></p>
+</div>
+</div>
+<script type="module">
+const TX={
+en:{t:'Delete your account',i:'You can permanently delete your ALHAYAT TRAVEL account here. Sign in to confirm that it is you.',u:['Deleted: your account, name, email, date of birth, phone number and saved profile data.','Not affected: anonymous settings stored only on your own device (clear them from your browser or app settings).','Deletion is permanent and cannot be undone.'],e:'Email',p:'Password',bi:'Sign in',bg:'Continue with Google',who:'Signed in as:',w2:'This will permanently delete your account and data.',bd:'Yes, delete my account permanently',bc:'Cancel',h:'Need help? WhatsApp +971565710532',ok:'Your account was deleted.',bad:'Wrong email or password.',gen:'Something went wrong. Please try again or contact us on WhatsApp.',rec:'For security, please sign in again and retry.'},
+ar:{t:'حذف حسابك',i:'من هنا تقدر تحذف حسابك في ALHAYAT TRAVEL نهائيًا. سجّل الدخول للتأكد إنك صاحب الحساب.',u:['اللي بيتحذف: الحساب والاسم والبريد وتاريخ الميلاد ورقم الهاتف وبيانات الملف الشخصي المحفوظة.','اللي مش بيتأثر: الإعدادات المحفوظة على جهازك فقط (امسحها من إعدادات المتصفح أو التطبيق).','الحذف نهائي ولا يمكن التراجع عنه.'],e:'البريد الإلكتروني',p:'كلمة المرور',bi:'تسجيل الدخول',bg:'المتابعة بحساب Google',who:'مسجّل الدخول باسم:',w2:'سيتم حذف حسابك وبياناتك نهائيًا.',bd:'نعم، احذف حسابي نهائيًا',bc:'إلغاء',h:'محتاج مساعدة؟ واتساب +971565710532',ok:'تم حذف حسابك.',bad:'البريد أو كلمة المرور غير صحيحة.',gen:'حصل خطأ. حاول تاني أو كلّمنا على واتساب.',rec:'لأسباب أمنية سجّل الدخول من جديد وحاول مرة أخرى.'},
+tr:{t:'Hesabınızı silin',i:'ALHAYAT TRAVEL hesabınızı buradan kalıcı olarak silebilirsiniz. Size ait olduğunu doğrulamak için giriş yapın.',u:['Silinenler: hesabınız, adınız, e-postanız, doğum tarihiniz, telefon numaranız ve kayıtlı profil verileriniz.','Etkilenmeyenler: yalnızca cihazınızda saklanan ayarlar (tarayıcı veya uygulama ayarlarından silin).','Silme kalıcıdır ve geri alınamaz.'],e:'E-posta',p:'Şifre',bi:'Giriş yap',bg:'Google ile devam et',who:'Giriş yapan:',w2:'Hesabınız ve verileriniz kalıcı olarak silinecek.',bd:'Evet, hesabımı kalıcı olarak sil',bc:'İptal',h:'Yardım için WhatsApp +971565710532',ok:'Hesabınız silindi.',bad:'E-posta veya şifre hatalı.',gen:'Bir hata oluştu. Tekrar deneyin veya WhatsApp ile yazın.',rec:'Güvenlik için lütfen tekrar giriş yapıp yeniden deneyin.'}};
+const q=new URLSearchParams(location.search).get('lang');let lang=['ar','en','tr'].includes(q)?q:(localStorage.getItem('alh_lang')||'en');if(!TX[lang])lang='en';
+const $=id=>document.getElementById(id);
+function paint(){const x=TX[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=x.t+' | ALHAYAT TRAVEL';
+$('t').textContent=x.t;$('i').textContent=x.i;$('u').innerHTML=x.u.map(s=>'<li></li>').join('');[...$('u').children].forEach((li,k)=>li.textContent=x.u[k]);
+$('e').placeholder=x.e;$('p').placeholder=x.p;$('bi').textContent=x.bi;$('bg').textContent=x.bg;$('w2').textContent=x.w2;$('bd').textContent=x.bd;$('bc').textContent=x.bc;$('h').innerHTML='<a class="b" href="https://wa.me/971565710532"></a>';$('h').firstChild.textContent=x.h}
+document.querySelectorAll('[data-l]').forEach(a=>a.onclick=()=>{lang=a.dataset.l;paint()});paint();
+const m=(t,ok)=>{$('m').textContent=t;$('m').className=ok?'ok':'err'};
+const B='https://www.gstatic.com/firebasejs/10.8.0/';
+const CFG={apiKey:"AIzaSyCoKoDJjLqUgFW30FPeGft9yt95AOCUPsY",authDomain:"alhaya-travel.firebaseapp.com",projectId:"alhaya-travel",storageBucket:"alhaya-travel.firebasestorage.app",messagingSenderId:"990194431037",appId:"1:990194431037:web:843500911743f7a9f1e654"};
+let A,F,auth,db;
+async function init(){if(auth)return;const[{initializeApp},a,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);const app=initializeApp(CFG);A=a;F=f;auth=a.getAuth(app);db=f.getFirestore(app)}
+function show(u){$('s1').classList.add('hd');$('s2').classList.remove('hd');$('who').textContent=TX[lang].who+' '+(u.email||u.displayName||'')}
+$('bi').onclick=async()=>{m('');try{await init();const r=await A.signInWithEmailAndPassword(auth,$('e').value.trim(),$('p').value);show(r.user)}catch(e){m(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-email'].includes(e.code)?TX[lang].bad:TX[lang].gen)}};
+$('bg').onclick=async()=>{m('');try{await init();const r=await A.signInWithPopup(auth,new A.GoogleAuthProvider());show(r.user)}catch(e){m(TX[lang].gen)}};
+$('bc').onclick=async()=>{try{await A.signOut(auth)}catch{}$('s2').classList.add('hd');$('s1').classList.remove('hd');$('p').value='';m('')};
+$('bd').onclick=async()=>{m('');const u=auth.currentUser;if(!u)return;try{
+ try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn(e)}
+ await A.deleteUser(u);$('s2').classList.add('hd');$('i').textContent='';$('u').innerHTML='';m(TX[lang].ok,true);
+ try{['alh_user_profile','alh_favorites'].forEach(k=>localStorage.removeItem(k))}catch{}
+}catch(e){m(e.code==='auth/requires-recent-login'?TX[lang].rec:TX[lang].gen)}};
+</script>
+</body>
+</html>

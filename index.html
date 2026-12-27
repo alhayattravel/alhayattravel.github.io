@@ -735,6 +735,12 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
     <div><label class="lb" data-ar="رقم الجوال" data-en="Mobile Number">Mobile Number</label><input type="tel" id="editProfilePhone" placeholder="+966..." class="in"></div>
     <div><label class="lb" data-ar="البريد (غير قابل للتعديل)" data-en="Email (Non-editable)">Email (Non-editable)</label><input type="email" id="editProfileEmail" readonly class="in !bg-slate-950 !text-slate-500 cursor-not-allowed"></div>
     <button onclick="saveProfileEdits()" class="bt" data-ar="حفظ التعديلات" data-en="Save Changes">Save Changes</button></div></div>
+  <div class="bx" style="border-color:rgba(244,63,94,.35)"><div class="flex items-center justify-between"><span class="text-rose-400 font-bold text-sm" data-ar="حذف حسابي" data-en="Delete my account">Delete my account</span><button onclick="openDelAcc()" class="text-rose-400 underline font-bold" data-ar="حذف الحساب" data-en="Delete account">Delete account</button></div>
+   <div id="delAccSection" class="hidden mt-3 pt-3 border-t border-slate-800 space-y-3">
+    <p class="text-slate-300 leading-6" data-ar="سيتم حذف حسابك وبياناتك (الاسم، البريد، تاريخ الميلاد، الهاتف) نهائيًا ولا يمكن التراجع عن ذلك." data-en="Your account and data (name, email, date of birth, phone) will be permanently deleted. This cannot be undone.">Your account and data (name, email, date of birth, phone) will be permanently deleted. This cannot be undone.</p>
+    <div id="delAccPassWrap"><label class="lb" data-ar="أدخل كلمة المرور للتأكيد" data-en="Enter your password to confirm">Enter your password to confirm</label><input type="password" id="delAccPass" autocomplete="current-password" class="in"></div>
+    <p id="delAccMsg" class="text-rose-400 text-xs"></p>
+    <button onclick="deleteMyAccount()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-3 rounded-xl" data-ar="نعم، احذف حسابي نهائيًا" data-en="Yes, permanently delete my account">Yes, permanently delete my account</button></div></div>
   <div class="bx flex items-center justify-between"><span class="text-rose-400 font-bold text-sm" data-ar="تسجيل خروج" data-en="Sign Out">Sign Out</span><button onclick="handleSignOut()" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 font-bold px-4 py-2 rounded-xl" data-ar="خروج فوراً" data-en="Sign Out Now">Sign Out Now</button></div>
  </div>
 </div>
@@ -2650,6 +2656,23 @@ window.submitAuth=async()=>{
  }catch(e){window.__signingUp=false;msg(em(e))}
 };
 
+
+window.openDelAcc=async()=>{toggleSection('delAccSection');try{const{auth}=await init();const u=auth.currentUser;$('delAccPassWrap').classList.toggle('hidden',!!u&&((u.providerData[0]||{}).providerId!=='password'))}catch{}};
+window.deleteMyAccount=async()=>{
+ const mm=t=>{$('delAccMsg').textContent=t||''};mm('');
+ try{
+  const{A,F,auth,db}=await init();const u=auth.currentUser;
+  if(!u)return mm(T('سجّل الدخول أولاً.','Please sign in first.'));
+  if(!confirm(T('تأكيد أخير: حذف الحساب نهائي. هل تريد المتابعة؟','Final confirmation: deleting your account is permanent. Continue?')))return;
+  const prov=(u.providerData[0]||{}).providerId;
+  if(prov==='password'){const pw=$('delAccPass').value;if(!pw)return mm(T('أدخل كلمة المرور للتأكيد.','Enter your password to confirm.'));await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,pw))}
+  else await A.reauthenticateWithPopup(u,new A.GoogleAuthProvider());
+  try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn(e)}
+  await A.deleteUser(u);
+  ['alh_user_profile','alh_favorites'].forEach(k=>{try{localStorage.removeItem(k)}catch{}});
+  resetLoggedOutUi();navigateTo('home');alert(T('تم حذف حسابك وبياناتك نهائيًا.','Your account and data have been permanently deleted.'));
+ }catch(e){mm(['auth/invalid-credential','auth/wrong-password'].includes(e.code)?T('كلمة المرور غير صحيحة.','Wrong password.'):e.code==='auth/requires-recent-login'?T('سجّل الدخول من جديد ثم أعد المحاولة.','Please sign in again and retry.'):T('حدث خطأ، حاول مرة أخرى.','Something went wrong, try again.'))}
+};
 window.handleSignOut=async()=>{try{const{A,auth}=await init();await A.signOut(auth);navigateTo('home');alert(T('تم تسجيل الخروج.','Signed out.'))}catch(e){console.error(e)}};
 
 /* ========== عروض لوحة التحكم (تُحمَّل عند فتح صفحة drops فقط) ========== */
