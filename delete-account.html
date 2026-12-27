@@ -54,6 +54,7 @@ document.querySelectorAll('[data-l]').forEach(a=>a.onclick=()=>{lang=a.dataset.l
 const m=(t,ok)=>{$('m').textContent=t;$('m').className=ok?'ok':'err'};
 const B='https://www.gstatic.com/firebasejs/10.8.0/';
 const CFG={apiKey:"AIzaSyCoKoDJjLqUgFW30FPeGft9yt95AOCUPsY",authDomain:"alhaya-travel.firebaseapp.com",projectId:"alhaya-travel",storageBucket:"alhaya-travel.firebasestorage.app",messagingSenderId:"990194431037",appId:"1:990194431037:web:843500911743f7a9f1e654"};
+if(/median|gonative/i.test(navigator.userAgent))$('bg').style.display='none';
 let A,F,auth,db;
 async function init(){if(auth)return;const[{initializeApp},a,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);const app=initializeApp(CFG);A=a;F=f;auth=a.getAuth(app);db=f.getFirestore(app)}
 function show(u){$('s1').classList.add('hd');$('s2').classList.remove('hd');$('who').textContent=TX[lang].who+' '+(u.email||u.displayName||'')}

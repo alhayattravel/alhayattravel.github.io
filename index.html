@@ -844,9 +844,9 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
   <button onclick="closeModal('loginModal')" aria-label="Close" class="absolute top-4 end-4 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
   <h3 class="text-xl font-bold text-sky-400 mb-1 text-center">ALHAYAT TRAVEL</h3>
   <p id="cardSubtitle" class="text-xs text-slate-400 mb-4 text-center">Sign in to your account</p>
-  <button onclick="handleGoogleSignIn()" class="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 mb-3 shadow-md">
+  <button id="googleSignInBtn" onclick="handleGoogleSignIn()" class="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 mb-3 shadow-md">
    <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.8 7.3l3.7 2.9C6.4 7.2 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.5 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.8 7.3C.7 9.5 0 10.7 0 12s.7 2.5 1.8 4.7l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.6-2.2-6.5-5.2L1.8 16C3.7 19.7 7.5 23 12 23z"/></svg><span data-ar="المتابعة باستخدام Google" data-en="Continue with Google">Continue with Google</span></button>
-  <div class="divider"><span data-ar="أو بواسطة البريد الإلكتروني" data-en="Or via email">Or via email</span></div>
+  <div id="googleDivider" class="divider"><span data-ar="أو بواسطة البريد الإلكتروني" data-en="Or via email">Or via email</span></div>
   <form onsubmit="event.preventDefault();submitAuth()">
    <div id="signUpFields" style="display:none" class="space-y-3 mb-3">
     <div class="grid grid-cols-2 gap-2"><div><label class="lb" data-ar="الاسم الأول *" data-en="First Name *">First Name *</label><input id="firstName" class="in"></div><div><label class="lb" data-ar="اسم العائلة *" data-en="Last Name *">Last Name *</label><input id="lastName" class="in"></div></div>
@@ -2619,7 +2619,11 @@ if(localStorage.getItem('alh_user_profile'))addEventListener('load',()=>window.r
 window.saveUserProfile=async d=>{const{F,auth,db}=await init();if(auth.currentUser)await F.setDoc(F.doc(db,'users',auth.currentUser.uid),d,{merge:true})};
 window.saveNewsletter=async e=>{const{F,db}=await init();await F.setDoc(F.doc(db,'newsletter',e.toLowerCase()),{email:e,lang:currentLang,at:F.serverTimestamp()})};
 
+/* داخل تطبيق أندرويد (Median/GoNative): جوجل يمنع OAuth في WebView (disallowed_useragent) فنكتفي بالبريد وكلمة المرور */
+window.IN_APP=/median|gonative/i.test(navigator.userAgent);
+if(window.IN_APP){const st=document.createElement('style');st.textContent='#googleSignInBtn,#googleDivider{display:none!important}';document.head.appendChild(st)}
 window.handleGoogleSignIn=async()=>{
+ if(window.IN_APP)return msg(T('تسجيل الدخول بجوجل غير متاح داخل التطبيق. استخدم البريد وكلمة المرور.','Google sign-in is not available inside the app. Please use email and password.'));
  try{
   const f=ready||await init();
   const{user}=await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider());
@@ -2666,7 +2670,7 @@ window.deleteMyAccount=async()=>{
   if(!confirm(T('تأكيد أخير: حذف الحساب نهائي. هل تريد المتابعة؟','Final confirmation: deleting your account is permanent. Continue?')))return;
   const prov=(u.providerData[0]||{}).providerId;
   if(prov==='password'){const pw=$('delAccPass').value;if(!pw)return mm(T('أدخل كلمة المرور للتأكيد.','Enter your password to confirm.'));await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,pw))}
-  else await A.reauthenticateWithPopup(u,new A.GoogleAuthProvider());
+  else{if(window.IN_APP)return mm(T('حسابك مرتبط بجوجل. لحذفه افتح الرابط alhayattravels.com/delete-account.html في المتصفح أو راسلنا على واتساب.','Your account uses Google sign-in. To delete it, open alhayattravels.com/delete-account.html in your browser or message us on WhatsApp.'));await A.reauthenticateWithPopup(u,new A.GoogleAuthProvider())}
   try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn(e)}
   await A.deleteUser(u);
   ['alh_user_profile','alh_favorites'].forEach(k=>{try{localStorage.removeItem(k)}catch{}});
