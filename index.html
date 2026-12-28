@@ -2608,7 +2608,7 @@ let boot,ready=null;
 const init=()=>boot||(boot=(async()=>{
  const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
  const app=initializeApp(CFG),auth=A.getAuth(app),db=F.getFirestore(app);
- A.setPersistence(auth,A.browserLocalPersistence);
+ A.setPersistence(auth,A.browserLocalPersistence).catch(e=>console.warn('persistence',e));
  A.onAuthStateChanged(auth,async u=>{if(window.__signingUp)return;u?loginUserSuccess(await profile(F,db,u)):resetLoggedOutUi()});
  import(B+'firebase-analytics.js').then(m=>m.getAnalytics(app)).catch(()=>{});
  return(ready={A,F,auth,db});
@@ -2629,29 +2629,14 @@ async function googleDone(F,db,user){
  loginUserSuccess(await profile(F,db,user));closeModal('loginModal');
 }
 window.handleGoogleSignIn=()=>{
- /* signInWithPopup/Redirect يجب أن يُستدعى مباشرة داخل حدث النقر (بدون await قبله)؛ لذلك يُحمَّل Firebase مسبقاً */
+ /* signInWithPopup يُستدعى مباشرة داخل حدث النقر (بدون await قبله)؛ لذلك يُحمَّل Firebase مسبقاً. يعمل كذلك داخل تطبيق Median (User-Agent مخصص) */
  if(!ready){init();msg(T('جارٍ التحضير… اضغط الزر مرة أخرى بعد لحظة.','Getting ready… tap the button again in a moment.'));return}
  const{A,F,auth,db}=ready;
  const gp=new A.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
- if(window.IN_APP){ /* داخل تطبيق Median/WebView: إعادة توجيه بدل النافذة المنبثقة */
-  try{localStorage.setItem('alh_gredir','1')}catch{}
-  A.signInWithRedirect(auth,gp).catch(e=>{try{localStorage.removeItem('alh_gredir')}catch{}msg(em(e))});
-  return;
- }
  A.signInWithPopup(auth,gp).then(({user})=>googleDone(F,db,user)).catch(e=>{if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;msg(e&&e.code==='auth/popup-blocked'?T('المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وأعد المحاولة.','Popup blocked. Allow popups and try again.'):em(e))});
 };
-/* عودة المستخدم من شاشة جوجل (وضع redirect): معالجة النتيجة بعد تحميل Firebase */
-(function(){let f=0;try{f=localStorage.getItem('alh_gredir')}catch{}
- if(!f)return;
- addEventListener('load',async()=>{
-  try{const{A,F,auth,db}=await init();const r=await A.getRedirectResult(auth);try{localStorage.removeItem('alh_gredir')}catch{}
-   if(r&&r.user)await googleDone(F,db,r.user)}
-  catch(e){try{localStorage.removeItem('alh_gredir')}catch{}console.warn(e);try{openModal('loginModal');msg(em(e))}catch{}}
- });
-})();
 /* تحميل Firebase مسبقاً ليكون زر Google جاهزاً عند النقر */
 addEventListener('load',()=>window.requestIdleCallback?requestIdleCallback(()=>init(),{timeout:3000}):setTimeout(init,1500));
-
 
 /* ===== حقل تاريخ الميلاد: نص برقمين/أربعة أرقام باتجاه LTR وعنصر نائب حسب اللغة ===== */
 (function(){
