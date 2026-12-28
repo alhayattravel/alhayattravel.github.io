@@ -2620,7 +2620,7 @@ window.saveUserProfile=async d=>{const{F,auth,db}=await init();if(auth.currentUs
 window.saveNewsletter=async e=>{const{F,db}=await init();await F.setDoc(F.doc(db,'newsletter',e.toLowerCase()),{email:e,lang:currentLang,at:F.serverTimestamp()})};
 
 /* داخل تطبيق أندرويد (Median/GoNative): جوجل يمنع OAuth في WebView (disallowed_useragent) فنكتفي بالبريد وكلمة المرور */
-window.IN_APP=/median|gonative/i.test(navigator.userAgent);
+window.IN_APP=/median|gonative|; wv\)|\bwv\b/i.test(navigator.userAgent);
 if(window.IN_APP){const st=document.createElement('style');st.textContent='#googleSignInBtn,#googleDivider{display:none!important}';document.head.appendChild(st)}
 window.handleGoogleSignIn=async()=>{
  if(window.IN_APP)return msg(T('تسجيل الدخول بجوجل غير متاح داخل التطبيق. استخدم البريد وكلمة المرور.','Google sign-in is not available inside the app. Please use email and password.'));
@@ -2664,18 +2664,33 @@ window.submitAuth=async()=>{
 window.openDelAcc=async()=>{toggleSection('delAccSection');try{const{auth}=await init();const u=auth.currentUser;$('delAccPassWrap').classList.toggle('hidden',!!u&&((u.providerData[0]||{}).providerId!=='password'))}catch{}};
 window.deleteMyAccount=async()=>{
  const mm=t=>{$('delAccMsg').textContent=t||''};mm('');
+ const ER={'auth/wrong-password':['كلمة المرور غير صحيحة.','Wrong password.','Şifre hatalı.'],'auth/invalid-credential':['كلمة المرور غير صحيحة.','Wrong password.','Şifre hatalı.'],'auth/requires-recent-login':['لأسباب أمنية سجّل الدخول من جديد ثم أعد المحاولة.','For security, please sign in again and retry.','Güvenlik için lütfen tekrar giriş yapıp yeniden deneyin.'],'auth/popup-blocked':['المتصفح منع النافذة. اسمح بالنوافذ المنبثقة أو احذف الحساب من alhayattravels.com/delete-account.html','Popup blocked. Allow popups or delete your account at alhayattravels.com/delete-account.html','Açılır pencere engellendi. İzin verin veya alhayattravels.com/delete-account.html adresini kullanın.'],'auth/popup-closed-by-user':['تم إغلاق نافذة التأكيد. أعد المحاولة.','The confirmation window was closed. Try again.','Onay penceresi kapatıldı. Tekrar deneyin.'],'auth/cancelled-popup-request':['تم إلغاء الطلب. أعد المحاولة.','Request cancelled. Try again.','İstek iptal edildi. Tekrar deneyin.'],'auth/operation-not-supported-in-this-environment':['هذه الطريقة غير مدعومة هنا. استخدم alhayattravels.com/delete-account.html في المتصفح.','Not supported here. Please use alhayattravels.com/delete-account.html in your browser.','Burada desteklenmiyor. Tarayıcıda alhayattravels.com/delete-account.html adresini kullanın.'],'auth/unauthorized-domain':['هذا النطاق غير مصرّح به. تواصل معنا على واتساب.','This domain is not authorized. Contact us on WhatsApp.','Bu alan adı yetkili değil. WhatsApp ile iletişime geçin.'],'auth/network-request-failed':['تعذر الاتصال بالإنترنت.','Network error.','Ağ hatası.']};
+ const em=e=>{const m=ER[e&&e.code];return m?T(...m):T('حدث خطأ، حاول مرة أخرى.','Something went wrong, try again.')};
  try{
   const{A,F,auth,db}=await init();const u=auth.currentUser;
   if(!u)return mm(T('سجّل الدخول أولاً.','Please sign in first.'));
+  const hasPw=u.providerData.some(x=>x.providerId==='password'),hasG=u.providerData.some(x=>x.providerId==='google.com');
+  const pw=$('delAccPass').value;
+  if(hasPw&&!pw)return mm(T('أدخل كلمة المرور للتأكيد.','Enter your password to confirm.'));
   if(!confirm(T('تأكيد أخير: حذف الحساب نهائي. هل تريد المتابعة؟','Final confirmation: deleting your account is permanent. Continue?')))return;
-  const prov=(u.providerData[0]||{}).providerId;
-  if(prov==='password'){const pw=$('delAccPass').value;if(!pw)return mm(T('أدخل كلمة المرور للتأكيد.','Enter your password to confirm.'));await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,pw))}
-  else{if(window.IN_APP)return mm(T('حسابك مرتبط بجوجل. لحذفه افتح الرابط alhayattravels.com/delete-account.html في المتصفح أو راسلنا على واتساب.','Your account uses Google sign-in. To delete it, open alhayattravels.com/delete-account.html in your browser or message us on WhatsApp.'));await A.reauthenticateWithPopup(u,new A.GoogleAuthProvider())}
-  try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn(e)}
+  /* 1) إعادة التحقق داخل الصفحة (بدون أي redirect) */
+  if(hasPw)await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,pw));
+  else if(hasG){
+   const recent=Date.now()-Date.parse(u.metadata.lastSignInTime||0)<4*60*1000;
+   if(!recent){
+    if(window.IN_APP)return mm(T('حسابك مرتبط بجوجل. لحذفه افتح alhayattravels.com/delete-account.html في المتصفح أو راسلنا على واتساب.','Your account uses Google sign-in. To delete it, open alhayattravels.com/delete-account.html in your browser or message us on WhatsApp.'));
+    await A.reauthenticateWithPopup(u,new A.GoogleAuthProvider());
+   }
+  }
+  /* 2) حذف وثيقة المستخدم من Firestore أولاً (قبل فقدان request.auth) */
+  try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn('users doc delete',e);if(e&&e.code==='permission-denied')return mm(T('تعذّر حذف بياناتك (صلاحيات). راسلنا على واتساب.','Could not delete your data (permissions). Message us on WhatsApp.'))}
+  /* 3) حذف الحساب من Authentication */
   await A.deleteUser(u);
-  ['alh_user_profile','alh_favorites'].forEach(k=>{try{localStorage.removeItem(k)}catch{}});
-  resetLoggedOutUi();navigateTo('home');alert(T('تم حذف حسابك وبياناتك نهائيًا.','Your account and data have been permanently deleted.'));
- }catch(e){mm(['auth/invalid-credential','auth/wrong-password'].includes(e.code)?T('كلمة المرور غير صحيحة.','Wrong password.'):e.code==='auth/requires-recent-login'?T('سجّل الدخول من جديد ثم أعد المحاولة.','Please sign in again and retry.'):T('حدث خطأ، حاول مرة أخرى.','Something went wrong, try again.'))}
+  /* 4) تنظيف محلي ورسالة نجاح وعودة للرئيسية */
+  try{['alh_user_profile','alh_favorites','alh_settings','alhayat_recent_searches','alh_pd_o'].forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch{}
+  alert(T('تم حذف حسابك وبياناتك نهائيًا.','Your account and data have been permanently deleted.'));
+  location.replace('/');
+ }catch(e){console.error(e);mm(em(e))}
 };
 window.handleSignOut=async()=>{try{const{A,auth}=await init();await A.signOut(auth);navigateTo('home');alert(T('تم تسجيل الخروج.','Signed out.'))}catch(e){console.error(e)}};
 

@@ -54,17 +54,17 @@ document.querySelectorAll('[data-l]').forEach(a=>a.onclick=()=>{lang=a.dataset.l
 const m=(t,ok)=>{$('m').textContent=t;$('m').className=ok?'ok':'err'};
 const B='https://www.gstatic.com/firebasejs/10.8.0/';
 const CFG={apiKey:"AIzaSyCoKoDJjLqUgFW30FPeGft9yt95AOCUPsY",authDomain:"alhaya-travel.firebaseapp.com",projectId:"alhaya-travel",storageBucket:"alhaya-travel.firebasestorage.app",messagingSenderId:"990194431037",appId:"1:990194431037:web:843500911743f7a9f1e654"};
-if(/median|gonative/i.test(navigator.userAgent))$('bg').style.display='none';
+if(/median|gonative|; wv\)/i.test(navigator.userAgent))$('bg').style.display='none';
 let A,F,auth,db;
 async function init(){if(auth)return;const[{initializeApp},a,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);const app=initializeApp(CFG);A=a;F=f;auth=a.getAuth(app);db=f.getFirestore(app)}
 function show(u){$('s1').classList.add('hd');$('s2').classList.remove('hd');$('who').textContent=TX[lang].who+' '+(u.email||u.displayName||'')}
 $('bi').onclick=async()=>{m('');try{await init();const r=await A.signInWithEmailAndPassword(auth,$('e').value.trim(),$('p').value);show(r.user)}catch(e){m(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-email'].includes(e.code)?TX[lang].bad:TX[lang].gen)}};
-$('bg').onclick=async()=>{m('');try{await init();const r=await A.signInWithPopup(auth,new A.GoogleAuthProvider());show(r.user)}catch(e){m(TX[lang].gen)}};
+$('bg').onclick=async()=>{m('');try{await init();const r=await A.signInWithPopup(auth,new A.GoogleAuthProvider());show(r.user)}catch(e){m(e.code==='auth/popup-closed-by-user'?TX[lang].gen:e.code==='auth/popup-blocked'?TX[lang].gen:TX[lang].gen)}};
 $('bc').onclick=async()=>{try{await A.signOut(auth)}catch{}$('s2').classList.add('hd');$('s1').classList.remove('hd');$('p').value='';m('')};
 $('bd').onclick=async()=>{m('');const u=auth.currentUser;if(!u)return;try{
  try{await F.deleteDoc(F.doc(db,'users',u.uid))}catch(e){console.warn(e)}
- await A.deleteUser(u);$('s2').classList.add('hd');$('i').textContent='';$('u').innerHTML='';m(TX[lang].ok,true);
- try{['alh_user_profile','alh_favorites'].forEach(k=>localStorage.removeItem(k))}catch{}
+ await A.deleteUser(u);$('s2').classList.add('hd');$('i').textContent='';$('u').innerHTML='';m(TX[lang].ok,true);setTimeout(()=>location.replace('/'),3000);
+ try{['alh_user_profile','alh_favorites'].forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch{}
 }catch(e){m(e.code==='auth/requires-recent-login'?TX[lang].rec:TX[lang].gen)}};
 </script>
 </body>
