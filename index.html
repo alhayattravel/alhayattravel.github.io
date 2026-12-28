@@ -2632,6 +2632,15 @@ window.handleGoogleSignIn=()=>{
  /* signInWithPopup يُستدعى مباشرة داخل حدث النقر (بدون await قبله)؛ لذلك يُحمَّل Firebase مسبقاً. يعمل كذلك داخل تطبيق Median (User-Agent مخصص) */
  if(!ready){init();msg(T('جارٍ التحضير… اضغط الزر مرة أخرى بعد لحظة.','Getting ready… tap the button again in a moment.'));return}
  const{A,F,auth,db}=ready;
+ /* داخل تطبيق Median: تسجيل جوجل الأصلي (Native) عبر الـ JS Bridge ثم Firebase بالـ idToken — بلا نافذة ولا إعادة توجيه، فلا يظهر خطأ missing initial state */
+ const MB=window.median||window.gonative;
+ if(/median|gonative/i.test(navigator.userAgent)&&MB&&MB.socialLogin&&MB.socialLogin.google){
+  MB.socialLogin.google.login({callback:async r=>{
+   if(!r||!r.idToken)return;
+   try{const{user}=await A.signInWithCredential(auth,A.GoogleAuthProvider.credential(r.idToken));await googleDone(F,db,user)}catch(e){msg(em(e))}
+  }});
+  return;
+ }
  const gp=new A.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
  A.signInWithPopup(auth,gp).then(({user})=>googleDone(F,db,user)).catch(e=>{if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;msg(e&&e.code==='auth/popup-blocked'?T('المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وأعد المحاولة.','Popup blocked. Allow popups and try again.'):em(e))});
 };
