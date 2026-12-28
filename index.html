@@ -629,8 +629,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-cars" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير السيارات والمركبات" data-en="Car &amp; Vehicle Rental">Car &amp; Vehicle Rental</span></h3>
  <p class="tp-sub" data-ar="قارن أسعار تأجير السيارات في وجهتك واحجز بأفضل سعر" data-en="Compare car rental prices at your destination and book at the best rate">Compare car rental prices at your destination and book at the best rate</p>
- <div class="al-card shadow-2xl"><div id="dcBox" style="min-height:260px"></div>
-  <a id="dcOpen" class="al-alt" target="_blank" rel="noopener sponsored" style="display:block;text-align:center;margin-top:.75rem"></a></div>
+ <div class="al-card shadow-2xl" style="border:1px solid rgba(212,175,55,.45);background:#0a1128"><div id="lrBox" style="min-height:320px"></div></div>
 </div>
 
 <!-- ESIM -->
@@ -2533,23 +2532,15 @@ function htInit(){
  htTexts();
 }
 
-/* ---------- تأجير السيارات (ويدجت المقارنة الرسمي) ---------- */
-const DC_AFF='Alhayattravels';
-const DC_TXT={ar:['ابحث عن سيارة','افتح البحث في نافذة جديدة','ابحث وقارن تأجير السيارات ووفّر حتى 70%!','اخترنا لك أفضل العروض من شركاء تأجير السيارات.'],en:['Search now','Open the search in a new window','Search and compare car rentals and save up to 70%!','We\'ve selected the best deals from our car rental partners.'],tr:['Araç ara','Aramayı yeni pencerede aç','Araç kiralamayı ara, karşılaştır ve %70\'e varan tasarruf et!','Araç kiralama ortaklarımızdan en iyi fırsatları seçtik.']};
-/* الويدجت يُنشأ عبر سكربت؛ نعيد إنشاءه عند تغيّر اللغة أو العملة ليتزامن معهما */
+/* ---------- تأجير السيارات (Localrent White Label) ---------- */
+/* locale: العربية والإنجليزية كما هي، والتركية تُمرَّر en (لم يُتحقق من دعمها) */
+const LR_LOC={ar:'ar',en:'en',tr:'en'};
+function lrSrc(loc,country,city){return '//tpwgts.com/content?trs=564484&shmarker=758619&locale='+loc+'&country='+country+'&city='+city+'&powered_by=false&campaign_id=87&promo_id=2466'}
 function dcMount(){
- const box=$('dcBox');if(!box||!$('page-cars').classList.contains('active-page'))return;
- const key=currentLang+'|'+curCode();if(box.dataset.k===key)return;box.dataset.k=key;
+ const box=$('lrBox');if(!box||!$('page-cars').classList.contains('active-page'))return;
+ const loc=LR_LOC[currentLang]||'en';if(box.dataset.k===loc)return;box.dataset.k=loc;
  box.innerHTML='';
- const X=DC_TXT[currentLang]||DC_TXT.en,sc=document.createElement('script');sc.id='dchwidget';sc.src='https://www.discovercars.com/wg.js';sc.async=true;
- const at={'data-dev-env':'com','data-location':'','data-date-pickup':'','data-date-dropoff':'','data-lang':currentLang,'data-currency':curCode().toLowerCase(),
-  'data-utm-source':DC_AFF,'data-utm-medium':'widget','data-aff-code':'a_aid','data-aff-value':DC_AFF,'data-autocomplete':'on',
-  'data-style-submit-bg-color':'#d4af37','data-style-submit-font-color':'#0a1128','data-style-form-bg-color':'#0a1128','data-style-form-font-color':'#ffffff','data-style-submit-text':X[0],'data-style-title-color':'#d4af37',
-  'data-title-text':X[2],'data-style_rounded_corners':'on','data-localization_currency_box':'on','data-layout_benefits':'on','data-layout_description':'on','data-layout_description_text':X[3],
-  'data-layout_logo_style':'on dark','data-layout_powered_by':'on','data-layout_style_form_bg_color':'#0a1128','data-layout_title':'on'};
- for(const k in at)sc.setAttribute(k,at[k]);
- box.appendChild(sc);
- const o=$('dcOpen');o.href='https://www.discovercars.com/?a_aid='+DC_AFF+'&utm_source='+DC_AFF+'&utm_medium=link';o.textContent=X[1];
+ const sc=document.createElement('script');sc.async=true;sc.charset='utf-8';sc.src=lrSrc(loc,153,68511);box.appendChild(sc);
 }
 function grcMount(){dcMount()}
 

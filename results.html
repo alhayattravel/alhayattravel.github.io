@@ -160,15 +160,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .rs-leg.on{background:#d4af37;color:#0a1128;border-color:#d4af37}
 .rs-leg.on b,.rs-leg.on small{color:#0a1128}
 .rs-box p{font-size:.75rem;color:#cbd5e1;line-height:1.7;margin:0 0 .75rem}
-.dc-g{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:.5rem 0 1rem}@media(min-width:768px){.dc-g{grid-template-columns:repeat(4,1fr)}}
-.dc-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:1rem .5rem;border-radius:.9rem;background:#0f1a3d;border:1px solid rgba(212,175,55,.35);text-decoration:none;transition:.15s}
-.dc-c:hover{border-color:#d4af37;transform:translateY(-2px)}
-.dc-i{width:3.2rem;height:3.2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,.14);border:1px solid #d4af37;color:#d4af37;font-size:1.35rem}
-.dc-n{color:#fff;font-weight:800;font-size:.9rem}.dc-s{color:#94a3b8;font-size:.7rem;line-height:1.5}.dc-m{color:#d4af37;font-size:.7rem;font-weight:700}
-.dc-b{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .9rem;justify-content:center}
-.dc-b li{color:#e2e8f0;font-size:.75rem;display:flex;align-items:center;gap:.4rem}.dc-b i{color:#d4af37}
-.dc-go{display:block;text-align:center;background:#d4af37;color:#0a1128;font-weight:800;font-size:.95rem;padding:.85rem 1rem;border-radius:.75rem;text-decoration:none;margin-bottom:1rem}
-.dc-go:hover{filter:brightness(1.08)}.dc-w{min-height:120px}
+.dc-w{min-height:120px}
 
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}[dir=rtl] *{letter-spacing:0!important}:is(h1,h2,h3,p,li,label){overflow-wrap:anywhere}.bg-clip-text{padding-inline:.15em}</style>
@@ -208,7 +200,7 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
   <div id="tpwl-modals"></div>
  </section>
  <section id="rsHotels" class="rs-box" style="display:none"><h2 id="rsHotelsT"></h2><div id="rsHotelsF"></div></section>
- <section id="rsCars" class="rs-box" style="display:none"><h2 id="rsCarsT"></h2><p id="rsCarsP"></p><div id="rsCarsG" class="dc-g"></div><ul id="rsCarsB" class="dc-b"></ul><a id="rsCarsGo" class="dc-go" target="_blank" rel="noopener sponsored"></a><div id="rsCarsW" class="dc-w"></div></section>
+ <section id="rsCars" class="rs-box" style="display:none"><h2 id="rsCarsT"></h2><p id="rsCarsP"></p><div id="rsCarsW" class="dc-w"></div></section>
 </main>
 
 <footer class="rs-foot">
@@ -400,33 +392,22 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');if(L==='en'||L==='tr')q.set('ljs',L);f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
-   /* السيارات المقترحة في مدينة الوصول (قسم 3: طيران ← فنادق ← سيارات) */
-   var AFF='Alhayattravels',LC=L==='ar'?'ar-EG-u-nu-latn':L==='tr'?'tr-TR':'en-GB';
+   /* السيارات في مدينة الوصول (قسم 3: طيران ← فنادق ← سيارات) — Localrent White Label.
+      LR_MAP: كود IATA ← رقم الدولة والمدينة عند الشريك. لا يوجد هنا إلا ما تأكدنا منه (دبي)؛ أضف أي مدينة جديدة بنفس الشكل. */
+   var LR_MAP={DXB:{c:153,i:68511}};
+   var hit=LR_MAP[code]||null,lc=hit?hit.c:153,li=hit?hit.i:68511;
+   var LRL={ar:'ar',en:'en',tr:'en'}[L]||'en';
+   var LC=L==='ar'?'ar-EG-u-nu-latn':L==='tr'?'tr-TR':'en-GB';
    var fd=function(d){try{return new Date(d+'T00:00:00Z').toLocaleDateString(LC,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}catch(e){return d}};
-   $('rsCarsT').textContent=L==='ar'?'سيارات مقترحة في مطار ومدينة '+shown+' من '+fd(cin)+' إلى '+fd(cout):L==='tr'?shown+' havalimanı ve şehrinde önerilen araçlar: '+fd(cin)+' – '+fd(cout):'Suggested cars at '+shown+' airport and city, '+fd(cin)+' to '+fd(cout);
-   $('rsCarsP').textContent=(L==='ar'?'الاستلام والتسليم في ':L==='tr'?'Alış ve teslim: ':'Pick-up and drop-off in ')+shown+' · '+fd(cin)+' → '+fd(cout);
-   var link='https://www.discovercars.com/?a_aid='+AFF+'&utm_source='+AFF+'&utm_medium=results&utm_campaign='+encodeURIComponent(code)+'&lang='+L+'&currency='+C.toUpperCase();
-   var CT=[['fa-car-side',{ar:'اقتصادية',en:'Economy',tr:'Ekonomik'},{ar:'الأوفر سعرًا للتنقل اليومي',en:'Best value for getting around',tr:'Günlük kullanım için en uygun'}],
-    ['fa-car',{ar:'سيدان متوسطة',en:'Compact / Sedan',tr:'Kompakt / Sedan'},{ar:'راحة وتوفير للوقود',en:'Comfortable and fuel-efficient',tr:'Konforlu ve yakıt tasarruflu'}],
-    ['fa-van-shuttle',{ar:'عائلية SUV',en:'Family SUV',tr:'Aile SUV'},{ar:'مساحة للعائلة والحقائب',en:'Room for family and luggage',tr:'Aile ve bagaj için geniş'}],
-    ['fa-gem',{ar:'فاخرة',en:'Luxury',tr:'Lüks'},{ar:'تجربة قيادة راقية',en:'A premium driving experience',tr:'Üst düzey sürüş deneyimi'}]];
-   var go={ar:'عرض جميع السيارات والأسعار في '+shown,en:'View all cars and prices in '+shown,tr:shown+' şehrindeki tüm araçları ve fiyatları gör'}[L]||'';
-   var g=$('rsCarsG');g.innerHTML='';
-   CT.forEach(function(c){var a=document.createElement('a');a.className='dc-c';a.href=link;a.target='_blank';a.rel='noopener sponsored';
-    a.innerHTML='<span class="dc-i"><i class="fa-solid '+c[0]+'"></i></span><span class="dc-n"></span><span class="dc-s"></span><span class="dc-m"></span>';
-    a.children[1].textContent=c[1][L]||c[1].en;a.children[2].textContent=c[2][L]||c[2].en;a.children[3].textContent={ar:'عرض الأسعار ←',en:'See prices →',tr:'Fiyatları gör →'}[L];g.appendChild(a)});
-   var BN={ar:['إلغاء مجاني قبل 48 ساعة','بدون رسوم خفية','مقارنة أكثر من 1,000 شركة'],en:['Free cancellation up to 48 hours before','No hidden fees','Compare 1,000+ companies'],tr:['48 saate kadar ücretsiz iptal','Gizli ücret yok','1.000+ şirketi karşılaştırın']}[L];
-   $('rsCarsB').innerHTML='';BN.forEach(function(t){var li=document.createElement('li');li.innerHTML='<i class="fa-solid fa-circle-check"></i><span></span>';li.lastChild.textContent=t;$('rsCarsB').appendChild(li)});
-   var gl=$('rsCarsGo');gl.href=link;gl.textContent=go;
-   /* نموذج بحث بهوية الموقع وبالمدينة معبّأة مسبقًا، بلغة وعملة الصفحة */
-   var sc=document.createElement('script');sc.id='dchwidget';sc.src='https://www.discovercars.com/wg.js';sc.async=true;
-   var WT={ar:['ابحث عن سيارة','ابحث وقارن تأجير السيارات ووفّر حتى 70%!','اخترنا لك أفضل العروض من شركاء تأجير السيارات.'],en:['Search now','Search and compare car rentals and save up to 70%!','We\'ve selected the best deals from our car rental partners.'],tr:['Araç ara','Araç kiralamayı ara, karşılaştır ve %70\'e varan tasarruf et!','Araç kiralama ortaklarımızdan en iyi fırsatları seçtik.']}[L];
-   var at={'data-dev-env':'com','data-location':addr,'data-date-pickup':cin,'data-date-dropoff':cout,'data-lang':L,'data-currency':C.toLowerCase(),
-    'data-utm-source':AFF,'data-utm-medium':'widget','data-aff-code':'a_aid','data-aff-value':AFF,'data-autocomplete':'on',
-    'data-style-submit-bg-color':'#d4af37','data-style-submit-font-color':'#0a1128','data-style-form-bg-color':'#0a1128','data-style-form-font-color':'#ffffff','data-style-submit-text':WT[0],'data-style-title-color':'#d4af37',
-    'data-title-text':WT[1],'data-style_rounded_corners':'on','data-localization_currency_box':'on','data-layout_benefits':'on','data-layout_description':'on','data-layout_description_text':WT[2],
-    'data-layout_logo_style':'on dark','data-layout_powered_by':'on','data-layout_style_form_bg_color':'#0a1128','data-layout_title':'on'};
-   for(var k in at)sc.setAttribute(k,at[k]);
+   if(hit){
+    $('rsCarsT').textContent=L==='ar'?'سيارات للإيجار في '+shown:L==='tr'?shown+' şehrinde kiralık araçlar':'Cars for rent in '+shown;
+    $('rsCarsP').textContent=(L==='ar'?'رحلتك: ':L==='tr'?'Seyahatiniz: ':'Your trip: ')+fd(cin)+' → '+fd(cout);
+   }else{
+    $('rsCarsT').textContent=L==='ar'?'استأجر سيارتك':L==='tr'?'Aracınızı kiralayın':'Rent your car';
+    $('rsCarsP').textContent=L==='ar'?'اختر مدينتك من داخل البحث أدناه.':L==='tr'?'Şehrinizi aşağıdaki aramadan seçin.':'Choose your city in the search below.';
+   }
+   var sc=document.createElement('script');sc.async=true;sc.charset='utf-8';
+   sc.src='//tpwgts.com/content?trs=564484&shmarker=758619&locale='+LRL+'&country='+lc+'&city='+li+'&powered_by=false&campaign_id=87&promo_id=2466';
    $('rsCarsW').appendChild(sc);$('rsCars').style.display='block';
   });
  })();
