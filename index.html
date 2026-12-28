@@ -14,6 +14,7 @@
 <meta name='impact-site-verification' value='205e3b64-53f4-49c8-ad99-dfd9890779ae'>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="google-site-verification" content="i2oYi7YOyorHAFlzKlTg6BhvRzC8QrYAVndhY6x5zz0" />
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(sw){sw.unregister()})}).catch(function(){})}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00B4D8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2622,16 +2623,20 @@ window.saveNewsletter=async e=>{const{F,db}=await init();await F.setDoc(F.doc(db
 /* داخل تطبيق أندرويد (Median/GoNative): جوجل يمنع OAuth في WebView (disallowed_useragent) فنكتفي بالبريد وكلمة المرور */
 window.IN_APP=/median|gonative|; wv\)|\bwv\b/i.test(navigator.userAgent);
 if(window.IN_APP){const st=document.createElement('style');st.textContent='#googleSignInBtn,#googleDivider{display:none!important}';document.head.appendChild(st)}
-window.handleGoogleSignIn=async()=>{
- if(window.IN_APP)return msg(T('تسجيل الدخول بجوجل غير متاح داخل التطبيق. استخدم البريد وكلمة المرور.','Google sign-in is not available inside the app. Please use email and password.'));
- try{
-  const f=ready||await init();
-  const{user}=await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider());
-  const r=f.F.doc(f.db,'users',user.uid);
-  if(!(await f.F.getDoc(r)).exists())await f.F.setDoc(r,{email:user.email,name:user.displayName||user.email.split('@')[0],dob:'',phone:user.phoneNumber||''});
-  loginUserSuccess(await profile(f.F,f.db,user));
- }catch(e){msg(em(e))}
+window.handleGoogleSignIn=()=>{
+ if(window.IN_APP){msg(T('تسجيل الدخول بجوجل غير متاح داخل التطبيق. استخدم البريد وكلمة المرور.','Google sign-in is not available inside the app. Please use email and password.'));return}
+ /* signInWithPopup يجب أن يُستدعى مباشرة داخل حدث النقر (بدون await قبله) كي لا يحظره متصفح الجوال؛ لذلك يُحمَّل Firebase مسبقاً */
+ if(!ready){init();msg(T('جارٍ التحضير… اضغط الزر مرة أخرى بعد لحظة.','Getting ready… tap the button again in a moment.'));return}
+ const{A,F,auth,db}=ready;
+ const gp=new A.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
+ A.signInWithPopup(auth,gp).then(async({user})=>{
+  const r=F.doc(db,'users',user.uid);
+  try{if(!(await F.getDoc(r)).exists())await F.setDoc(r,{email:user.email,name:user.displayName||user.email.split('@')[0],dob:'',phone:user.phoneNumber||''});else await F.setDoc(r,{email:user.email},{merge:true})}catch(e){console.warn(e)}
+  loginUserSuccess(await profile(F,db,user));closeModal('loginModal');
+ }).catch(e=>{if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;msg(e&&e.code==='auth/popup-blocked'?T('المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وأعد المحاولة.','Popup blocked. Allow popups and try again.'):em(e))});
 };
+/* تحميل Firebase مسبقاً ليكون زر Google جاهزاً عند النقر */
+addEventListener('load',()=>window.requestIdleCallback?requestIdleCallback(()=>init(),{timeout:3000}):setTimeout(init,1500));
 
 window.submitAuth=async()=>{
  const email=$('email').value.trim(),pass=$('password').value;msg('');
