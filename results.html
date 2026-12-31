@@ -390,17 +390,13 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');if(L==='en'||L==='tr')q.set('ljs',L);f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
-   /* تأجير السيارات في مدينة الوصول (قسم 3: طيران ← فنادق ← سيارة) */
-   var GP={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
-   $('rsCarsT').textContent=L==='ar'?'استأجر سيارتك في '+shown+' بأفضل سعر':L==='tr'?shown+' şehrinde en iyi fiyatla araç kiralayın':'Rent your car in '+shown+' at the best price';
+   /* سيارة في مدينة الوصول: بطاقة ذكية تفتح محرك السيارات مع تعبئة المطار والتواريخ تلقائياً */
+   $('rsCarsT').textContent=L==='ar'?'هل تحتاج سيارة في '+shown+'؟':L==='tr'?shown+' şehrinde araca mı ihtiyacınız var?':'Need a car in '+shown+'?';
    $('rsCarsP').textContent=(L==='ar'?'الاستلام: ':L==='tr'?'Teslim alma: ':'Pick-up: ')+shown+' · '+cin+' → '+cout;
-   var gd=function(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return m?m[3]+'.'+m[2]+'.'+m[1]:''};
-   var cu=new URL('https://getrentacar.com/'+(GP[L]||GP.en)+'/widget');
-   cu.searchParams.set('widget_id','40');cu.searchParams.set('track_id','4163c9ea20d549248fe6c3d0b-758619');cu.searchParams.set('currency',C.toUpperCase());
-   /* المدينة وتواريخ الرحلة تُمرَّر مباشرة لإطار السيارات */
-   cu.searchParams.set('pickup[location]',addr);cu.searchParams.set('pickup[date]',gd(cin));cu.searchParams.set('return[date]',gd(cout));
-   var cf=document.createElement('iframe');cf.src=cu.toString();cf.title='Car rental';cf.loading='lazy';cf.style.height='720px';
-   $('rsCarsF').appendChild(cf);$('rsCars').style.display='block';
+   var cu='index.html?'+new URLSearchParams({go:'cars',cl:code,cn:shown,cf:cin,ct:cout}).toString();
+   var ca=document.createElement('a');ca.className='bt';ca.href=cu;ca.style.cssText='background:#d4af37;color:#0a1128;font-weight:800;padding:.7rem 1.2rem;font-size:.85rem';
+   ca.textContent=L==='ar'?'ابحث عن سيارات جاهزة لرحلتك':L==='tr'?'Yolculuğunuza uygun araçları görün':'See cars ready for your trip';
+   $('rsCarsF').appendChild(ca);$('rsCars').style.display='block';
   });
  })();
 

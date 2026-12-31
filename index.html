@@ -437,6 +437,116 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .grc-card{background:#0a1128;border:1px solid #d4af37;border-radius:1.25rem;padding:.6rem .6rem 90px}
 .grc-card iframe{display:block;width:100%;border:0;border-radius:.8rem;background:#fff}
 .al-alt{display:block;text-align:center;font-size:.75rem;color:#d4af37;text-decoration:underline;margin-top:.7rem}
+/* ===== محرك السيارات (cx-) ===== */
+.cx-fld{position:relative}
+.cx-loc{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.9rem;text-align:start;background:#111a36;border:1px solid #2a3760;border-radius:.75rem;padding:.5rem .8rem;color:#fff;font-size:.84rem;cursor:pointer}
+.cx-loc:hover,.cx-loc:focus-visible{border-color:#d4af37;outline:0}
+.cx-loc svg{flex:none;width:1.2rem;height:1.2rem;color:#d4af37}
+.cx-loc .cx-ph{color:#7d8bb0}
+.cx-loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-chk{display:flex;align-items:center;gap:.55rem;font-size:.78rem;color:#cbd5e1;cursor:pointer;user-select:none}
+.cx-chk input{width:1.05rem;height:1.05rem;accent-color:#d4af37}
+.cx-i{width:1.3rem;height:1.3rem;border-radius:50%;border:1px solid #d4af37;color:#d4af37;background:0;font-size:.7rem;font-weight:800;line-height:1;cursor:pointer}
+.cx-info{font-size:.72rem;line-height:1.6;color:#94a3b8;background:#0d1633;border:1px solid #26335f;border-radius:.7rem;padding:.6rem .75rem}
+.cx-dt{display:grid;grid-template-columns:1fr 6.2rem;gap:.4rem}
+.cx-dt select{appearance:none}
+.cx-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,6,18,.78);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+.cx-ov[hidden],.cx-page[hidden],.cx-dr[hidden]{display:none}
+.cx-sheet{width:min(34rem,100%);max-height:92vh;display:flex;flex-direction:column;background:#0a1128;border:1px solid rgba(212,175,55,.4);border-radius:1.25rem 1.25rem 0 0}
+@media(min-width:640px){.cx-ov{align-items:center}.cx-sheet{border-radius:1.25rem;max-height:80vh}}
+.cx-sh-h{display:flex;align-items:center;gap:.5rem;padding:.8rem;border-bottom:1px solid #1e2a52}
+.cx-sh-h input{flex:1;min-width:0;height:2.7rem;background:#111a36;border:1px solid #2a3760;border-radius:.75rem;padding:0 .8rem;color:#fff;font-size:.9rem;outline:0}
+.cx-sh-h input:focus{border-color:#d4af37}
+.cx-x{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#111a36;border:1px solid #2a3760;color:#fff;cursor:pointer;font-size:1rem}
+.cx-sh-b{overflow-y:auto;padding:.4rem .4rem 1rem}
+.cx-sec{font-size:.68rem;letter-spacing:.04em;color:#d4af37;font-weight:800;padding:.8rem .7rem .3rem}
+.cx-row{display:flex;align-items:center;gap:.7rem;width:100%;text-align:start;background:0;border:0;border-radius:.7rem;padding:.6rem .7rem;color:#fff;cursor:pointer}
+.cx-row:hover,.cx-row:focus-visible{background:#111a36;outline:0}
+.cx-row .e{flex:none;width:1.8rem;text-align:center;font-size:1.1rem}
+.cx-row b{display:block;font-size:.85rem;font-weight:700}
+.cx-row small{display:block;font-size:.7rem;color:#8b99bd;margin-top:.1rem}
+.cx-note{padding:.8rem .9rem;font-size:.78rem;color:#94a3b8}
+.cx-page{position:fixed;inset:0;z-index:8500;background:#070d20;overflow-y:auto;overscroll-behavior:contain}
+.cx-top{position:sticky;top:0;z-index:5;background:#0a1128;border-bottom:1px solid #1e2a52}
+.cx-top-in{max-width:62rem;margin:0 auto;padding:.6rem .8rem;display:flex;align-items:center;gap:.6rem}
+.cx-back{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#111a36;border:1px solid #2a3760;color:#fff;cursor:pointer}
+[dir=rtl] .cx-back i{transform:scaleX(-1)}
+.cx-sum{flex:1;min-width:0;cursor:pointer;background:#111a36;border:1px solid #2a3760;border-radius:.8rem;padding:.35rem .8rem;text-align:start;color:#fff}
+.cx-sum b{display:block;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-sum small{display:block;font-size:.68rem;color:#94a3b8}
+.cx-edit{flex:none;background:#d4af37;color:#0a1128;border:0;border-radius:.7rem;font-weight:800;font-size:.75rem;padding:.55rem .8rem;cursor:pointer}
+.cx-chips{max-width:62rem;margin:0 auto;padding:0 .8rem .6rem;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none}
+.cx-chip{flex:none;display:inline-flex;align-items:center;gap:.35rem;background:#111a36;border:1px solid #2a3760;color:#e2e8f0;border-radius:999px;padding:.4rem .8rem;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.cx-chip.on{border-color:#d4af37;color:#d4af37}
+.cx-chip em{font-style:normal;background:#d4af37;color:#0a1128;border-radius:999px;min-width:1.1rem;height:1.1rem;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem}
+.cx-main{max-width:62rem;margin:0 auto;padding:.8rem .8rem 4rem}
+.cx-count{font-size:.95rem;font-weight:800;color:#fff}
+.cx-tr{font-size:.7rem;color:#8b99bd;margin:.2rem 0 .8rem;line-height:1.6}
+.cx-card{background:#0f172a;border:1px solid rgba(212,175,55,.22);border-radius:1.1rem;margin-bottom:.8rem;overflow:hidden}
+.cx-card:hover{border-color:rgba(212,175,55,.55)}
+.cx-c{display:grid;gap:.6rem;padding:.9rem}
+@media(min-width:640px){.cx-c{grid-template-columns:13rem 1fr 11rem;align-items:center}}
+.cx-img{position:relative;display:flex;align-items:center;justify-content:center;min-height:6.5rem;background:#0a1128;border-radius:.8rem}
+.cx-img img{max-width:100%;max-height:7.5rem;object-fit:contain}
+.cx-img .ph{font-size:2.4rem;opacity:.5}
+.cx-fav{position:absolute;top:.3rem;inset-inline-end:.3rem;width:2rem;height:2rem;border-radius:50%;background:rgba(10,17,40,.85);border:1px solid #2a3760;color:#cbd5e1;cursor:pointer}
+.cx-fav.on{color:#f43f5e;border-color:#f43f5e}
+.cx-nm{font-size:1rem;font-weight:800;color:#fff}
+.cx-sm{font-size:.72rem;color:#94a3b8;margin-top:.1rem}
+.cx-ic{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.55rem 0;font-size:.76rem;color:#cbd5e1}
+.cx-ic span{display:inline-flex;align-items:center;gap:.3rem}
+.cx-ic i{color:#d4af37;font-size:.8rem}
+.cx-pk{font-size:.72rem;color:#94a3b8;line-height:1.5}
+.cx-bd{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.cx-bd span{font-size:.66rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:.5rem;padding:.15rem .45rem}
+.cx-sp{display:flex;align-items:center;gap:.45rem;margin-bottom:.55rem}
+.cx-sp img{height:1.5rem;max-width:4.5rem;object-fit:contain;background:#fff;border-radius:.3rem;padding:.1rem .25rem}
+.cx-sp b{font-size:.76rem;color:#e2e8f0}
+.cx-sp small{color:#fbbf24;font-size:.7rem}
+.cx-pr{text-align:end}
+@media(max-width:639px){.cx-pr{display:flex;align-items:center;justify-content:space-between;gap:.6rem}}
+.cx-pv{font-size:1.35rem;font-weight:900;color:#fff;line-height:1.1}
+.cx-pl{font-size:.66rem;color:#94a3b8}
+.cx-go{display:block;text-align:center;background:#d4af37;color:#0a1128;font-weight:800;font-size:.82rem;border:0;border-radius:.75rem;padding:.65rem .9rem;margin-top:.5rem;cursor:pointer;text-decoration:none}
+.cx-go:hover{filter:brightness(1.08)}
+.cx-go.off{opacity:.45;pointer-events:none}
+.cx-more{display:none;border-top:1px solid #1e2a52;padding:.4rem .9rem .8rem}
+.cx-card.open .cx-more{display:block}
+.cx-of{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed #1e2a52}
+.cx-of:last-child{border:0}
+.cx-btn2{display:block;width:100%;background:#111a36;color:#d4af37;border:1px solid #d4af37;border-radius:.75rem;padding:.7rem;font-weight:800;font-size:.82rem;cursor:pointer;margin:.4rem 0 1rem}
+.cx-skel{height:9.5rem;border-radius:1.1rem;margin-bottom:.8rem;background:linear-gradient(90deg,#0f172a 25%,#16203f 50%,#0f172a 75%);background-size:200% 100%;animation:cxs 1.2s infinite}
+@keyframes cxs{to{background-position:-200% 0}}
+.cx-dr{position:fixed;inset:0;z-index:9100;background:rgba(3,6,18,.7)}
+.cx-dp{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(26rem,100%);background:#0a1128;border-inline-start:1px solid rgba(212,175,55,.4);display:flex;flex-direction:column}
+.cx-dh{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;border-bottom:1px solid #1e2a52;font-weight:800;color:#fff}
+.cx-db{flex:1;overflow-y:auto;padding:.4rem 1rem 1rem}
+.cx-df{display:flex;gap:.6rem;padding:.8rem 1rem;border-top:1px solid #1e2a52;background:#0a1128}
+.cx-df button{flex:1;border-radius:.75rem;font-weight:800;font-size:.82rem;padding:.75rem;cursor:pointer}
+.cx-rs{background:#111a36;color:#e2e8f0;border:1px solid #2a3760}
+.cx-ap{background:#d4af37;color:#0a1128;border:0}
+.cx-fs{padding:.8rem 0;border-bottom:1px solid #16214a}
+.cx-fs h4{font-size:.8rem;font-weight:800;color:#fff;margin-bottom:.55rem}
+.cx-fo{display:flex;align-items:center;gap:.55rem;padding:.3rem 0;font-size:.78rem;color:#cbd5e1;cursor:pointer}
+.cx-fo input{width:1rem;height:1rem;accent-color:#d4af37}
+.cx-fo small{display:block;color:#7d8bb0;font-size:.66rem}
+.cx-fo .r{margin-inline-start:auto;color:#94a3b8;font-size:.72rem}
+.cx-sg{display:flex;flex-wrap:wrap;gap:.4rem}
+.cx-pill{background:#111a36;color:#e2e8f0;border:1px solid #2a3760;border-radius:.7rem;padding:.4rem .8rem;font-size:.76rem;font-weight:700;cursor:pointer}
+.cx-pill.on{border-color:#d4af37;color:#d4af37;background:rgba(212,175,55,.08)}
+.cx-tg{display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem}
+.cx-tc{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:#111a36;border:1px solid #2a3760;border-radius:.8rem;padding:.5rem .3rem;color:#e2e8f0;font-size:.72rem;font-weight:700;cursor:pointer}
+.cx-tc.on{border-color:#d4af37;color:#d4af37}
+.cx-tc img{height:2.6rem;max-width:100%;object-fit:contain}
+.cx-tc small{color:#7d8bb0;font-weight:500}
+.cx-rg{position:relative;height:1.8rem;margin:.2rem .4rem 0}
+.cx-rg input[type=range]{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.cx-rg input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:1.2rem;height:1.2rem;border-radius:50%;background:#d4af37;border:2px solid #0a1128;cursor:pointer}
+.cx-rg input[type=range]::-moz-range-thumb{pointer-events:auto;width:1.2rem;height:1.2rem;border-radius:50%;background:#d4af37;border:2px solid #0a1128;cursor:pointer}
+.cx-rg:before{content:'';position:absolute;inset-inline:0;top:50%;height:4px;margin-top:-2px;background:#26335f;border-radius:4px}
+.cx-pi{display:flex;gap:.5rem;margin-top:.5rem}
+.cx-pi input{flex:1;min-width:0;height:2.4rem;background:#111a36;border:1px solid #2a3760;border-radius:.6rem;color:#fff;padding:0 .6rem;font-size:.8rem}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white pb-24">
@@ -629,18 +739,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-cars" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-car-side text-amber-400"></i><span data-ar="تأجير السيارات والمركبات" data-en="Car &amp; Vehicle Rental">Car &amp; Vehicle Rental</span></h3>
  <p class="tp-sub" data-ar="قارن عروض السيارات والدراجات النارية والمركبات في وجهتك" data-en="Compare cars, motorcycles and other vehicles at your destination">Compare cars, motorcycles and other vehicles at your destination</p>
- <div class="al-card shadow-2xl">
-  <form id="crForm" class="al-form" onsubmit="event.preventDefault();crSearch()" novalidate autocomplete="off">
-   <div class="ac-wrap al-field"><label class="lb" for="crCity" data-ar="مدينة أو مطار الاستلام" data-en="Pick-up city or airport">Pick-up city or airport</label><input id="crCity" class="in" style="padding-inline-start:2.6rem" dir="auto" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCr"><div id="acCr" class="ac-list" role="listbox"></div><svg class="al-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
-   <div class="al-2">
-    <div><label class="lb" for="crFrom" data-ar="تاريخ الاستلام" data-en="Pick-up date">Pick-up date</label><input id="crFrom" class="in" type="date"></div>
-    <div><label class="lb" for="crTo" data-ar="تاريخ التسليم" data-en="Return date">Return date</label><input id="crTo" class="in" type="date"></div>
-   </div>
-   <p id="crMsg" class="al-msg" aria-live="polite"></p>
-   <button type="submit" class="al-gold"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="بحث عن سيارة" data-en="Search cars">Search cars</span></button>
-  </form>
- </div>
- <div id="crRes" class="al-frame"></div>
+ <div id="crFormBox"></div>
 </div>
 
 <!-- ESIM -->
@@ -2395,7 +2494,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  {const sl=localStorage.getItem('alh_lang');if(sl==='ar'||sl==='tr')switchLanguage(sl);else authUI();}
  updateBottomIndicator(0);
  bootFromUrl();
- try{let g=new URLSearchParams(location.search).get('go');if(g==='transfers')g='cars';if(['flights','hotels','cars','esim','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname)}}catch{}
+ try{const sp=new URLSearchParams(location.search);let g=sp.get('go');if(g==='transfers')g='cars';if(['flights','hotels','cars','esim','tours'].includes(g)){navigateTo(g);history.replaceState(null,'',location.pathname);if(g==='cars'&&(sp.get('cl')||sp.get('cn')))crFromUrl(sp)}}catch{}
 });
 </script>
 
@@ -2543,42 +2642,412 @@ function htInit(){
  htTexts();
 }
 
-/* ---------- تأجير المركبات (GetRentacar) ---------- */
+/* ---------- محرك السيارات (Worker /api/cars/*) ---------- */
 const GRC_PATH={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
 const GRC_TRACK='4163c9ea20d549248fe6c3d0b-758619';
 const grcFmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}.${m[2]}.${m[1]}`:''};
-/* رابط إطار GetRentacar: اللغة والعملة دائماً، والمدينة والتواريخ عند توفرها (pickup[location] / pickup[date] / return[date] بصيغة DD.MM.YYYY) */
+/* بديل احتياطي فقط (إن تعذّر الـ API): إطار GetRentacar */
 function grcUrl(o){
  const u=new URL(`https://getrentacar.com/${GRC_PATH[currentLang]||GRC_PATH.en}/widget`);
  u.searchParams.set('widget_id','40');u.searchParams.set('track_id',GRC_TRACK);u.searchParams.set('currency',curCode().toUpperCase());
  if(o&&o.city){u.searchParams.set('pickup[location]',o.city);u.searchParams.set('pickup[date]',grcFmt(o.from));u.searchParams.set('return[date]',grcFmt(o.to))}
  return u.toString();
 }
-const CR={last:null};
-function crShow(){
- if(!CR.last)return;
- const src=grcUrl(CR.last),box=$('crRes'),f=box.querySelector('iframe');
- if(f&&f.src===src)return;
- frame(box,src,720,'Car rental');
- const a=document.createElement('a');a.className='al-alt';a.target='_blank';a.rel='noopener sponsored';a.href=src;a.textContent=T('لا تظهر السيارات؟ افتح النتائج في نافذة جديدة','Cars not showing? Open the results in a new window');box.appendChild(a);
+const CXT={
+ puL:['موقع استلام السيارة','Pick-up location','Teslim alma yeri'],
+ doL:['موقع تسليم السيارة','Drop-off location','Teslim etme yeri'],
+ puPh:['مدينة أو مطار أو محطة','City, airport or station','Şehir, havalimanı veya istasyon'],
+ diff:['+ إعادة السيارة في موقع آخر؟','+ Return the car at a different location?','+ Aracı başka bir yerde teslim et?'],
+ pd:['تاريخ الاستلام','Pick-up date','Alış tarihi'],dd:['تاريخ التسليم','Drop-off date','Teslim tarihi'],
+ over:['يتجاوز سن السائق 25 عاماً','Driver aged over 25','Sürücü 25 yaşından büyük'],
+ info:['قد تفرض شركات التأجير رسماً إضافياً على السائقين الأصغر من 25 عاماً، وقد يختلف توفر السيارات حسب العمر.','Rental companies may charge a young-driver fee under 25, and availability can depend on age.','Kiralama şirketleri 25 yaş altı sürücülerden ek ücret alabilir; araç seçenekleri yaşa göre değişebilir.'],
+ age:['عمر السائق (18 - 99)','Driver age (18 - 99)','Sürücü yaşı (18 - 99)'],
+ search:['بحث عن سيارة','Search cars','Araç ara'],
+ cur:['موقعي الحالي','My current location','Mevcut konumum'],
+ curS:['يُحدَّد تقريباً من اتصالك دون GPS','Estimated from your connection, no GPS','Bağlantınızdan tahmin edilir, GPS yok'],
+ rec:['عمليات البحث الأخيرة','Recent searches','Son aramalar'],pop:['الوجهات الأكثر شعبية','Most popular destinations','En popüler yerler'],
+ res:['نتائج البحث','Search results','Arama sonuçları'],
+ typing:['اكتب للبحث...','Type to search...','Aramak için yazın...'],none:['لا توجد نتائج مطابقة','No matching locations','Eşleşen yer bulunamadı'],
+ geoFail:['تعذّر تحديد موقعك، اكتب اسم المدينة أو المطار.','Could not detect your location, type a city or airport.','Konumunuz bulunamadı; şehir veya havalimanı yazın.'],
+ vPu:['اختر موقع استلام السيارة','Choose a pick-up location','Teslim alma yerini seçin'],
+ vDo:['اختر موقع التسليم','Choose a drop-off location','Teslim etme yerini seçin'],
+ vD1:['اختر تاريخ استلام صحيحاً','Choose a valid pick-up date','Geçerli bir alış tarihi seçin'],
+ vD2:['وقت التسليم يجب أن يكون بعد وقت الاستلام','Drop-off must be after pick-up','Teslim, alıştan sonra olmalı'],
+ vAge:['أدخل عمراً بين 18 و 99','Enter an age between 18 and 99','18 ile 99 arasında bir yaş girin'],
+ edit:['تعديل','Edit','Düzenle'],filters:['تصفية','Filters','Filtrele'],sort:['تصنيف حسب','Sort by','Sırala'],
+ ctype:['نوع السيارة','Car type','Araç tipi'],cpick:['استلام السيارة','Pick-up','Teslim alma'],
+ rcount:['نتيجة','results','sonuç'],
+ sRec:['الموصى به','Recommended','Önerilen'],sLow:['الأرخص','Cheapest','En ucuz'],sTop:['الأعلى تقييماً','Top rated','En yüksek puan'],
+ trn:['الترتيب الموصى به يعتمد على السعر والتقييم ومرونة الإلغاء. قد نتلقى عمولة من الشركة عند الحجز دون أي تكلفة إضافية عليك.','The recommended order weighs price, rating and cancellation flexibility. We may earn a commission when you book, at no extra cost to you.','Önerilen sıralama fiyat, puan ve iptal esnekliğine bakar. Rezervasyonda size ek maliyet olmadan komisyon alabiliriz.'],
+ similar:['أو مشابهة','or similar','veya benzeri'],
+ pk:['استلام السيارة','Pick-up','Teslim alma'],
+ book:['احجز الآن','Book now','Şimdi rezervasyon yap'],det:['عرض تفاصيل الحجز','View booking details','Rezervasyon ayrıntıları'],
+ offers:['عروض','offers','teklif'],total:['السعر الإجمالي','Total price','Toplam fiyat'],
+ unl:['أميال غير محدودة','Unlimited mileage','Sınırsız kilometre'],fc:['إلغاء مجاني','Free cancellation','Ücretsiz iptal'],
+ pl:['الدفع عند الاستلام','Pay at pick-up','Teslimde ödeme'],df:['بدون تأمين مالي','No deposit','Depozitosuz'],ic:['تأكيد فوري','Instant confirmation','Anında onay'],
+ auto:['أوتوماتيك','Automatic','Otomatik'],man:['يدوي','Manual','Manuel'],ac:['تكييف','A/C','Klima'],
+ more:['عرض المزيد','Show more','Daha fazla göster'],
+ empty:['لا توجد سيارات مطابقة. جرّب تغيير الفلاتر أو التواريخ.','No cars match. Try changing the filters or dates.','Eşleşen araç yok. Filtreleri veya tarihleri değiştirin.'],
+ fail:['تعذّر تحميل العروض الآن. هذه نتائج بديلة:','Offers could not be loaded now. Alternative results:','Teklifler şu an yüklenemedi. Alternatif sonuçlar:'],
+ alt:['لا تظهر السيارات؟ افتح النتائج في نافذة جديدة','Cars not showing? Open the results in a new window','Araçlar görünmüyor mu? Sonuçları yeni pencerede açın'],
+ fTerm:['استلام من مبنى المطار','Terminal pick-up','Terminalden teslim alma'],fTermS:['اذهب مباشرة إلى المكتب داخل المبنى','Collect directly inside the terminal','Doğrudan terminaldeki ofisten alın'],
+ fUnl:['أميال غير محدودة','Unlimited mileage','Sınırsız kilometre'],fUnlS:['قُد بلا حدّ للمسافة','Drive as far as you like','İstediğiniz kadar sürün'],
+ fFc:['إلغاء مجاني','Free cancellation','Ücretsiz iptal'],fFcS:['غيّر خططك دون رسوم','Change plans without a fee','Ücretsiz plan değişikliği'],
+ fPl:['الدفع عند الوصول','Pay at pick-up','Teslimde ödeme'],fPlS:['ادفع كل المبلغ أو جزءاً منه عند الاستلام','Pay all or part when you collect','Ödemenin tamamını veya bir kısmını teslimde yapın'],
+ fFf:['سياسة الوقود العادلة','Fair fuel policy','Adil yakıt politikası'],fFfS:['استلمها ممتلئة وأعدها ممتلئة','Full to full','Dolu al, dolu teslim et'],
+ seats:['المقاعد','Seats','Koltuk'],price:['السعر','Price','Fiyat'],min:['الأقل','Min','En az'],max:['الأعلى','Max','En çok'],
+ trans:['ناقل الحركة','Transmission','Vites'],feat:['الخصائص','Features'
+ ,'Özellikler'],f4:['دفع رباعي','4x4','4x4'],
+ sup:['المورّد','Supplier','Tedarikçi'],selAll:['اختيار الكل','Select all','Tümünü seç'],showAll:['عرض جميع الموردين','Show all suppliers','Tüm tedarikçileri göster'],
+ reset:['إعادة تعيين','Reset','Sıfırla'],show:['عرض','Show','Göster'],close:['إغلاق','Close','Kapat'],
+ pShuttle:['حافلة مجانية','Free shuttle bus','Ücretsiz servis'],pTerm:['مبنى المسافرين','Terminal','Terminal'],pMeet:['اللقاء والترحيب','Meet & greet','Karşılama'],
+ t_small:['صغيرة الحجم','Small','Küçük'],t_medium:['متوسطة الحجم','Medium','Orta'],t_large:['كبيرة الحجم','Large','Büyük'],t_suv:['SUV','SUV','SUV'],t_lux:['فاخرة','Luxury','Lüks'],t_people:['سيارة نقل ركاب','People carrier','Minivan'],t_van:['فان','Van','Van'],
+ airport:['مطار','Airport','Havalimanı'],
+ nights:['ليالٍ','days','gün']
+};
+const cx=k=>{const a=CXT[k];return a?(currentLang==='ar'?a[0]:currentLang==='tr'?a[2]:a[1]):k};
+const CX_POP=[
+ {t:'airport',n:['مطار دبي الدولي (DXB)','Dubai International Airport (DXB)','Dubai Uluslararası Havalimanı (DXB)'],s:['الإمارات','United Arab Emirates','Birleşik Arap Emirlikleri'],loc:{iata:'DXB'}},
+ {t:'airport',n:['مطار الملكة علياء (AMM)','Queen Alia International Airport (AMM)','Kraliçe Alia Havalimanı (AMM)'],s:['الأردن','Jordan','Ürdün'],loc:{iata:'AMM'}},
+ {t:'airport',n:['مطار هيثرو (LHR)','London Heathrow Airport (LHR)','Londra Heathrow (LHR)'],s:['المملكة المتحدة','United Kingdom','Birleşik Krallık'],loc:{iata:'LHR'}},
+ {t:'airport',n:['مطار القاهرة الدولي (CAI)','Cairo International Airport (CAI)','Kahire Havalimanı (CAI)'],s:['مصر','Egypt','Mısır'],loc:{iata:'CAI'}},
+ {t:'airport',n:['مطار إسطنبول (IST)','Istanbul Airport (IST)','İstanbul Havalimanı (IST)'],s:['تركيا','Türkiye','Türkiye'],loc:{iata:'IST'}},
+ {t:'city',n:['دبي','Dubai','Dubai'],s:['الإمارات','United Arab Emirates','Birleşik Arap Emirlikleri'],loc:{lat:25.2048,lng:55.2708}},
+ {t:'city',n:['أبوظبي','Abu Dhabi','Abu Dabi'],s:['الإمارات','United Arab Emirates','Birleşik Arap Emirlikleri'],loc:{lat:24.4539,lng:54.3773}},
+ {t:'city',n:['إسطنبول','Istanbul','İstanbul'],s:['تركيا','Türkiye','Türkiye'],loc:{lat:41.0082,lng:28.9784}}
+];
+const crLang=a=>currentLang==='ar'?a[0]:currentLang==='tr'?a[2]:a[1];
+const CRS={pu:null,dof:null,diff:false,pd:'',pt:'10:00',dd:'',dt:'10:00',over:true,age:30,last:null,offers:[],f:null,vis:20,curS:'',geo:null,lang:'',fav:lsGet('alh_cr_fav',{}),rec:lsGet('alh_cr_recent',[]),which:'pu',busy:0};
+const crFresh=()=>({sort:'rec',terminal:false,unlimited:false,fc:false,pl:false,ff:false,seats:[],pmin:null,pmax:null,trans:[],types:[],pick:[],ac:false,fwd:false,sup:[]});
+const crLocName=l=>l?l.name:'';
+const crIcon=l=>l.type==='airport'?'✈️':l.type==='station'?'🚉':'🏢';
+const crTimes=()=>{const a=[];for(let h=0;h<24;h++)for(const m of['00','30'])a.push(String(h).padStart(2,'0')+':'+m);return a};
+const crTimeOpt=v=>crTimes().map(t=>`<option value="${t}"${t===v?' selected':''}>${t}</option>`).join('');
+const crPinSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const crDateTxt=d=>{try{return new Intl.DateTimeFormat(currentLang==='ar'?'ar-EG-u-nu-latn':currentLang==='tr'?'tr-TR':'en',{day:'numeric',month:'short'}).format(new Date(d+'T00:00:00'))}catch{return d}};
+const crToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const crPlus=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+function crLocBtn(w){const l=w==='pu'?CRS.pu:CRS.dof;const ph=w==='pu'?cx('puPh'):cx('puPh');return `<button type="button" class="cx-loc" data-act="loc" data-w="${w}">${crPinSvg}<span class="${l?'':'cx-ph'}">${esc(l?crIcon(l)+' '+l.name:ph)}</span></button>`}
+function crFormHtml(){
+ return `<div class="al-card shadow-2xl"><div class="al-form cx-form">
+ <div class="cx-fld"><label class="lb">${cx('puL')}</label>${crLocBtn('pu')}</div>
+ <label class="cx-chk"><input type="checkbox" data-act="diff"${CRS.diff?' checked':''}> <span>${cx('diff')}</span></label>
+ <div class="cx-fld" id="cxDoW"${CRS.diff?'':' hidden'}><label class="lb">${cx('doL')}</label>${crLocBtn('do')}</div>
+ <div class="al-2">
+  <div><label class="lb" for="cxPd">${cx('pd')}</label><div class="cx-dt"><input id="cxPd" class="in" type="date" value="${CRS.pd}" min="${crToday()}"><select id="cxPt" class="in">${crTimeOpt(CRS.pt)}</select></div></div>
+  <div><label class="lb" for="cxDd">${cx('dd')}</label><div class="cx-dt"><input id="cxDd" class="in" type="date" value="${CRS.dd}" min="${CRS.pd||crToday()}"><select id="cxDt" class="in">${crTimeOpt(CRS.dt)}</select></div></div>
+ </div>
+ <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap"><label class="cx-chk"><input type="checkbox" data-act="over"${CRS.over?' checked':''}> <span>${cx('over')}</span></label><button type="button" class="cx-i" data-act="info" aria-label="info">i</button></div>
+ <div class="cx-info" id="cxInfo" hidden>${cx('info')}</div>
+ <div id="cxAgeW"${CRS.over?' hidden':''}><label class="lb" for="cxAge">${cx('age')}</label><input id="cxAge" class="in" type="number" min="18" max="99" inputmode="numeric" value="${CRS.over?'':CRS.age}"></div>
+ <p id="crMsg" class="al-msg" aria-live="polite"></p>
+ <button type="button" class="al-gold" data-act="search"><i class="fa-solid fa-magnifying-glass"></i> <span>${cx('search')}</span></button>
+ </div></div>`;
 }
-function crSearch(){
- const m=$('crMsg'),inp=$('crCity'),sel=_sel.cr,city=(sel&&sel.name)||inp.value.replace(/\s*\([A-Za-z]{3}\)\s*$/,'').trim();
- const from=$('crFrom').value,to=$('crTo').value,today=new Date().toISOString().slice(0,10);
- m.textContent='';
- if(city.length<2){m.textContent=T('اختر مدينة أو مطار الاستلام','Choose a pick-up city or airport');inp.focus();return}
- if(!from||from<today){m.textContent=T('اختر تاريخ استلام صحيحًا','Choose a valid pick-up date');$('crFrom').focus();return}
- if(!to||to<=from){m.textContent=T('تاريخ التسليم يجب أن يكون بعد الاستلام','The return date must be after pick-up');$('crTo').focus();return}
- CR.last={city,from,to};crShow();$('crRes').scrollIntoView({behavior:'smooth',block:'start'});
+function crMountForm(){
+ const b=$('crFormBox');if(!b)return;
+ b.innerHTML=crFormHtml();CRS.lang=currentLang;
 }
 function crInit(){
- const i=$('crCity');if(!i||i._ok)return;i._ok=1;
- acAttach(i,$('acCr'),'cr');
- const t=new Date().toISOString().slice(0,10);$('crFrom').min=t;$('crTo').min=t;
- $('crFrom').addEventListener('change',()=>{const f=$('crFrom').value;if(f){$('crTo').min=f;if(!$('crTo').value||$('crTo').value<=f){const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('crTo').value=d.toISOString().slice(0,10)}}});
+ const b=$('crFormBox');if(!b||b._ok)return;b._ok=1;
+ crMountForm();
+ b.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(a==='loc')crLocOpen(t.dataset.w);
+  else if(a==='info')$('cxInfo').hidden=!$('cxInfo').hidden;
+  else if(a==='search')crSearch();
+ });
+ b.addEventListener('change',e=>{
+  const t=e.target,a=t.dataset&&t.dataset.act;
+  if(a==='diff'){CRS.diff=t.checked;$('cxDoW').hidden=!t.checked}
+  else if(a==='over'){CRS.over=t.checked;$('cxAgeW').hidden=t.checked;if(!t.checked)$('cxAge').focus()}
+  else if(t.id==='cxPd'){CRS.pd=t.value;if(t.value){$('cxDd').min=t.value;if(!CRS.dd||CRS.dd<=t.value){CRS.dd=crPlus(t.value,3);$('cxDd').value=CRS.dd}}}
+  else if(t.id==='cxDd')CRS.dd=t.value;
+  else if(t.id==='cxPt')CRS.pt=t.value;
+  else if(t.id==='cxDt')CRS.dt=t.value;
+  else if(t.id==='cxAge')CRS.age=+t.value||30;
+ });
 }
-/* يُحمَّل الإطار بعد البحث فقط، ويُعاد عند تغيّر اللغة أو العملة */
-function grcMount(){crInit();if(!$('page-cars').classList.contains('active-page'))return;crShow()}
+/* ---------- نافذة اختيار الموقع ---------- */
+function crEnsureOv(){
+ if($('cxLoc'))return;
+ const d=document.createElement('div');
+ d.innerHTML=`<div class="cx-ov" id="cxLoc" hidden role="dialog" aria-modal="true"><div class="cx-sheet"><div class="cx-sh-h"><button type="button" class="cx-x" data-x="loc" aria-label="close">✕</button><input id="cxLq" autocomplete="off" spellcheck="false" dir="auto" maxlength="80"></div><div class="cx-sh-b" id="cxLb"></div></div></div>
+ <div class="cx-page" id="cxPage" hidden></div><div class="cx-dr" id="cxDr" hidden></div>`;
+ while(d.firstChild)document.body.appendChild(d.firstChild);
+ const ov=$('cxLoc');
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-x=loc]'))crLocClose();const r=e.target.closest('[data-i]');if(r)crLocPick(r.dataset.i)});
+ let tm;$('cxLq').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>crLocQuery($('cxLq').value.trim()),250)});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('cxDr').hidden)crDrClose();else if(!ov.hidden)crLocClose();else if(!$('cxPage').hidden)crPageClose()});
+}
+let _crL=[];
+function crLocOpen(w){
+ crEnsureOv();CRS.which=w;
+ const q=$('cxLq');q.value='';q.placeholder=cx('typing');$('cxLoc').hidden=false;document.body.style.overflow='hidden';
+ crLocHome();setTimeout(()=>q.focus(),50);
+}
+function crLocClose(){$('cxLoc').hidden=true;document.body.style.overflow=$('cxPage')&&!$('cxPage').hidden?'hidden':''}
+function crRowHtml(l,i,sub){return `<button type="button" class="cx-row" data-i="${i}"><span class="e">${crIcon(l)}</span><span><b>${esc(l.name)}</b><small>${esc(sub!==undefined?sub:l.sub||'')}</small></span></button>`}
+function crLocHome(){
+ _crL=[];const b=$('cxLb');let h='';
+ h+=`<button type="button" class="cx-row" data-i="geo"><span class="e">📍</span><span><b>${cx('cur')}</b><small>${cx('curS')}</small></span></button>`;
+ if(CRS.rec.length){h+=`<div class="cx-sec">${cx('rec')}</div>`;CRS.rec.slice(0,5).forEach(l=>{_crL.push(l);h+=crRowHtml(l,_crL.length-1)})}
+ h+=`<div class="cx-sec">${cx('pop')}</div>`;
+ CX_POP.forEach(p=>{const l={name:crLang(p.n),sub:crLang(p.s),type:p.t,loc:p.loc};_crL.push(l);h+=crRowHtml(l,_crL.length-1)});
+ b.innerHTML=h;
+}
+async function crApi(term){
+ const r=await fetch(`${API}/api/cars/locations?term=${encodeURIComponent(term)}&locale=${currentLang}`);
+ if(!r.ok)throw new Error('http');return r.json();
+}
+function crMapLoc(x){
+ const loc=x.location_id!==null&&x.location_id!==undefined?{location_id:x.location_id}:x.iata?{iata:x.iata}:{lat:x.lat,lng:x.lng};
+ const type=/airport/.test(x.type)||(x.iata&&!/city|town|region/.test(x.type))?'airport':/train|rail|station/.test(x.type)?'station':'city';
+ return{name:x.place,sub:[x.region,x.country].filter(Boolean).join('، ').replace(/، /g,currentLang==='ar'?'، ':', '),type,loc,iata:x.iata||''};
+}
+let _crQ=0;
+async function crLocQuery(t){
+ if(t.length<2){crLocHome();return}
+ const id=++_crQ,b=$('cxLb');b.innerHTML=`<div class="cx-note">…</div>`;
+ try{
+  const j=await crApi(t);if(id!==_crQ)return;
+  if(j.geo&&j.geo.country)CRS.geo=j.geo;
+  _crL=(j.results||[]).map(crMapLoc);
+  b.innerHTML=_crL.length?`<div class="cx-sec">${cx('res')}</div>`+_crL.map((l,i)=>crRowHtml(l,i)).join(''):`<div class="cx-note">${cx('none')}</div>`;
+ }catch{if(id===_crQ){crLocHome();b.insertAdjacentHTML('afterbegin',`<div class="cx-note">${cx('geoFail')}</div>`)}}
+}
+async function crGeoLoc(){
+ const b=$('cxLb');b.innerHTML=`<div class="cx-note">…</div>`;
+ try{
+  let g=CRS.geo;if(!g||!g.city){const j=await crApi('');g=j.geo;CRS.geo=g}
+  if(!g||!g.city)throw 0;
+  const j=await crApi(g.city);const l=(j.results||[]).map(crMapLoc);
+  if(!l.length)throw 0;
+  crSetLoc(l.find(x=>x.type==='city')||l[0]);
+ }catch{crLocHome();b.insertAdjacentHTML('afterbegin',`<div class="cx-note">${cx('geoFail')}</div>`)}
+}
+function crLocPick(i){if(i==='geo')return crGeoLoc();const l=_crL[+i];if(l)crSetLoc(l)}
+function crSetLoc(l){
+ const c={name:l.name,sub:l.sub,type:l.type,loc:l.loc,iata:l.iata||''};
+ if(CRS.which==='pu')CRS.pu=c;else CRS.dof=c;
+ CRS.rec=[c,...CRS.rec.filter(x=>x.name!==c.name)].slice(0,6);lsSet('alh_cr_recent',CRS.rec);
+ crLocClose();crMountForm();
+}
+/* ---------- البحث ---------- */
+function crBody(){
+ const L=CRS.last;
+ const b={driver:{age:L.age},currency:curCode().toUpperCase(),pickup_at:L.pd+'T'+L.pt,pickup_location:L.pu.loc,dropoff_at:L.dd+'T'+L.dt};
+ if(L.dof)b.dropoff_location=L.dof.loc;return b;
+}
+function crSearch(){
+ const m=$('crMsg');m.textContent='';
+ CRS.pd=$('cxPd').value;CRS.dd=$('cxDd').value;CRS.pt=$('cxPt').value;CRS.dt=$('cxDt').value;
+ let age=30;
+ if(!CRS.over){age=+$('cxAge').value;if(!(age>=18&&age<=99)){m.textContent=cx('vAge');$('cxAge').focus();return}CRS.age=age}
+ if(!CRS.pu){m.textContent=cx('vPu');return}
+ if(CRS.diff&&!CRS.dof){m.textContent=cx('vDo');return}
+ if(!CRS.pd||CRS.pd<crToday()){m.textContent=cx('vD1');$('cxPd').focus();return}
+ if(!CRS.dd||(CRS.dd+'T'+CRS.dt)<=(CRS.pd+'T'+CRS.pt)){m.textContent=cx('vD2');$('cxDd').focus();return}
+ CRS.last={pu:CRS.pu,dof:CRS.diff?CRS.dof:null,pd:CRS.pd,pt:CRS.pt,dd:CRS.dd,dt:CRS.dt,age};
+ crRun();
+}
+async function crRun(){
+ crEnsureOv();CRS.f=crFresh();CRS.vis=20;CRS.offers=[];CRS.state='load';
+ const my=++CRS.busy;crPageOpen();crRender();
+ try{
+  const r=await fetch(`${API}/api/cars/search`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(crBody())});
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();if(my!==CRS.busy)return;
+  CRS.offers=(j.offers||[]).map(crPrep);CRS.curS=curCode();CRS.state='ok';
+  const pr=CRS.offers.map(o=>o.price.total);CRS.pLo=pr.length?Math.floor(Math.min(...pr)):0;CRS.pHi=pr.length?Math.ceil(Math.max(...pr)):0;
+  const mn=pr.length?Math.min(...pr):1,ex=o=>(o.price.total/mn)-(o.supplier.rating?o.supplier.rating/(o.supplier.rating>5?10:5)*.12:0)-(crFc(o)?.08:0)-(o.mileage.unlimited?.04:0);
+  CRS.offers.forEach(o=>o._score=ex(o));
+ }catch(e){if(my!==CRS.busy)return;CRS.state='fail'}
+ crRender();
+}
+const crFc=o=>/free/i.test(o.cancellation.type+' '+o.cancellation.details);
+function crKind(o){
+ const s=(o.car.sipp||'').toUpperCase(),c=(o.car.category+' '+o.car.name).toLowerCase(),f=s[0]||'',t=s[1]||'';
+ if(/suv|4x4|crossover|jeep/.test(c)||'FJG'.includes(t)&&t)return'suv';
+ if('VM'.includes(t)&&t)return'people';
+ if(t==='K'||t==='P'||t==='Q'||/van|pickup|truck/.test(c))return'van';
+ if(f==='L'||f==='P'||/luxury|premium/.test(c))return'lux';
+ if('ME'.includes(f)&&f||/mini|economy/.test(c))return'small';
+ if('CIS'.includes(f)&&f||/compact|intermediate|standard|medium/.test(c))return'medium';
+ if(f==='F'||/full|large/.test(c))return'large';
+ return'medium';
+}
+function crPick(o){
+ const s=((o.supplier.location_type||'')+' '+(o.pickup&&typeof o.pickup==='object'?[o.pickup.location_type,o.pickup.type,o.pickup.name,o.pickup.pickup_type].join(' '):typeof o.pickup==='string'?o.pickup:'')).toLowerCase();
+ if(/shuttle|bus/.test(s))return'shuttle';if(/meet|greet/.test(s))return'meet';if(/terminal|airport|in.?terminal/.test(s))return'term';return'';
+}
+function crPrep(o){o._kind=crKind(o);o._pick=crPick(o);o._key=(o.car.name+'|'+o.car.sipp).toLowerCase();return o}
+function crPass(o,f,skip){
+ if(f.terminal&&o._pick!=='term')return false;
+ if(f.unlimited&&!o.mileage.unlimited)return false;
+ if(f.fc&&!crFc(o))return false;
+ if(f.pl&&!(o.price.pay_later>0))return false;
+ if(f.ff&&!/full.?to.?full|like.?for.?like/i.test(o.car.fuel))return false;
+ if(f.seats.length){const s=o.car.seats||0;if(!f.seats.some(k=>k==='1-3'?s>=1&&s<=3:k==='4-5'?s>=4&&s<=5:s>=6))return false}
+ if(f.pmin!==null&&o.price.total<f.pmin)return false;
+ if(f.pmax!==null&&o.price.total>f.pmax)return false;
+ if(f.trans.length&&!f.trans.includes(/auto/.test(o.car.transmission)?'a':'m'))return false;
+ if(f.types.length&&!f.types.includes(o._kind))return false;
+ if(f.pick.length&&!f.pick.includes(o._pick))return false;
+ if(f.ac&&o.car.air_conditioning===false)return false;
+ if(f.fwd&&!(o._kind==='suv'||/4x4|awd|4wd/i.test(o.car.name+' '+o.car.category)))return false;
+ if(!skip&&f.sup.length&&!f.sup.includes(o.supplier.name))return false;
+ return true;
+}
+function crGroups(){
+ const f=CRS.f,list=CRS.offers.filter(o=>crPass(o,f)),by={};
+ list.forEach(o=>(by[o._key]=by[o._key]||[]).push(o));
+ const key=f.sort==='low'?o=>o.price.total:f.sort==='top'?o=>-(o.supplier.rating||0)*1000+o.price.total/1e4:o=>o._score;
+ const g=Object.values(by).map(a=>{a.sort((x,y)=>key(x)-key(y));return a});
+ g.sort((a,b)=>key(a[0])-key(b[0]));return{g,n:list.length};
+}
+/* ---------- صفحة النتائج ---------- */
+function crPageOpen(){const p=$('cxPage');p.hidden=false;document.body.style.overflow='hidden';p.scrollTop=0}
+function crPageClose(){$('cxPage').hidden=true;document.body.style.overflow='';crDrClose()}
+function crFavToggle(id,o){if(CRS.fav[id])delete CRS.fav[id];else CRS.fav[id]={n:o.car.name,p:o.price.total,c:o.price.currency,u:o.url.web,s:o.supplier.name,t:Date.now()};lsSet('alh_cr_fav',CRS.fav)}
+function crCard(grp,i){
+ const o=grp[0],more=grp.length>1,id=o.offer_id||o._key+'|'+o.supplier.name;
+ const ic=[];
+ if(o.car.seats)ic.push(`<span><i class="fa-solid fa-user"></i>${o.car.seats}</span>`);
+ if(o.car.bags!==null&&o.car.bags!==undefined)ic.push(`<span><i class="fa-solid fa-suitcase-rolling"></i>${o.car.bags}</span>`);
+ if(o.car.transmission)ic.push(`<span><i class="fa-solid fa-gears"></i>${/auto/.test(o.car.transmission)?cx('auto'):cx('man')}</span>`);
+ if(o.car.air_conditioning)ic.push(`<span><i class="fa-regular fa-snowflake"></i>${cx('ac')}</span>`);
+ const bd=[];
+ if(crFc(o))bd.push(cx('fc'));if(o.mileage.unlimited)bd.push(cx('unl'));if(o.price.pay_later>0)bd.push(cx('pl'));if(o.deposit_free)bd.push(cx('df'));if(o.instant_confirmation)bd.push(cx('ic'));
+ const pk=o.pickup&&typeof o.pickup==='object'?(o.pickup.name||o.pickup.address||''):typeof o.pickup==='string'?o.pickup:'';
+ const pkTxt=pk||o.supplier.address||(CRS.last.pu.name);
+ const rate=o.supplier.rating?`<small>★ ${(+o.supplier.rating).toFixed(1)}</small>`:'';
+ const cta=more?`<button type="button" class="cx-go" data-tg="${i}">${cx('det')}</button>`:(o.url.web?`<a class="cx-go" href="${esc(o.url.web)}" target="_blank" rel="noopener sponsored">${cx('book')}</a>`:`<span class="cx-go off">${cx('book')}</span>`);
+ const ofs=more?`<div class="cx-more">${grp.map(x=>`<div class="cx-of"><div class="cx-sp" style="margin:0">${x.supplier.logo?`<img src="${esc(x.supplier.logo)}" alt="" loading="lazy">`:''}<b>${esc(x.supplier.name)}</b>${x.supplier.rating?`<small>★ ${(+x.supplier.rating).toFixed(1)}</small>`:''}</div><div style="text-align:end"><div class="cx-pv" style="font-size:1.05rem">${money(x.price.total,x.price.currency)}</div>${x.url.web?`<a class="cx-go" style="padding:.45rem .8rem;margin-top:.3rem" href="${esc(x.url.web)}" target="_blank" rel="noopener sponsored">${cx('book')}</a>`:''}</div></div>`).join('')}</div>`:'';
+ return `<article class="cx-card" id="cxc${i}"><div class="cx-c">
+ <div class="cx-img">${o.car.image?`<img src="${esc(o.car.image)}" alt="${esc(o.car.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'🚗'}))">`:'<span class="ph">🚗</span>'}<button type="button" class="cx-fav${CRS.fav[id]?' on':''}" data-fv="${i}" aria-label="favorite"><i class="fa-${CRS.fav[id]?'solid':'regular'} fa-heart"></i></button></div>
+ <div><div class="cx-nm">${esc(o.car.name)}</div><div class="cx-sm">${esc(o.car.category||cx('t_'+o._kind))} · ${cx('similar')}</div>
+ <div class="cx-ic">${ic.join('')}</div><div class="cx-pk"><b>${cx('pk')}:</b> ${esc(pkTxt)}</div>${bd.length?`<div class="cx-bd">${bd.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>
+ <div class="cx-pr"><div><div class="cx-sp">${o.supplier.logo?`<img src="${esc(o.supplier.logo)}" alt="" loading="lazy">`:''}<b>${esc(o.supplier.name)}</b>${rate}</div></div><div><div class="cx-pl">${more?grp.length+' '+cx('offers')+' · ':''}${cx('total')}</div><div class="cx-pv">${money(o.price.total,o.price.currency)}</div>${cta}</div></div>
+ </div>${ofs}</article>`;
+}
+function crSummary(){
+ const L=CRS.last;return{a:(L.pu.name)+(L.dof?' → '+L.dof.name:''),b:crDateTxt(L.pd)+', '+L.pt+' — '+crDateTxt(L.dd)+', '+L.dt};
+}
+function crActive(){const f=CRS.f;let n=0;['terminal','unlimited','fc','pl','ff','ac','fwd'].forEach(k=>{if(f[k])n++});n+=f.seats.length+f.trans.length+f.types.length+f.pick.length+f.sup.length+(f.pmin!==null||f.pmax!==null?1:0);return n}
+function crRender(){
+ const p=$('cxPage');if(!p||!CRS.last)return;const s=crSummary();
+ const top=`<div class="cx-top"><div class="cx-top-in"><button type="button" class="cx-back" data-pg="back" aria-label="back"><i class="fa-solid fa-arrow-left"></i></button><button type="button" class="cx-sum" data-pg="edit"><b>${esc(s.a)}</b><small>${esc(s.b)}</small></button><button type="button" class="cx-edit" data-pg="edit">${cx('edit')}</button></div>`;
+ let chips='',body='';
+ if(CRS.state==='ok'){
+  const n=crActive(),f=CRS.f,sl={rec:'sRec',low:'sLow',top:'sTop'}[f.sort];
+  chips=`<div class="cx-chips"><button type="button" class="cx-chip${n?' on':''}" data-dr="">⚙ ${cx('filters')}${n?`<em>${n}</em>`:''}</button><button type="button" class="cx-chip" data-dr="sort">${cx('sort')}: ${cx(sl)} ▾</button><button type="button" class="cx-chip${f.types.length?' on':''}" data-dr="type">${cx('ctype')} ▾</button><button type="button" class="cx-chip${f.pick.length?' on':''}" data-dr="pick">${cx('cpick')} ▾</button></div>`;
+  const G=crGroups();CRS._n=G.n;
+  const vis=G.g.slice(0,CRS.vis);
+  body=`<div class="cx-count">${G.n} ${cx('rcount')} · ${cx(sl)}</div><p class="cx-tr">${cx('trn')}</p>`+(vis.length?vis.map((g,i)=>crCard(g,i)).join(''):`<div class="cx-note">${cx('empty')}</div>`)+(G.g.length>vis.length?`<button type="button" class="cx-btn2" data-pg="more">${cx('more')}</button>`:'');
+  CRS._vis=vis;
+ }else if(CRS.state==='load')body='<div class="cx-skel"></div><div class="cx-skel"></div><div class="cx-skel"></div>';
+ else if(CRS.state==='fail'){
+  const L=CRS.last,src=grcUrl({city:L.pu.name,from:L.pd,to:L.dd});
+  body=`<div class="cx-note">${cx('fail')}</div><iframe src="${esc(src)}" title="Car rental" loading="lazy" style="width:100%;height:720px;border:0;border-radius:1rem;background:#fff"></iframe><a class="al-alt" target="_blank" rel="noopener sponsored" href="${esc(src)}">${cx('alt')}</a>`;
+ }
+ p.innerHTML=top+chips+'</div><div class="cx-main">'+body+'</div>';
+}
+function crPageClick(e){
+ const t=e.target.closest('[data-pg],[data-dr],[data-tg],[data-fv]');if(!t)return;
+ if(t.dataset.pg==='back')crPageClose();
+ else if(t.dataset.pg==='edit'){crPageClose();crMountForm();const f=$('crFormBox');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(t.dataset.pg==='more'){CRS.vis+=20;crRender()}
+ else if(t.dataset.dr!==undefined)crDrOpen(t.dataset.dr);
+ else if(t.dataset.tg!==undefined)$('cxc'+t.dataset.tg).classList.toggle('open');
+ else if(t.dataset.fv!==undefined){const g=CRS._vis[+t.dataset.fv],o=g[0],id=o.offer_id||o._key+'|'+o.supplier.name;crFavToggle(id,o);t.classList.toggle('on');t.firstElementChild.className='fa-'+(CRS.fav[id]?'solid':'regular')+' fa-heart'}
+}
+/* ---------- لوحة الفلاتر ---------- */
+function crDrOpen(sec){
+ const d=$('cxDr');d.hidden=false;crDrRender();
+ if(sec){const e=$('cxS_'+sec);if(e)e.scrollIntoView({block:'start'})}
+}
+function crDrClose(){const d=$('cxDr');if(d)d.hidden=true;if(CRS.state==='ok')crRender()}
+function crOpt(k,t,s,on){return `<label class="cx-fo"><input type="checkbox" data-fk="${k}"${on?' checked':''}><span>${cx(t)}${s?`<small>${cx(s)}</small>`:''}</span></label>`}
+function crDrRender(keepScroll){
+ const d=$('cxDr'),f=CRS.f,O=CRS.offers,body=d.querySelector('.cx-db'),sc=body?body.scrollTop:0;
+ const kinds={};O.forEach(o=>{const k=kinds[o._kind]=kinds[o._kind]||{n:0,img:'',p:1e12};k.n++;if(o.car.image&&o.price.total<k.p){k.img=o.car.image;k.p=o.price.total}});
+ const sup={};O.forEach(o=>{const s=sup[o.supplier.name]=sup[o.supplier.name]||{min:1e12,logo:o.supplier.logo};s.min=Math.min(s.min,o.price.total);if(!s.logo)s.logo=o.supplier.logo});
+ const sn=Object.keys(sup).sort((a,b)=>sup[a].min-sup[b].min),cur=O[0]?O[0].price.currency:curCode().toUpperCase();
+ const lo=f.pmin??CRS.pLo,hi=f.pmax??CRS.pHi;
+ const pill=(g,v,t,on)=>`<button type="button" class="cx-pill${on?' on':''}" data-pg2="${g}" data-v="${v}">${t}</button>`;
+ const showAll=CRS._allSup||sn.length<=6,list=showAll?sn:sn.slice(0,6);
+ d.innerHTML=`<div class="cx-dp" role="dialog" aria-modal="true"><div class="cx-dh"><span>${cx('filters')}</span><button type="button" class="cx-x" data-dx="1" aria-label="${cx('close')}">✕</button></div><div class="cx-db">
+ <div class="cx-fs" id="cxS_sort"><h4>${cx('sort')}</h4><div class="cx-sg">${pill('sort','rec',cx('sRec'),f.sort==='rec')}${pill('sort','low',cx('sLow'),f.sort==='low')}${pill('sort','top',cx('sTop'),f.sort==='top')}</div></div>
+ <div class="cx-fs">${crOpt('terminal','fTerm','fTermS',f.terminal)}${crOpt('unlimited','fUnl','fUnlS',f.unlimited)}${crOpt('fc','fFc','fFcS',f.fc)}${crOpt('pl','fPl','fPlS',f.pl)}${crOpt('ff','fFf','fFfS',f.ff)}</div>
+ <div class="cx-fs"><h4>${cx('seats')}</h4><div class="cx-sg">${pill('seats','1-3','1-3',f.seats.includes('1-3'))}${pill('seats','4-5','4-5',f.seats.includes('4-5'))}${pill('seats','6+','+6',f.seats.includes('6+'))}</div></div>
+ <div class="cx-fs"><h4>${cx('price')} (${cur})</h4><div class="cx-rg"><input type="range" id="cxR1" min="${CRS.pLo}" max="${CRS.pHi}" value="${lo}"><input type="range" id="cxR2" min="${CRS.pLo}" max="${CRS.pHi}" value="${hi}"></div><div class="cx-pi"><input type="number" id="cxP1" value="${lo}" aria-label="${cx('min')}"><input type="number" id="cxP2" value="${hi}" aria-label="${cx('max')}"></div></div>
+ <div class="cx-fs"><h4>${cx('trans')}</h4><div class="cx-sg">${pill('trans','m',cx('man'),f.trans.includes('m'))}${pill('trans','a',cx('auto'),f.trans.includes('a'))}</div></div>
+ <div class="cx-fs" id="cxS_type"><h4>${cx('ctype')}</h4><div class="cx-tg">${['small','medium','large','suv','lux','people','van'].filter(k=>kinds[k]).map(k=>`<button type="button" class="cx-tc${f.types.includes(k)?' on':''}" data-pg2="types" data-v="${k}">${kinds[k].img?`<img src="${esc(kinds[k].img)}" alt="" loading="lazy" onerror="this.remove()">`:'<span style="font-size:1.6rem">🚗</span>'}${cx('t_'+k)}<small>${kinds[k].n}</small></button>`).join('')}</div></div>
+ <div class="cx-fs" id="cxS_pick"><h4>${cx('cpick')}</h4><div class="cx-sg">${pill('pick','shuttle',cx('pShuttle'),f.pick.includes('shuttle'))}${pill('pick','term',cx('pTerm'),f.pick.includes('term'))}${pill('pick','meet',cx('pMeet'),f.pick.includes('meet'))}</div></div>
+ <div class="cx-fs"><h4>${cx('feat')}</h4>${crOpt('ac','ac','',f.ac)}${crOpt('fwd','f4','',f.fwd)}</div>
+ <div class="cx-fs"><h4>${cx('sup')}</h4><label class="cx-fo"><input type="checkbox" data-sall="1"${!f.sup.length?' checked':''}><span>${cx('selAll')}</span></label>${list.map(n=>`<label class="cx-fo"><input type="checkbox" data-sn="${esc(n)}"${f.sup.includes(n)?' checked':''}>${sup[n].logo?`<img src="${esc(sup[n].logo)}" alt="" style="height:1.2rem;max-width:3.6rem;object-fit:contain;background:#fff;border-radius:.25rem;padding:0 .15rem">`:''}<span>${esc(n)}</span><span class="r">${money(sup[n].min,cur)}</span></label>`).join('')}${showAll?'':`<button type="button" class="cx-pill" data-allsup="1" style="margin-top:.4rem">${cx('showAll')}</button>`}</div>
+ </div><div class="cx-df"><button type="button" class="cx-rs" data-dreset="1">${cx('reset')}</button><button type="button" class="cx-ap" data-dx="1" id="cxApply">${cx('show')} ${crGroupsCount()} ${cx('rcount')}</button></div></div>`;
+ const nb=d.querySelector('.cx-db');if(keepScroll||sc)nb.scrollTop=sc;
+}
+const crGroupsCount=()=>crGroups().n;
+function crDrUpdate(){const b=$('cxApply');if(b)b.textContent=`${cx('show')} ${crGroupsCount()} ${cx('rcount')}`}
+function crDrEvents(){
+ const d=$('cxDr');
+ d.addEventListener('click',e=>{
+  if(e.target===d||e.target.closest('[data-dx]'))return crDrClose();
+  if(e.target.closest('[data-dreset]')){CRS.f=crFresh();return crDrRender()}
+  if(e.target.closest('[data-allsup]')){CRS._allSup=1;return crDrRender(1)}
+  const p=e.target.closest('[data-pg2]');
+  if(p){const g=p.dataset.pg2,v=p.dataset.v,f=CRS.f;if(g==='sort')f.sort=v;else{const a=f[g],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}CRS.vis=20;crDrRender(1)}
+ });
+ d.addEventListener('change',e=>{
+  const t=e.target,f=CRS.f;
+  if(t.dataset.fk){f[t.dataset.fk]=t.checked;CRS.vis=20;crDrUpdate()}
+  else if(t.dataset.sall){f.sup=[];crDrRender(1)}
+  else if(t.dataset.sn){const i=f.sup.indexOf(t.dataset.sn);i<0?f.sup.push(t.dataset.sn):f.sup.splice(i,1);CRS.vis=20;crDrRender(1)}
+ });
+ d.addEventListener('input',e=>{
+  const t=e.target,f=CRS.f;if(!/^cx(R|P)[12]$/.test(t.id))return;
+  let a=+$('cxR1').value,b=+$('cxR2').value;
+  if(t.id[2]==='P'){a=+$('cxP1').value;b=+$('cxP2').value}
+  if(a>b){if(t.id.endsWith('1'))a=b;else b=a}
+  $('cxR1').value=$('cxP1').value=a;$('cxR2').value=$('cxP2').value=b;
+  f.pmin=a<=CRS.pLo?null:a;f.pmax=b>=CRS.pHi?null:b;CRS.vis=20;crDrUpdate();
+ });
+}
+/* ---------- ربط وتحديث ---------- */
+function crRefresh(){
+ const b=$('crFormBox');if(!b||!b._ok)return;
+ if(CRS.lang!==currentLang)crMountForm();
+ if(CRS.last&&$('cxPage')&&!$('cxPage').hidden){
+  if(CRS.curS&&CRS.curS!==curCode())crRun();else if(CRS.state==='ok'||CRS.state==='fail')crRender();
+ }
+}
+function grcMount(){crInit();crEnsureOv();crRefresh()}
+/* قادم من نتائج الطيران: ?go=cars&cl=CODE&cn=NAME&cf=YYYY-MM-DD&ct=YYYY-MM-DD */
+async function crFromUrl(sp){
+ const code=(sp.get('cl')||'').toUpperCase(),name=sp.get('cn')||'',cf=sp.get('cf')||'',ct=sp.get('ct')||'';
+ if(!/^[A-Z]{3}$/.test(code)&&!name)return;
+ crInit();crEnsureOv();
+ const iso=/^\d{4}-\d{2}-\d{2}$/;
+ if(iso.test(cf)&&cf>=crToday()){CRS.pd=cf;CRS.dd=iso.test(ct)&&ct>cf?ct:crPlus(cf,3)}
+ let loc=null;
+ try{
+  for(const t of [code,name].filter(Boolean)){
+   const j=await crApi(t),l=(j.results||[]).map(crMapLoc);
+   loc=l.find(x=>x.iata===code)||l[0]||null;if(loc)break;
+  }
+ }catch{}
+ if(!loc&&/^[A-Z]{3}$/.test(code))loc={name:name||code,sub:'',type:'airport',loc:{iata:code}};
+ if(loc){CRS.pu={name:loc.name,sub:loc.sub,type:loc.type,loc:loc.loc,iata:loc.iata||''};CRS.which='pu'}
+ crMountForm();
+ if(CRS.pu&&CRS.pd)crSearch();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ crInit();crEnsureOv();
+ $('cxPage').addEventListener('click',crPageClick);crDrEvents();
+});
 
 /* ---------- مزامنة اللغة والعملة ---------- */
 function p1Labels(){
