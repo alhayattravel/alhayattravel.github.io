@@ -160,6 +160,28 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
 .rs-leg.on{background:#d4af37;color:#0a1128;border-color:#d4af37}
 .rs-leg.on b,.rs-leg.on small{color:#0a1128}
 .rs-box p{font-size:.75rem;color:#cbd5e1;line-height:1.7;margin:0 0 .75rem}
+
+.rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:.75rem}
+.rc-card{display:flex;flex-direction:column;background:#0f172a;border:1px solid rgba(212,175,55,.25);border-radius:1rem;overflow:hidden}
+.rc-img{display:flex;align-items:center;justify-content:center;height:7.5rem;background:#0a1128;font-size:2.4rem}
+.rc-img img{max-width:92%;max-height:6.5rem;object-fit:contain}
+.rc-b{padding:.8rem;display:flex;flex-direction:column;flex:1}
+.rc-sp{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.rc-sp img{height:1.3rem;max-width:4rem;object-fit:contain;background:#fff;border-radius:.25rem;padding:.05rem .2rem}
+.rc-sp b{font-size:.7rem;color:#cbd5e1}
+.rc-nm{font-size:.95rem;font-weight:800;color:#fff}
+.rc-sm{font-size:.68rem;color:#94a3b8;margin-top:.1rem}
+.rc-ic{display:flex;flex-wrap:wrap;gap:.3rem .7rem;margin:.5rem 0;font-size:.72rem;color:#cbd5e1}
+.rc-pk{font-size:.68rem;color:#94a3b8;line-height:1.5}
+.rc-bd{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
+.rc-bd span{font-size:.64rem;font-weight:700;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:.5rem;padding:.12rem .4rem}
+.rc-pr{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.7rem}
+.rc-pr small{display:block;font-size:.62rem;color:#94a3b8}
+.rc-pr strong{font-size:1.2rem;color:#fff;font-weight:900}
+.rc-go{background:#d4af37;color:#0a1128;font-weight:800;font-size:.76rem;border-radius:.65rem;padding:.55rem .8rem;text-decoration:none;white-space:nowrap}
+.rc-all{display:block;text-align:center;margin-top:.9rem;background:#111a36;color:#d4af37;border:1px solid #d4af37;border-radius:.75rem;padding:.7rem;font-weight:800;font-size:.8rem;text-decoration:none}
+.rc-sk{height:17rem;border-radius:1rem;background:linear-gradient(90deg,#0f172a 25%,#16203f 50%,#0f172a 75%);background-size:200% 100%;animation:rcs 1.2s infinite}
+@keyframes rcs{to{background-position:-200% 0}}
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}[dir=rtl] *{letter-spacing:0!important}:is(h1,h2,h3,p,li,label){overflow-wrap:anywhere}.bg-clip-text{padding-inline:.15em}</style>
 </head>
@@ -390,13 +412,69 @@ linear-gradient(180deg,#070D1E 0%,#0a1428 55%,#070D1E 100%)}
    var q=new URLSearchParams({aid:'alhayattravel',address:addr,checkin:cin,checkout:cout,adults:a1,children:c1,rooms:1,currency:C.toUpperCase(),maincolor:'d4af37',listview:'true',viewmode:'all',listviewexpand:'true'});
    var f=document.createElement('iframe');if(L==='en'||L==='tr')q.set('ljs',L);f.src='https://www.stay22.com/embed/gm?'+q.toString();f.title='Stay22 hotels';f.loading='lazy';
    $('rsHotelsF').appendChild(f);$('rsHotels').style.display='block';
-   /* سيارة في مدينة الوصول: بطاقة ذكية تفتح محرك السيارات مع تعبئة المطار والتواريخ تلقائياً */
-   $('rsCarsT').textContent=L==='ar'?'هل تحتاج سيارة في '+shown+'؟':L==='tr'?shown+' şehrinde araca mı ihtiyacınız var?':'Need a car in '+shown+'?';
-   $('rsCarsP').textContent=(L==='ar'?'الاستلام: ':L==='tr'?'Teslim alma: ':'Pick-up: ')+shown+' · '+cin+' → '+cout;
-   var cu='index.html?'+new URLSearchParams({go:'cars',cl:code,cn:shown,cf:cin,ct:cout}).toString();
-   var ca=document.createElement('a');ca.className='bt';ca.href=cu;ca.style.cssText='background:#d4af37;color:#0a1128;font-weight:800;padding:.7rem 1.2rem;font-size:.85rem';
-   ca.textContent=L==='ar'?'ابحث عن سيارات جاهزة لرحلتك':L==='tr'?'Yolculuğunuza uygun araçları görün':'See cars ready for your trip';
-   $('rsCarsF').appendChild(ca);$('rsCars').style.display='block';
+   /* قسم 3: سيارات حقيقية في مدينة الوصول داخل نفس الصفحة (غير معطِّل لباقي الصفحة) */
+   (function(){
+    var X=function(a,e,t){return L==='ar'?a:L==='tr'?t:e};
+    var box=$('rsCarsF'),sec=$('rsCars');
+    $('rsCarsT').textContent=X('تأجير السيارات في '+shown,shown+' şehrinde araç kiralama','Car rental in '+shown);
+    $('rsCarsP').textContent=X('الاستلام: ','Teslim alma: ','Pick-up: ')+shown+' · '+cin+' → '+cout;
+    var all='index.html?'+new URLSearchParams({go:'cars',cl:code,cn:shown,cf:cin,ct:cout}).toString();
+    var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var money=function(v,c){try{return new Intl.NumberFormat(L==='ar'?'ar-EG-u-nu-latn':L==='tr'?'tr-TR':'en',{style:'currency',currency:String(c).toUpperCase(),maximumFractionDigits:0}).format(v)}catch(e){return v+' '+c}};
+    var sk='';for(var i=0;i<4;i++)sk+='<div class="rc-sk"></div>';
+    box.innerHTML='<div class="rc-grid">'+sk+'</div>';sec.style.display='block';
+    function fallback(){ /* بديل GetRentacar بصمت */
+     var GP={en:'en-US/car-rental',ar:'ar/car-rental',tr:'tr/arac-kiralama'};
+     var gd=function(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return m?m[3]+'.'+m[2]+'.'+m[1]:''};
+     var cu=new URL('https://getrentacar.com/'+(GP[L]||GP.en)+'/widget');
+     cu.searchParams.set('widget_id','40');cu.searchParams.set('track_id','4163c9ea20d549248fe6c3d0b-758619');cu.searchParams.set('currency',C.toUpperCase());
+     cu.searchParams.set('pickup[location]',addr);cu.searchParams.set('pickup[date]',gd(cin));cu.searchParams.set('return[date]',gd(cout));
+     var cf=document.createElement('iframe');cf.src=cu.toString();cf.title='Car rental';cf.loading='lazy';cf.style.height='720px';
+     box.innerHTML='';box.appendChild(cf);
+    }
+    function search(loc){
+     return fetch(API+'/api/cars/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({driver:{age:30},currency:C.toUpperCase(),pickup_at:cin+'T10:00',dropoff_at:cout+'T10:00',pickup_location:loc})})
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.offers||[]});
+    }
+    function byName(){
+     return fetch(API+'/api/cars/locations?term='+encodeURIComponent(code)+'&locale='+L).then(function(r){return r.json()}).then(function(j){
+      var l=(j.results||[]);var x=l.filter(function(y){return y.iata===code})[0]||l[0];
+      if(!x)throw 0;return x.location_id!==null&&x.location_id!==undefined?{location_id:x.location_id}:x.iata?{iata:x.iata}:{lat:x.lat,lng:x.lng};
+     });
+    }
+    function mk(o){
+     var c=o.car||{},p=o.price||{},sp=o.supplier||{},ic=[];
+     if(c.seats)ic.push('<span>👤 '+c.seats+'</span>');
+     if(c.bags!=null)ic.push('<span>🧳 '+c.bags+'</span>');
+     if(c.transmission)ic.push('<span>⚙️ '+(/auto/.test(c.transmission)?X('أوتوماتيك','Automatic','Otomatik'):X('يدوي','Manual','Manuel'))+'</span>');
+     if(c.air_conditioning)ic.push('<span>❄️ '+X('تكييف','A/C','Klima')+'</span>');
+     var bd=[];
+     if(/free/i.test(((o.cancellation||{}).type||'')+' '+((o.cancellation||{}).details||'')))bd.push(X('إلغاء مجاني','Free cancellation','Ücretsiz iptal'));
+     if((o.mileage||{}).unlimited)bd.push(X('أميال غير محدودة','Unlimited mileage','Sınırsız kilometre'));
+     var pk=o.pickup&&typeof o.pickup==='object'?(o.pickup.name||o.pickup.address||''):typeof o.pickup==='string'?o.pickup:'';
+     var url=(o.url||{}).web;
+     return '<article class="rc-card"><div class="rc-img">'+(c.image?'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span>🚗</span>')+'</div>'
+      +'<div class="rc-b"><div class="rc-sp">'+(sp.logo?'<img src="'+esc(sp.logo)+'" alt="" loading="lazy">':'')+'<b>'+esc(sp.name)+'</b></div>'
+      +'<div class="rc-nm">'+esc(c.name)+'</div><div class="rc-sm">'+esc(c.category||'')+' · '+X('أو مشابهة','or similar','veya benzeri')+'</div>'
+      +'<div class="rc-ic">'+ic.join('')+'</div><div class="rc-pk">'+X('الاستلام: ','Pick-up: ','Teslim alma: ')+esc(pk||sp.address||shown)+'</div>'
+      +(bd.length?'<div class="rc-bd">'+bd.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>':'')
+      +'<div class="rc-pr"><div><small>'+X('السعر الإجمالي','Total price','Toplam fiyat')+'</small><strong>'+money(p.total,p.currency||C)+'</strong></div>'
+      +(url?'<a class="rc-go" href="'+esc(url)+'" target="_blank" rel="noopener sponsored">'+X('احجز السيارة','Book this car','Aracı ayırt')+'</a>':'')+'</div></div></article>';
+    }
+    function show(list){
+     /* أفضل سيارات بلا تكرار: الأرخص مع أفضلية للإلغاء المجاني والتقييم */
+     var n=list.length;
+     var mn=Math.min.apply(null,list.map(function(o){return o.price.total}));
+     list.forEach(function(o){var r=(o.supplier&&o.supplier.rating)||0;o._s=o.price.total/mn-(r?r/(r>5?10:5)*.12:0)-(/free/i.test(((o.cancellation||{}).type||'')+((o.cancellation||{}).details||'')) ?.08:0)});
+     list.sort(function(a,b){return a._s-b._s});
+     var seen={},top=[];
+     list.forEach(function(o){var k=((o.car||{}).name||'')+'|'+((o.car||{}).sipp||'');if(!seen[k]&&top.length<6){seen[k]=1;top.push(o)}});
+     box.innerHTML='<div class="rc-grid">'+top.map(mk).join('')+'</div><a class="rc-all" href="'+esc(all)+'">'+X('عرض جميع السيارات المتاحة في '+shown+' ('+n+')','View all cars available in '+shown+' ('+n+')',shown+' şehrindeki tüm araçları göster ('+n+')')+'</a>';
+    }
+    search({iata:code}).then(function(l){if(l.length)return l;return byName().then(search)})
+     .then(function(l){if(!l||!l.length)throw 0;show(l)},function(){return byName().then(search).then(function(l){if(!l.length)throw 0;show(l)})})
+     .catch(fallback);
+   })();
   });
  })();
 
