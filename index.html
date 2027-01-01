@@ -437,6 +437,71 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 .grc-card{background:#0a1128;border:1px solid #d4af37;border-radius:1.25rem;padding:.6rem .6rem 90px}
 .grc-card iframe{display:block;width:100%;border:0;border-radius:.8rem;background:#fff}
 .al-alt{display:block;text-align:center;font-size:.75rem;color:#d4af37;text-decoration:underline;margin-top:.7rem}
+/* ===== eSIM (es-) ===== */
+.es-hero{background:linear-gradient(135deg,#0a1128 0%,#111c42 60%,#0a1128 100%);border:1px solid rgba(212,175,55,.3);border-radius:1.5rem;padding:1.4rem 1.1rem;text-align:start}
+.es-hero h2{font-size:1.25rem;line-height:1.5;font-weight:900;color:#fff}
+.es-hero p{font-size:.82rem;color:#aab6d3;margin-top:.5rem;line-height:1.7}
+.es-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.es-chips span{font-size:.7rem;font-weight:700;color:#e8d48b;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);border-radius:999px;padding:.3rem .7rem}
+.es-promo{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.9rem;background:linear-gradient(90deg,#3a2f08,#6b5512);border:1px solid #d4af37;border-radius:1rem;padding:.8rem 1rem}
+.es-promo b{color:#fff;font-size:.82rem;flex:1;min-width:10rem;line-height:1.6}
+.es-code{font-family:ui-monospace,monospace;font-weight:900;letter-spacing:.12em;color:#0a1128;background:#d4af37;border-radius:.5rem;padding:.2rem .6rem}
+.es-copy{background:#0a1128;color:#d4af37;border:1px solid #d4af37;border-radius:.7rem;font-weight:800;font-size:.76rem;padding:.5rem .9rem;cursor:pointer}
+.es-copy:hover{background:#d4af37;color:#0a1128}
+.es-search{position:relative;margin-top:1rem}
+.es-search input{width:100%;height:3rem;background:#111a36;border:1px solid #2a3760;border-radius:.9rem;padding:0 1rem;padding-inline-start:2.8rem;color:#fff;font-size:.9rem;outline:0}
+.es-search input:focus{border-color:#d4af37}
+.es-search>i{position:absolute;inset-inline-start:1rem;top:50%;transform:translateY(-50%);color:#d4af37}
+.es-sug{position:absolute;z-index:30;inset-inline:0;top:3.3rem;background:#0a1128;border:1px solid rgba(212,175,55,.4);border-radius:.9rem;max-height:18rem;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.es-sug button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:start;background:0;border:0;color:#fff;padding:.65rem .9rem;font-size:.85rem;cursor:pointer}
+.es-sug button:hover,.es-sug button:focus-visible{background:#111a36;outline:0}
+.es-sec{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.4rem 0 .7rem}
+.es-sec h3{font-size:.95rem;font-weight:800;color:#fff}
+.es-link{background:0;border:0;color:#d4af37;font-weight:800;font-size:.78rem;cursor:pointer}
+.es-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
+@media(min-width:640px){.es-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.es-grid{grid-template-columns:repeat(4,1fr)}}
+.es-card{display:flex;flex-direction:column;gap:.25rem;text-align:start;background:#0f172a;border:1px solid rgba(212,175,55,.2);border-radius:1.1rem;padding:.85rem;cursor:pointer;color:#fff;transition:border-color .15s,transform .15s}
+.es-card:hover,.es-card:focus-visible,.es-card.on{border-color:#d4af37;transform:translateY(-2px);outline:0}
+.es-flag{font-size:1.9rem;line-height:1}
+.es-card b{font-size:.9rem;font-weight:800}
+.es-card small{font-size:.68rem;color:#8b99bd;line-height:1.5;min-height:2rem}
+.es-from{font-size:.72rem;color:#d4af37;font-weight:800;margin-top:.2rem}
+.es-panel{margin-top:1.2rem;background:#0a1128;border:1px solid rgba(212,175,55,.35);border-radius:1.4rem;padding:1rem}
+.es-ph{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.es-ph .es-flag{font-size:2.4rem}
+.es-ph h3{font-size:1.05rem;font-weight:900;color:#fff}
+.es-ph p{font-size:.72rem;color:#8b99bd}
+.es-tabs{display:flex;gap:.45rem;overflow-x:auto;margin:.9rem 0;scrollbar-width:none}
+.es-tab{flex:none;background:#111a36;border:1px solid #2a3760;color:#e2e8f0;border-radius:999px;padding:.42rem .9rem;font-size:.76rem;font-weight:700;cursor:pointer}
+.es-tab.on{border-color:#d4af37;color:#d4af37;background:rgba(212,175,55,.08)}
+.es-plan{position:relative;display:grid;grid-template-columns:1fr auto;gap:.5rem .8rem;align-items:center;background:#0f172a;border:1px solid #1e2a52;border-radius:1rem;padding:.9rem;margin-bottom:.6rem}
+.es-plan.best{border-color:#d4af37;box-shadow:0 0 0 1px rgba(212,175,55,.35)}
+.es-badge{position:absolute;top:-.55rem;inset-inline-start:.9rem;background:#d4af37;color:#0a1128;font-size:.62rem;font-weight:900;border-radius:999px;padding:.12rem .6rem}
+.es-gb{font-size:1.25rem;font-weight:900;color:#fff}
+.es-gb span{font-size:.76rem;font-weight:700;color:#aab6d3;margin-inline-start:.45rem}
+.es-feat{display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin-top:.35rem;font-size:.7rem;color:#aab6d3}
+.es-feat i{color:#d4af37;margin-inline-end:.25rem}
+.es-pr{text-align:end}
+.es-pr strong{display:block;font-size:1.1rem;color:#fff;font-weight:900}
+.es-pr em{display:block;font-style:normal;font-size:.62rem;color:#e8d48b;max-width:9rem;margin-inline-start:auto;line-height:1.4}
+.es-buy{display:inline-block;margin-top:.45rem;background:#d4af37;color:#0a1128;font-weight:800;font-size:.8rem;border-radius:.75rem;padding:.6rem 1.1rem;text-decoration:none;white-space:nowrap}
+.es-buy:hover{filter:brightness(1.08)}
+.es-why{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
+@media(min-width:768px){.es-why{grid-template-columns:repeat(4,1fr)}}
+.es-why div{background:#0f172a;border:1px solid #1e2a52;border-radius:1rem;padding:.9rem;text-align:center}
+.es-why i{color:#d4af37;font-size:1.3rem;margin-bottom:.5rem}
+.es-why b{display:block;font-size:.8rem;color:#fff;margin-bottom:.2rem}
+.es-why small{font-size:.68rem;color:#8b99bd;line-height:1.5}
+.es-faq details{background:#0f172a;border:1px solid #1e2a52;border-radius:.9rem;margin-bottom:.5rem}
+.es-faq summary{cursor:pointer;padding:.85rem 1rem;font-weight:800;font-size:.83rem;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:.6rem}
+.es-faq summary::-webkit-details-marker{display:none}
+.es-faq summary:after{content:'+';color:#d4af37;font-weight:900}
+.es-faq details[open] summary:after{content:'–'}
+.es-faq p{padding:0 1rem 1rem;font-size:.78rem;color:#aab6d3;line-height:1.8}
+.es-note{font-size:.68rem;color:#6f7ea6;margin-top:1rem;line-height:1.7}
+.es-toast{position:fixed;inset-inline:0;bottom:5.5rem;margin:auto;width:max-content;max-width:90vw;z-index:9500;background:#d4af37;color:#0a1128;font-weight:800;font-size:.82rem;border-radius:999px;padding:.6rem 1.2rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
 /* ===== محرك السيارات (cx-) ===== */
 .cx-fld{position:relative}
 .cx-loc{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.9rem;text-align:start;background:#111a36;border:1px solid #2a3760;border-radius:.75rem;padding:.5rem .8rem;color:#fff;font-size:.84rem;cursor:pointer}
@@ -746,7 +811,7 @@ article.c:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px);tra
 <div id="page-esim" class="page-view">
  <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4"><i class="fa-solid fa-sim-card" style="color:#a78bfa"></i><span data-ar="شرائح الإنترنت (eSIM) للسفر" data-en="Travel eSIM Data Plans">Travel eSIM Data Plans</span></h3>
  <p class="tp-sub" data-ar="تصفّح بإنترنت سريع في وجهتك دون شريحة محلية" data-en="Stay online at your destination without a local SIM">Stay online at your destination without a local SIM</p>
- <div class="c rounded-3xl p-4 md:p-6 shadow-2xl"><div id="tp-esim" class="tp-box" data-tp-widget="esim"></div></div>
+ <div id="esimApp"></div>
 </div>
 
 <!-- TOURS -->
@@ -1021,7 +1086,7 @@ function switchLanguage(lang){
  const ls=$('langSel');if(ls)ls.value=lang;
  document.querySelectorAll('[data-ar]').forEach(el=>{let t=el.getAttribute('data-'+(lang==='tr'?'en':lang));if(lang==='tr'&&t)t=TRD[t]||t;if(t)setText(el,t)});
  $('newsletterEmail').placeholder=T('البريد الإلكتروني','Email address');if(window.dobPh)dobPh();
- authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();if(window.pdRefresh)pdRefresh();if(window.pdRefresh)pdRefresh();paxUI();clsUI();dtShow();curUI();grcMount();realLinks();
+ authUI();renderFavorites();renderStrip();if(exploreOn)renderExplore();renderLegs();if(_art!==null&&$('page-article').classList.contains('active-page'))openArticle(_art);updateBottomIndicator(currentActiveNavIndex);renderRecent();calRefresh();wlRefresh();dealsRefresh();p1Refresh();grcMount();esRefresh();if(window.pdRefresh)pdRefresh();if(window.pdRefresh)pdRefresh();paxUI();clsUI();dtShow();curUI();grcMount();realLinks();
  if($('page-destinations').classList.contains('active-page'))lazyWidgets('destinations'); /* يعيد رسم ودجت الوجهات باللغة الجديدة فوراً دون انتظار إعادة فتح الصفحة */
 }
 
@@ -1046,7 +1111,7 @@ function navigateTo(id,add=true,scrollTop=true){
  if(id==='destinations')lazyWidgets(id);
  if(id==='drops'&&window.startOffers)startOffers();
  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active-page'));
- t.classList.add('active-page');tpMount();if(id==='cars')grcMount();
+ t.classList.add('active-page');tpMount();if(id==='cars')grcMount();if(id==='esim')esMount();
  if(add&&historyStack[historyStack.length-1]!==id)historyStack.push(id);
  $('brandLogoContainer').style.display=id==='home'?'flex':'none';
  $('backButtonContainer').classList.toggle('hidden',id==='home');
@@ -3048,6 +3113,277 @@ document.addEventListener('DOMContentLoaded',()=>{
  crInit();crEnsureOv();
  $('cxPage').addEventListener('click',crPageClick);crDrEvents();
 });
+
+/* ---------- صفحة eSIM (شريك IntlRoam) ---------- */
+const ES_CFG={
+ base:'https://intlroam.com',ref:'7A7D3B3X',code:'ALHAYAT5',
+ /* الأسعار الحية تأتي من الـ Worker: /api/esim/plans (فيد الشريك بالدولار، كاش 24 ساعة) */
+ api:'/api/esim/plans'
+};
+/* اسم البحث عند الشريك لروابط الاحتياط (…/products?search=NAME) */
+const ES_SEARCH={TR:'Turkey',EU:'Europe',GL:'Global',US:'United States',GB:'United Kingdom',KR:'South Korea',CZ:'Czech Republic'};
+const ES_ALIAS={TR:['turkey','turkiye'],US:['united states','usa','united states of america'],GB:['united kingdom','uk'],KR:['south korea','korea'],CZ:['czechia','czech republic'],AE:['united arab emirates','uae'],EU:['europe'],GL:['global','worldwide','world'],HK:['hong kong'],BA:['bosnia and herzegovina','bosnia'],PS:['palestine']};
+const ES_PLANS=[
+ {gb:1,days:7,best:0,sell:0,hot:0,f:['4G/5G']},
+ {gb:3,days:15,best:0,sell:1,hot:1,f:['4G/5G','Hotspot']},
+ {gb:5,days:30,best:1,sell:1,hot:1,f:['4G/5G','Hotspot']},
+ {gb:10,days:30,best:0,sell:0,hot:1,f:['4G/5G','Hotspot']},
+ {gb:20,days:30,best:0,sell:0,hot:1,f:['4G/5G','Hotspot']}
+];
+/* [iso, عربي, English, Türkçe, الشبكات المحلية القوية, شائعة] */
+const ES_C=[
+ ['AE','الإمارات','United Arab Emirates','Birleşik Arap Emirlikleri','e& (Etisalat), du',1],
+ ['SA','السعودية','Saudi Arabia','Suudi Arabistan','STC, Mobily, Zain',1],
+ ['TR','تركيا','Türkiye','Türkiye','Turkcell, Vodafone, Türk Telekom',1],
+ ['EG','مصر','Egypt','Mısır','Vodafone, Orange, e&',1],
+ ['QA','قطر','Qatar','Katar','Ooredoo, Vodafone',1],
+ ['KW','الكويت','Kuwait','Kuveyt','Zain, Ooredoo, stc',1],
+ ['JO','الأردن','Jordan','Ürdün','Zain, Orange, Umniah',1],
+ ['MA','المغرب','Morocco','Fas','Maroc Telecom, Orange, inwi',1],
+ ['GB','المملكة المتحدة','United Kingdom','Birleşik Krallık','EE, Vodafone, O2, Three',1],
+ ['US','أمريكا','United States','Amerika Birleşik Devletleri','T-Mobile, AT&T, Verizon',1],
+ ['EU','أوروبا','Europe','Avrupa','Orange, Vodafone, Telekom',1],
+ ['TH','تايلاند','Thailand','Tayland','AIS, True, dtac',1],
+ ['JP','اليابان','Japan','Japonya','NTT Docomo, SoftBank, KDDI',1],
+ ['MY','ماليزيا','Malaysia','Malezya','Maxis, CelcomDigi, U Mobile',1],
+ ['AZ','أذربيجان','Azerbaijan','Azerbaycan','Azercell, Bakcell, Nar',1],
+ ['GE','جورجيا','Georgia','Gürcistan','Magti, Silknet, Cellfie',1],
+ ['ID','إندونيسيا','Indonesia','Endonezya','Telkomsel, XL, Indosat',1],
+ ['SG','سنغافورة','Singapore','Singapur','Singtel, StarHub, M1',1],
+ ['KR','كوريا الجنوبية','South Korea','Güney Kore','SK Telecom, KT, LG U+',1],
+ ['CN','الصين','China','Çin','China Mobile, China Unicom',1],
+ ['BH','البحرين','Bahrain','Bahreyn','Batelco, Zain, stc'],['OM','عُمان','Oman','Umman','Omantel, Ooredoo'],
+ ['LB','لبنان','Lebanon','Lübnan','Alfa, Touch'],['IQ','العراق','Iraq','Irak','Zain, Asiacell, Korek'],
+ ['TN','تونس','Tunisia','Tunus','Ooredoo, Orange, Tunisie Telecom'],['DZ','الجزائر','Algeria','Cezayir','Djezzy, Mobilis, Ooredoo'],
+ ['PS','فلسطين','Palestine','Filistin',''],['IL','إسرائيل','Israel','İsrail','Partner, Cellcom, Pelephone'],
+ ['FR','فرنسا','France','Fransa','Orange, SFR, Bouygues'],['DE','ألمانيا','Germany','Almanya','Telekom, Vodafone, O2'],
+ ['IT','إيطاليا','Italy','İtalya','TIM, Vodafone, WindTre'],['ES','إسبانيا','Spain','İspanya','Movistar, Orange, Vodafone'],
+ ['PT','البرتغال','Portugal','Portekiz','MEO, NOS, Vodafone'],['NL','هولندا','Netherlands','Hollanda','KPN, Vodafone, T-Mobile'],
+ ['BE','بلجيكا','Belgium','Belçika','Proximus, Orange'],['CH','سويسرا','Switzerland','İsviçre','Swisscom, Sunrise, Salt'],
+ ['AT','النمسا','Austria','Avusturya','A1, Magenta, Drei'],['GR','اليونان','Greece','Yunanistan','Cosmote, Vodafone, Nova'],
+ ['SE','السويد','Sweden','İsveç','Telia, Tele2, Telenor'],['NO','النرويج','Norway','Norveç','Telenor, Telia'],
+ ['DK','الدنمارك','Denmark','Danimarka','TDC, Telenor, 3'],['FI','فنلندا','Finland','Finlandiya','Elisa, Telia, DNA'],
+ ['IE','أيرلندا','Ireland','İrlanda','Vodafone, Three, Eir'],['PL','بولندا','Poland','Polonya','Play, Orange, T-Mobile'],
+ ['CZ','التشيك','Czechia','Çekya','O2, T-Mobile, Vodafone'],['HU','المجر','Hungary','Macaristan','Telekom, Vodafone, Yettel'],
+ ['RO','رومانيا','Romania','Romanya','Orange, Vodafone'],['BG','بلغاريا','Bulgaria','Bulgaristan','A1, Vivacom, Yettel'],
+ ['RS','صربيا','Serbia','Sırbistan','Yettel, mts, A1'],['AL','ألبانيا','Albania','Arnavutluk','One, Vodafone'],
+ ['BA','البوسنة والهرسك','Bosnia and Herzegovina','Bosna-Hersek','BH Telecom, HT Eronet'],['HR','كرواتيا','Croatia','Hırvatistan','A1, Telemach, HT'],
+ ['CY','قبرص','Cyprus','Kıbrıs','Cyta, Epic'],['RU','روسيا','Russia','Rusya','MTS, MegaFon, Beeline'],
+ ['UA','أوكرانيا','Ukraine','Ukrayna','Kyivstar, Vodafone, lifecell'],['KZ','كازاخستان','Kazakhstan','Kazakistan','Beeline, Kcell, Tele2'],
+ ['UZ','أوزبكستان','Uzbekistan','Özbekistan','Ucell, Beeline, UzMobile'],['AM','أرمينيا','Armenia','Ermenistan','Team, Viva, Ucom'],
+ ['CA','كندا','Canada','Kanada','Rogers, Bell, Telus'],['MX','المكسيك','Mexico','Meksika','Telcel, AT&T'],
+ ['BR','البرازيل','Brazil','Brezilya','Vivo, Claro, TIM'],['AR','الأرجنتين','Argentina','Arjantin','Claro, Personal, Movistar'],
+ ['AU','أستراليا','Australia','Avustralya','Telstra, Optus, Vodafone'],['NZ','نيوزيلندا','New Zealand','Yeni Zelanda','Spark, One NZ, 2degrees'],
+ ['HK','هونغ كونغ','Hong Kong','Hong Kong','CMHK, 3HK, CSL'],['TW','تايوان','Taiwan','Tayvan','Chunghwa, FarEasTone'],
+ ['VN','فيتنام','Vietnam','Vietnam','Viettel, Vinaphone, Mobifone'],['PH','الفلبين','Philippines','Filipinler','Globe, Smart'],
+ ['IN','الهند','India','Hindistan','Jio, Airtel, Vi'],['PK','باكستان','Pakistan','Pakistan','Jazz, Telenor, Zong'],
+ ['LK','سريلانكا','Sri Lanka','Sri Lanka','Dialog, Mobitel'],['MV','المالديف','Maldives','Maldivler','Dhiraagu, Ooredoo'],
+ ['NP','نيبال','Nepal','Nepal','Ncell, Nepal Telecom'],['BD','بنغلاديش','Bangladesh','Bangladeş','Grameenphone, Robi'],
+ ['ZA','جنوب أفريقيا','South Africa','Güney Afrika','Vodacom, MTN, Telkom'],['KE','كينيا','Kenya','Kenya','Safaricom, Airtel'],
+ ['TZ','تنزانيا','Tanzania','Tanzanya','Vodacom, Airtel'],['MU','موريشيوس','Mauritius','Mauritius','Emtel, my.t'],
+ ['GL','عالمية (كل الدول)','Global','Küresel','',0]
+];
+const ESX={
+ h:['قارن واختر شريحة eSIM لرحلتك في أكثر من 180 دولة — تفعيل فوري بدون رسوم تجوال','Compare and choose an eSIM for your trip in 180+ countries — instant activation, no roaming fees','180\'den fazla ülkede yolculuğunuz için eSIM karşılaştırın ve seçin — anında aktivasyon, roaming ücreti yok'],
+ hp:['اختر وجهتك، قارن الباقات، واحصل على رمز QR خلال دقائق.','Pick your destination, compare plans and get a QR code in minutes.','Varış yerinizi seçin, paketleri karşılaştırın ve dakikalar içinde QR kodunuzu alın.'],
+ c1:['تفعيل فوري','Instant activation','Anında aktivasyon'],c2:['بدون رسوم تجوال','No roaming fees','Roaming ücreti yok'],c3:['4G / 5G','4G / 5G','4G / 5G'],
+ promo:['كود خصم حصري للزوار: خصم 5%','Exclusive visitor code: 5% off','Ziyaretçilere özel kod: %5 indirim'],
+ copy:['نسخ الكود','Copy code','Kodu kopyala'],copied:['تم نسخ الكود ALHAYAT5','Code ALHAYAT5 copied','ALHAYAT5 kodu kopyalandı'],
+ sph:['ابحث عن دولة أو منطقة...','Search a country or region...','Ülke veya bölge ara...'],
+ pop:['الوجهات الأكثر طلباً','Most popular destinations','En çok tercih edilenler'],
+ browse:['تصفح جميع الـ 180+ دولة','Browse all 180+ countries','Tüm 180+ ülkeye göz at'],less:['عرض الأكثر طلباً فقط','Show popular only','Yalnızca popülerleri göster'],
+ allc:['جميع الوجهات','All destinations','Tüm varış yerleri'],
+ from:['تبدأ من','From','Başlangıç'],none:['لا توجد نتائج مطابقة','No matching destinations','Eşleşen yer yok'],
+ nets:['أبرز الشبكات المحلية','Top local networks','Öne çıkan yerel ağlar'],change:['تغيير الوجهة','Change destination','Varışı değiştir'],
+ t_all:['الكل','All','Tümü'],t_sell:['الأفضل قيمة','Best value','En iyi değer'],t_short:['قصيرة (7–15 يوم)','Short (7–15 days)','Kısa (7–15 gün)'],t_month:['شهرية (30 يوم)','Monthly (30 days)','Aylık (30 gün)'],
+ days:['يوم','days','gün'],type:['بيانات فقط · eSIM','Data only · eSIM','Yalnızca veri · eSIM'],qr:['تفعيل فوري عبر QR','Instant QR activation','QR ile anında aktivasyon'],
+ best:['الأكثر قيمة','Best Value','En iyi değer'],
+ buy:['احصل على الباقة','Select Plan','Paketi seç'],
+ disc:['يمكنك استخدام كود ALHAYAT5 لخصم 5% إضافي عند الدفع','Use code ALHAYAT5 for an extra 5% off at checkout','Ödemede ALHAYAT5 koduyla ekstra %5 indirim'],
+ pnote:['السعر يظهر عند الدفع · كود ALHAYAT5 لخصم 5%','Price shown at checkout · code ALHAYAT5 for 5% off','Fiyat ödemede gösterilir · %5 indirim için ALHAYAT5'],
+ empty:['لا توجد باقات في هذا التصنيف','No plans in this category','Bu kategoride paket yok'],
+ wt:['لماذا تحجز شريحة eSIM عبر ALHAYAT TRAVEL؟','Why book your eSIM with ALHAYAT TRAVEL?','eSIM\'inizi neden ALHAYAT TRAVEL ile alasınız?'],
+ w1:['تفعيل خلال دقيقتين','Activate in 2 minutes','2 dakikada aktivasyon'],w1d:['امسح رمز QR وابدأ التصفح فوراً.','Scan the QR code and get online.','QR kodu okutun ve bağlanın.'],
+ w2:['احتفظ بواتساب كما هو','Keep your WhatsApp number','WhatsApp numaranız aynı kalır'],w2d:['شريحتك الأساسية تبقى فعالة بجانب الـ eSIM.','Your main SIM stays active next to the eSIM.','Ana hattınız eSIM ile birlikte aktif kalır.'],
+ w3:['بدون رسوم تجوال خفية','No hidden roaming fees','Gizli roaming ücreti yok'],w3d:['تدفع مرة واحدة والسعر واضح قبل الشراء.','One clear price before you pay.','Ödemeden önce net tek fiyat.'],
+ w4:['دعم 24/7','24/7 support','7/24 destek'],w4d:['فريقنا معك عبر واتساب في أي وقت.','Our team is on WhatsApp any time.','Ekibimiz WhatsApp\'ta her zaman yanınızda.'],
+ faq:['أسئلة شائعة','FAQ','Sık sorulan sorular'],
+ q1:['كيف أتحقق أن هاتفي يدعم eSIM؟','How do I check that my phone supports eSIM?','Telefonumun eSIM desteklediğini nasıl anlarım?'],
+ a1:['في آيفون: الإعدادات ← عام ← حول ← ابحث عن "EID". في أندرويد: الإعدادات ← حول الهاتف ← الحالة، وابحث عن EID أو خيار "إضافة eSIM" في إعدادات الشبكة. كما يجب أن يكون الهاتف غير مقفل على شركة معيّنة.','iPhone: Settings > General > About, look for "EID". Android: Settings > About phone > Status, look for EID or "Add eSIM" in network settings. The phone must also be carrier-unlocked.','iPhone: Ayarlar > Genel > Hakkında, "EID" arayın. Android: Ayarlar > Telefon hakkında > Durum, EID veya ağ ayarlarında "eSIM ekle" seçeneğine bakın. Telefon operatör kilidi olmamalıdır.'],
+ q2:['متى أفعّل الشريحة؟','When should I activate it?','Ne zaman etkinleştirmeliyim?'],
+ a2:['ثبّت الشريحة قبل السفر وأنت على شبكة واي فاي، ثم فعّل البيانات عند وصولك. عادةً تبدأ مدة الصلاحية عند أول اتصال بشبكة الوجهة، وراجع تفاصيل الباقة عند الشراء.','Install it before you fly on Wi-Fi, then turn on data when you land. Validity usually starts at the first connection in the destination; check the plan details at checkout.','Uçuştan önce Wi-Fi ile kurun, vardığınızda veriyi açın. Geçerlilik genellikle varış yerindeki ilk bağlantıda başlar; ayrıntılar ödemede yazar.'],
+ q3:['هل يعمل واتساب؟','Does WhatsApp work?','WhatsApp çalışır mı?'],
+ a3:['نعم، الباقات بيانات فقط وتعمل معها واتساب وكل التطبيقات التي تعتمد على الإنترنت. رقمك الأصلي يبقى على شريحتك الأساسية فتستقبل رسائلك كالمعتاد.','Yes. These are data-only plans, so WhatsApp and any internet app work. Your number stays on your main SIM, so your messages keep arriving.','Evet. Yalnızca veri paketleridir; WhatsApp ve tüm internet uygulamaları çalışır. Numaranız ana hattınızda kalır.'],
+ q4:['كيف أستخدم كود ALHAYAT5؟','How do I use code ALHAYAT5?','ALHAYAT5 kodunu nasıl kullanırım?'],
+ a4:['انسخ الكود من أعلى الصفحة، ثم اضغط على الباقة التي تناسبك، وألصقه في خانة كود الخصم عند الدفع للحصول على خصم 5%.','Copy the code at the top, pick your plan, then paste it into the discount-code box at checkout to get 5% off.','Koda sayfanın üstünden kopyalayın, paketinizi seçin ve %5 indirim için ödemede indirim kodu alanına yapıştırın.'],
+ disc2:['الخدمة مقدّمة عبر شريك معتمد. قد نحصل على عمولة عند الشراء دون أي تكلفة إضافية عليك. تفاصيل الباقات وتوفرها وأسعارها النهائية تظهر عند الدفع.','This service is provided by an authorised partner. We may earn a commission when you buy, at no extra cost to you. Final plan details, availability and prices are shown at checkout.','Hizmet yetkili bir iş ortağı aracılığıyla sunulur. Satın alımda size ek maliyet olmadan komisyon kazanabiliriz. Nihai paket ayrıntıları ve fiyatlar ödemede gösterilir.'],
+ gbd:['يومياً','/day','/gün'],unl:['غير محدود','Unlimited','Sınırsız'],
+ cur2:['الدفع النهائي بالدولار الأمريكي وقد يختلف السعر قليلاً حسب سعر الصرف.','Checkout is in US dollars; the final price may differ slightly with the exchange rate.','Ödeme ABD doları ile yapılır; nihai fiyat kura göre biraz değişebilir.'],
+ loading:['جاري تحميل الأسعار...','Loading live prices...','Canlı fiyatlar yükleniyor...'],
+ plans_n:['باقة','plans','paket']
+};
+const ES={sel:null,tab:'all',all:false,q:'',fx:null,feed:undefined,cat:[]};
+const ex=k=>{const a=ESX[k];return currentLang==='ar'?a[0]:currentLang==='tr'?a[2]:a[1]};
+const esFlag=iso=>!iso?'🌐':iso==='EU'?'🇪🇺':iso==='GL'?'🌍':String.fromCodePoint(...[...iso].map(c=>127397+c.charCodeAt(0)));
+const esNorm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').trim();
+const esEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* عنصر كتالوج موحّد: {iso,name:[ar,en,tr],nets,pop,feed:'اسم الدولة في الفيد',min,plans} */
+function esMatch(feedName){
+ const n=esNorm(feedName.replace(/\(.*?\)/g,''));
+ return ES_C.find(c=>{
+  if(c[0]==='EU')return n.startsWith('europe');
+  const names=[c[2],...(ES_ALIAS[c[0]]||[])].map(esNorm);
+  return names.includes(n);
+ })||null;
+}
+function esBuildCat(){
+ const out=[],used=new Set();
+ for(const f of ES.feed){
+  const m=esMatch(f.name);
+  const key=m?m[0]:null;
+  if(key&&used.has(key)){ // دمج الأقاليم المتشابهة (مثل عدة باقات أوروبا)
+   const e=out.find(x=>x.iso===key);e.plans.push(...f.plans);e.min=Math.min(e.min,f.minPriceUsd);continue;
+  }
+  if(key)used.add(key);
+  out.push({iso:key,name:m?[m[1],m[2],m[3]]:[f.name,f.name,f.name],nets:m?m[4]:'',pop:m?m[5]:0,feed:f.name,min:f.minPriceUsd,plans:[...f.plans]});
+ }
+ ES.cat=out;
+}
+const esName=c=>currentLang==='ar'?c.name[0]:currentLang==='tr'?c.name[2]:c.name[1];
+function esStaticCat(){ // بديل عند تعذّر الفيد: قائمة ثابتة بلا أسعار
+ ES.cat=ES_C.map(c=>({iso:c[0],name:[c[1],c[2],c[3]],nets:c[4],pop:c[5],feed:null,min:null,plans:[]}));
+}
+function esUrl(c,p){
+ if(p&&p.buyUrl)return p.buyUrl;
+ const nm=ES_SEARCH[c.iso]||c.name[1];
+ return ES_CFG.base+'/products?search='+encodeURIComponent(nm)+'&ref='+ES_CFG.ref;
+}
+/* ---- الأسعار والعملات ---- */
+function esMoney(usd){
+ const cur=curCode().toUpperCase();let v=usd,c='USD';
+ if(cur!=='USD'&&ES.fx&&ES.fx[cur]){v=usd*ES.fx[cur];c=cur}
+ try{return new Intl.NumberFormat(currentLang==='ar'?'ar-EG-u-nu-latn':currentLang==='tr'?'tr-TR':'en',{style:'currency',currency:c,minimumFractionDigits:v<100?2:0,maximumFractionDigits:v<100?2:0}).format(v)}catch{return c+' '+v.toFixed(2)}
+}
+async function esLoadFx(){
+ if(!ES.feed||curCode()==='usd'||ES.fx)return;
+ try{const s=JSON.parse(localStorage.getItem('alh_fx')||'null');if(s&&Date.now()-s.t<432e5){ES.fx=s.r;esRender();return}}catch{}
+ try{const r=await fetch('https://open.er-api.com/v6/latest/USD');const j=await r.json();if(j&&j.rates){ES.fx=j.rates;try{localStorage.setItem('alh_fx',JSON.stringify({t:Date.now(),r:j.rates}))}catch{}esRender()}}catch{}
+}
+/* تحليل باقة من الفيد */
+function esPlanInfo(p){
+ const d=String(p.data||''),v=String(p.validity||'');
+ const dm=/(\d+(?:[.,]\d+)?)\s*(GB|MB)/i.exec(d);
+ const unl=/unlimited/i.test(d)||(!dm&&/unlimit/i.test(p.title||''));
+ let gb=dm?Number(dm[1].replace(',','.'))/(/MB/i.test(dm[2])?1024:1):0;
+ const days=(/(\d+)/.exec(v)||[0,0])[1]*1||0;
+ const daily=/\/\s*day|per day|daily/i.test(d);
+ const total=unl?Infinity:(daily?gb*(days||1):gb);
+ return{gb,days,daily,unl,total};
+}
+function esDataTxt(p,i){
+ if(i.unl)return ex('unl');
+ const n=i.gb>=1?(Math.round(i.gb*10)/10)+' GB':Math.round(i.gb*1024)+' MB';
+ return n+(i.daily?' '+ex('gbd'):'');
+}
+function esPlans(c){
+ const L=c.plans.map(p=>({p,i:esPlanInfo(p)}));
+ const per=x=>x.i.total>0&&isFinite(x.i.total)?x.p.priceUsd/x.i.total:Infinity;
+ const ranked=[...L].filter(x=>isFinite(per(x))&&x.i.total>=1&&x.i.days>=7).sort((a,b)=>per(a)-per(b));
+ const best=ranked.length?ranked[0].p.id:null,top=new Set(ranked.slice(0,3).map(x=>x.p.id));
+ L.forEach(x=>{x.best=x.p.id===best;x.top=top.has(x.p.id)});
+ return L.sort((a,b)=>a.p.priceUsd-b.p.priceUsd);
+}
+function esCard(c){
+ return `<button type="button" class="es-card${ES.sel&&ES.sel.feed===c.feed&&ES.sel.iso===c.iso?' on':''}" data-es="${ES.cat.indexOf(c)}"><span class="es-flag">${esFlag(c.iso)}</span><b>${esEsc(esName(c))}</b><small>${esEsc(c.nets)}</small>${c.min?`<span class="es-from">${ex('from')} ${esMoney(c.min)}</span>`:''}</button>`;
+}
+function esPlanRows(c){
+ const t=ES.tab;
+ const live=c.plans.length>0;
+ let list;
+ if(live)list=esPlans(c).filter(x=>t==='all'||(t==='sell'&&x.top)||(t==='short'&&x.i.days>0&&x.i.days<=15)||(t==='month'&&x.i.days>=30));
+ else list=ES_PLANS.filter(p=>t==='all'||(t==='sell'&&p.sell)||(t==='short'&&p.days<=15)||(t==='month'&&p.days===30)).map(p=>({p:{id:'s'+p.gb,data:p.gb+'GB',priceUsd:0,buyUrl:''},i:{gb:p.gb,days:p.days,daily:false,unl:false},best:p.best,f:p.f,st:1}));
+ if(!list.length)return `<p style="color:#8b99bd;padding:1rem;text-align:center;font-size:.82rem">${ex('empty')}</p>`;
+ return list.map(x=>{
+  const pr=x.p.priceUsd>0?x.p.priceUsd:null;
+  return `<div class="es-plan${x.best?' best':''}">${x.best?`<span class="es-badge">★ ${ex('best')}</span>`:''}
+  <div><div class="es-gb">${esDataTxt(x.p,x.i)}<span>${x.i.days} ${ex('days')}</span></div>
+  <div class="es-feat"><span><i class="fa-solid fa-signal"></i>4G/5G</span><span><i class="fa-solid fa-sim-card"></i>${ex('type')}</span><span><i class="fa-solid fa-qrcode"></i>${ex('qr')}</span></div></div>
+  <div class="es-pr">${pr?`<strong>${esMoney(pr)}</strong><em>${ex('disc')}</em>`:`<em>${ex('pnote')}</em>`}<a class="es-buy" href="${esEsc(esUrl(c,x.p))}" target="_blank" rel="noopener sponsored">${ex('buy')}</a></div></div>`;
+ }).join('');
+}
+function esToast(t){let e=$('esToast');if(!e){e=document.createElement('div');e.id='esToast';e.className='es-toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(esToast._t);esToast._t=setTimeout(()=>e.hidden=true,2200)}
+async function esCopy(){
+ try{await navigator.clipboard.writeText(ES_CFG.code)}catch{const t=document.createElement('textarea');t.value=ES_CFG.code;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch{}t.remove()}
+ esToast(ex('copied'));
+}
+function esRender(){
+ const b=$('esimApp');if(!b)return;
+ const open=[...b.querySelectorAll('.es-faq details')].map(d=>d.open);
+ if(ES.feed===undefined&&!ES.cat.length){b.innerHTML=`<div class="es-hero"><h2>${ex('h')}</h2><p>${ex('loading')}</p></div>`;return}
+ const pop=ES.cat.filter(c=>c.pop&&(ES.feed?c.min:true));
+ const all=[...ES.cat].sort((a,b)=>esNorm(esName(a)).localeCompare(esNorm(esName(b))));
+ const grid=(ES.all?all:pop).map(esCard).join('');
+ const c=ES.sel;
+ const panel=c?`<div class="es-panel" id="esPanel"><div class="es-ph"><span class="es-flag">${esFlag(c.iso)}</span><div style="flex:1;min-width:9rem"><h3>${esEsc(esName(c))}</h3>${c.nets?`<p>${ex('nets')}: ${esEsc(c.nets)}</p>`:''}</div><button type="button" class="es-link" data-es-x="1">${ex('change')}</button></div>
+  <div class="es-tabs">${[['all','t_all'],['sell','t_sell'],['short','t_short'],['month','t_month']].map(x=>`<button type="button" class="es-tab${ES.tab===x[0]?' on':''}" data-es-t="${x[0]}">${ex(x[1])}</button>`).join('')}</div>
+  ${esPlanRows(c)}${ES.feed?`<p class="es-note">${ex('cur2')}</p>`:''}</div>`:'';
+ b.innerHTML=`<div class="es-hero"><h2>${ex('h')}</h2><p>${ex('hp')}</p>
+  <div class="es-chips"><span>⚡ ${ex('c1')}</span><span>🌍 180+</span><span>📶 ${ex('c3')}</span><span>🚫 ${ex('c2')}</span></div>
+  <div class="es-promo"><span style="font-size:1.4rem">🎟️</span><b>${ex('promo')}<br><span class="es-code">${ES_CFG.code}</span></b><button type="button" class="es-copy" data-es-copy="1"><i class="fa-regular fa-copy"></i> ${ex('copy')}</button></div>
+  <div class="es-search"><i class="fa-solid fa-magnifying-glass"></i><input id="esQ" type="search" autocomplete="off" spellcheck="false" dir="auto" placeholder="${esEsc(ex('sph'))}" value="${esEsc(ES.q)}"><div class="es-sug" id="esSug" hidden></div></div></div>
+  ${panel}
+  <div class="es-sec"><h3>${ES.all?ex('allc'):ex('pop')}</h3><button type="button" class="es-link" data-es-all="1">${ES.all?ex('less'):ex('browse')}</button></div>
+  <div class="es-grid">${grid}</div>
+  <div class="es-sec"><h3>${ex('wt')}</h3></div>
+  <div class="es-why"><div><i class="fa-solid fa-bolt"></i><b>${ex('w1')}</b><small>${ex('w1d')}</small></div><div><i class="fa-brands fa-whatsapp"></i><b>${ex('w2')}</b><small>${ex('w2d')}</small></div><div><i class="fa-solid fa-receipt"></i><b>${ex('w3')}</b><small>${ex('w3d')}</small></div><div><i class="fa-solid fa-headset"></i><b>${ex('w4')}</b><small>${ex('w4d')}</small></div></div>
+  <div class="es-sec"><h3>${ex('faq')}</h3></div>
+  <div class="es-faq">${[1,2,3,4].map((n,i)=>`<details${open[i]?' open':''}><summary>${ex('q'+n)}</summary><p>${ex('a'+n)}</p></details>`).join('')}</div>
+  <p class="es-note">${ex('disc2')}</p>`;
+}
+function esSuggest(q){
+ const s=$('esSug');if(!s)return;
+ const n=esNorm(q);
+ if(!n){s.hidden=true;return}
+ const m=ES.cat.map((c,i)=>[c,i]).filter(([c])=>[...c.name,c.iso||''].some(x=>esNorm(x).includes(n))).slice(0,8);
+ s.innerHTML=m.length?m.map(([c,i])=>`<button type="button" data-es="${i}"><span class="es-flag" style="font-size:1.3rem">${esFlag(c.iso)}</span><span>${esEsc(esName(c))}</span>${c.min?`<span style="margin-inline-start:auto;color:#d4af37;font-size:.74rem;font-weight:800">${ex('from')} ${esMoney(c.min)}</span>`:''}</button>`).join(''):`<div style="padding:.8rem 1rem;color:#8b99bd;font-size:.8rem">${ex('none')}</div>`;
+ s.hidden=false;
+}
+function esSelect(i){
+ const c=ES.cat[+i];if(!c)return;
+ ES.sel=c;ES.tab='all';ES.q='';esRender();
+ const p=$('esPanel');if(p&&p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function esLoadFeed(){
+ if(ES.feed!==undefined||ES._busy)return;
+ ES._busy=1;
+ try{
+  const r=await fetch(API+ES_CFG.api);if(!r.ok)throw 0;
+  const j=await r.json();if(!j||!Array.isArray(j.countries)||!j.countries.length)throw 0;
+  ES.feed=j.countries;esBuildCat();
+ }catch{ES.feed=null;esStaticCat()}
+ ES._busy=0;
+ const keep=ES.sel&&ES.sel.feed;ES.sel=keep?ES.cat.find(c=>c.feed===keep)||null:null;
+ esRender();esLoadFx();
+}
+function esMount(){
+ const b=$('esimApp');if(!b)return;
+ if(!b._ok){
+  b._ok=1;
+  b.addEventListener('click',e=>{
+   const t=e.target.closest('[data-es],[data-es-t],[data-es-all],[data-es-copy],[data-es-x]');if(!t)return;
+   if(t.dataset.es!==undefined)esSelect(t.dataset.es);
+   else if(t.dataset.esT){ES.tab=t.dataset.esT;esRender()}
+   else if(t.dataset.esAll){ES.all=!ES.all;esRender()}
+   else if(t.dataset.esCopy)esCopy();
+   else if(t.dataset.esX){ES.sel=null;esRender();b.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+  b.addEventListener('input',e=>{if(e.target.id==='esQ'){ES.q=e.target.value;esSuggest(ES.q)}});
+  document.addEventListener('click',e=>{const s=$('esSug');if(s&&!e.target.closest('.es-search'))s.hidden=true});
+  b.addEventListener('keydown',e=>{if(e.target.id==='esQ'&&e.key==='Enter'){const f=$('esSug')&&$('esSug').querySelector('[data-es]');if(f)esSelect(f.dataset.es)}});
+ }
+ esRender();esLoadFeed();esLoadFx();
+}
+function esRefresh(){const b=$('esimApp');if(b&&b._ok){esRender();esLoadFx()}}
 
 /* ---------- مزامنة اللغة والعملة ---------- */
 function p1Labels(){
